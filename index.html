@@ -650,19 +650,24 @@ input{font-family:'JetBrains Mono',monospace}
     </sc-for>
   </div>
 
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">SAISIE EN</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #17191D; border: 1px solid #2C3038; border-radius: 10px; padding: 3px"><sc-for list="{{ct.inChips}}" as="iu" hint-placeholder-count="2"><button type="button" onClick="{{iu.pick}}" aria-pressed="{{iu.on}}" style="height: 34px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; font-family: 'JetBrains Mono', monospace; {{iu.style}}">{{iu.label}}</button></sc-for></div></div>
+    <div style="display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">RÉSULTATS EN</span><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: #17191D; border: 1px solid #2C3038; border-radius: 10px; padding: 3px"><sc-for list="{{ct.outChips}}" as="ou" hint-placeholder-count="2"><button type="button" onClick="{{ou.pick}}" aria-pressed="{{ou.on}}" style="height: 34px; border-radius: 8px; border: none; font-size: 14px; font-weight: 700; font-family: 'JetBrains Mono', monospace; {{ou.style}}">{{ou.label}}</button></sc-for></div></div>
+  </div>
+
   <sc-if value="{{ct.isLine}}" hint-placeholder-val="{{ true }}">
   <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">LONGUEUR (CM)</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.lMinus}}" aria-label="Longueur moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Longueur en centimètres" value="{{ct.lTxt}}" onChange="{{ct.setL}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.lPlus}}" aria-label="Longueur plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ct.lLbl}}</span>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.lMinus}}" aria-label="Longueur moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="{{ct.inMode}}" aria-label="Longueur" value="{{ct.lTxt}}" onChange="{{ct.setL}}" onBlur="{{ct.blurL}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.lPlus}}" aria-label="Longueur plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
     <sc-if value="{{ct.isFix}}" hint-placeholder-val="{{ false }}">
-    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ENTRAXE (CM)</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.eMinus}}" aria-label="Entraxe moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Entraxe en centimètres" value="{{ct.eTxt}}" onChange="{{ct.setE}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box; color: #7CC4FF"><button type="button" onClick="{{ct.ePlus}}" aria-label="Entraxe plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ct.eLbl}}</span>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.eMinus}}" aria-label="Entraxe moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="{{ct.inMode}}" aria-label="Entraxe" value="{{ct.eTxt}}" onChange="{{ct.setE}}" onBlur="{{ct.blurE}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box; color: #7CC4FF"><button type="button" onClick="{{ct.ePlus}}" aria-label="Entraxe plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
     </sc-if>
     <sc-if value="{{ct.showN}}" hint-placeholder-val="{{ true }}">
     <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MACHINES</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.nMinus}}" aria-label="Une machine de moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Nombre de machines" value="{{ct.nTxt}}" onChange="{{ct.setN}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.nPlus}}" aria-label="Une machine de plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.nMinus}}" aria-label="Une machine de moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Nombre de machines" value="{{ct.nTxt}}" onChange="{{ct.setN}}" onBlur="{{ct.blurN}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.nPlus}}" aria-label="Une machine de plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
     </sc-if>
   </section>
@@ -676,11 +681,11 @@ input{font-family:'JetBrains Mono',monospace}
   </sc-if>
   <sc-if value="{{ct.isCircle}}" hint-placeholder-val="{{ false }}">
   <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
-    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">DIAMÈTRE (CM)</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.dMinus}}" aria-label="Diamètre moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Diamètre en centimètres" value="{{ct.dTxt}}" onChange="{{ct.setD}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.dPlus}}" aria-label="Diamètre plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ct.dLbl}}</span>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.dMinus}}" aria-label="Diamètre moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="{{ct.inMode}}" aria-label="Diamètre" value="{{ct.dTxt}}" onChange="{{ct.setD}}" onBlur="{{ct.blurD}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.dPlus}}" aria-label="Diamètre plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
     <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MACHINES</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.ncMinus}}" aria-label="Une machine de moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Nombre de machines sur le cercle" value="{{ct.ncTxt}}" onChange="{{ct.setNc}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.ncPlus}}" aria-label="Une machine de plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.ncMinus}}" aria-label="Une machine de moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Nombre de machines sur le cercle" value="{{ct.ncTxt}}" onChange="{{ct.setNc}}" onBlur="{{ct.blurNc}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.ncPlus}}" aria-label="Une machine de plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
   </section>
   <section style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">DÉPART</span>
@@ -693,7 +698,7 @@ input{font-family:'JetBrains Mono',monospace}
   <section style="display: flex; flex-direction: column; gap: 6px">
     <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px; align-items: end">
       <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; padding-bottom: 14px">{{ct.offLabel}}</span>
-      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.offMinus}}" aria-label="Offset moins 5 cm" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="decimal" id="cot-offset" aria-label="Offset en centimètres" value="{{ct.offTxt}}" onChange="{{ct.setOff}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #FFB020; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.offPlus}}" aria-label="Offset plus 5 cm" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
+      <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.offMinus}}" aria-label="Offset moins 5 cm" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="decimal" id="cot-offset" aria-label="Offset en centimètres" value="{{ct.offTxt}}" onChange="{{ct.setOff}}" onBlur="{{ct.blurOff}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #FFB020; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.offPlus}}" aria-label="Offset plus 5 cm" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
     <span style="font-size: 12px; color: #9AA1AC">{{ct.offNote}}</span>
   </section>
@@ -738,7 +743,7 @@ input{font-family:'JetBrains Mono',monospace}
     </sc-if>
     <div style="position: relative; height: 30px; border-left: 1px solid #9AA1AC; border-right: 1px solid #9AA1AC; display: flex; flex-direction: column; align-items: center">
       <span style="width: 100%; height: 1px; background: #9AA1AC; margin-top: 9px"></span>
-      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; margin-top: 3px">{{ct.total}} m</span>
+      <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; margin-top: 3px">{{ct.total}}{{ct.u}}</span>
     </div>
     <div style="font-size: 11.5px; color: #9AA1AC">{{ct.caption}}</div>
   </section>
@@ -758,7 +763,7 @@ input{font-family:'JetBrains Mono',monospace}
         <div style="border-radius: 12px; padding: 8px 10px 8px 12px; display: flex; flex-direction: column; gap: 2px; {{ps.card}}">
           <span style="font-size: 11px; color: #9AA1AC">Machine {{ps.n}}</span>
           <sc-if value="{{ps.sideOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10px; font-weight: 700; letter-spacing: 0.5px; color: {{ps.color}}">{{ps.side}}</span></sc-if>
-          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: {{ps.color}}">{{ps.m}}<span style="font-size: 12px; color: #9AA1AC"> m</span></span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 18px; color: {{ps.color}}">{{ps.m}}<span style="font-size: 12px; color: #9AA1AC">{{ct.u}}</span></span>
         </div>
       </sc-for>
     </div>
@@ -792,7 +797,7 @@ input{font-family:'JetBrains Mono',monospace}
         <div style="border-radius: 12px; background: #17191D; border: 1px solid #2C3038; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px">
           <span style="font-size: 11px; color: #9AA1AC">Machine {{cq.n}}</span>
           <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 17px; color: #7CC4FF">{{cq.ang}}</span>
-          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5CAD2">{{cq.arcFrom}} m</span>
+          <span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5CAD2">{{cq.arcFrom}}{{ct.u}}</span>
         </div>
       </sc-for>
     </div>
@@ -1686,7 +1691,7 @@ class Component extends DCLogic {
       round: true,
       quick: { fid: 'esprite', mode: 0, qty: 8, start: 1 },
       rigg: { truss: 'sc300', span: 8, cas: 'Q', crit: 'pre', load: 300 },
-      cot: { mode: 'pts', L: 12, n: 4, lTxt: '1200', ref: 'bout', off: 0, offTxt: '0', e: 1.5, eTxt: '150', par: 'auto', D: 6, dTxt: '600', nc: 8, start: 'top' },
+      cot: { mode: 'pts', L: 12, n: 4, lTxt: '1200', ref: 'bout', off: 0, offTxt: '0', e: 1.5, eTxt: '150', par: 'auto', D: 6, dTxt: '600', inU: 'cm', outU: 'm', nc: 8, start: 'top' },
       uv: { U: 1, uTxt: '1', addr: '3.145', dip: 1, dipTxt: '1' },
       ipc: { ip: '2.0.0.10', pre: 8, ip2: '' },
       vd: { I: 16, iTxt: '16', L: 25, lTxt: '25', S: 2.5, sys: 'mono', pf: 0.85, pick: null },
@@ -2047,25 +2052,42 @@ class Component extends DCLogic {
     for (var si = 0; si < nSeg; si++) segList.push([offM + si * gapV, gapV]);
     if (offM > 0) segList.push([L - offM, offM]);
     var setCot = function (patch) { self.setState({ cot: Object.assign({}, self.state.cot, patch) }); };
-    var cmIn = function (t) { return String(t).replace(/[^0-9]/g, '').slice(0, 5); }, cmStep = function (k, kt, d, min) { return function () { var v = Math.max(min, Math.round((self.state.cot[k] || 0) * 100) + d); var o = {}; o[k] = v / 100; o[kt] = String(v); setCot(o); }; }, cmSet = function (k, kt) { return function (e) { var t = cmIn(e.target.value), v = parseInt(t, 10), o = {}; o[kt] = t; if (v > 0) o[k] = v / 100; setCot(o); }; };
+    /* saisie en cm ou en m (valeurs toujours gardées en m) */
+    var inM = c0.inU === 'm';
+    var txtIn = function (v, m) { return m ? String(Math.round(v * 100) / 100).replace('.', ',') : String(Math.round(v * 100)); };
+    var cleanIn = function (t) { return inM ? String(t).replace(/[^0-9.,]/g, '').slice(0, 7) : String(t).replace(/[^0-9]/g, '').slice(0, 5); };
+    var parseIn = function (t) { var v = parseFloat(String(t).replace(',', '.')); return v > 0 ? (inM ? Math.round(v * 100) / 100 : v / 100) : null; };
+    var cmStep = function (k, kt, d, min) { return function () { var v = Math.max(min, Math.round((self.state.cot[k] || 0) * 100) + d) / 100; var o = {}; o[k] = v; o[kt] = txtIn(v, inM); setCot(o); }; };
+    var cmSet = function (k, kt) { return function (e) { var t = cleanIn(e.target.value), v = parseIn(t), o = {}; o[kt] = t; if (v) o[k] = v; setCot(o); }; };
+    /* quand on quitte le champ (ou touche Entrée) : on remet la valeur retenue au propre */
+    var cmBlur = function (k, kt) { return function () { var o = {}; o[kt] = txtIn(self.state.cot[k] || 0, inM); setCot(o); }; };
+    var enterKey = function (e) { if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); if (e.target && e.target.blur) e.target.blur(); } };
+    var setInU = function (u) { return function () { var c1 = self.state.cot, m = u === 'm'; setCot({ inU: u, lTxt: txtIn(c1.L, m), eTxt: txtIn(c1.e || 0, m), dTxt: txtIn(c1.D || 0, m) }); }; };
+    /* affichage des résultats en m ou en cm */
+    var outCm = c0.outU === 'cm', U = outCm ? ' cm' : ' m';
     /* au cm près ; un demi-centimètre exact (marges centrées) s'affiche au mm pour que les cotes s'additionnent juste */
-    var f2 = function (x) { var c = Math.abs(x * 100), fr = c - Math.floor(c); return Math.abs(fr - 0.5) < 1e-6 ? fmt(x, 3) : fmt(x, 2); };
+    var f2 = function (x) { var c = Math.abs(x * 100), fr = c - Math.floor(c), half = Math.abs(fr - 0.5) < 1e-6; if (outCm) return half ? fmt(x * 100, 1) : fmt(x * 100, 0); return half ? fmt(x, 3) : fmt(x, 2); };
     var showLbl = segList.length <= 10, axe = c0.ref === 'axe';
     /* repères côté axe : − à gauche (violet), + à droite (turquoise), 0 sur l'axe (ambre) */
     var NEG = '#C3A6FF', POS = '#4FD6C2', ZER = '#FFB020';
     var sideCol = function (d) { return Math.abs(d) < 1e-9 ? ZER : (d < 0 ? NEG : POS); };
-    var sgn = function (d) { return Math.abs(d) < 1e-9 ? '0,00' : (d > 0 ? '+' : '−') + f2(Math.abs(d)); };
+    var sgn = function (d) { return Math.abs(d) < 1e-9 ? (outCm ? '0' : '0,00') : (d > 0 ? '+' : '−') + f2(Math.abs(d)); };
     var ct = {
-      n: nM, lTxt: c0.lTxt, gap: fix ? String(nM) : f2(gapV), gapUnit: fix ? ' machines' : ' m', total: f2(L),
+      n: nM, lTxt: c0.lTxt, u: U, enter: enterKey,
+      inMode: inM ? 'decimal' : 'numeric', lLbl: inM ? 'LONGUEUR (M)' : 'LONGUEUR (CM)', eLbl: inM ? 'ENTRAXE (M)' : 'ENTRAXE (CM)', dLbl: inM ? 'DIAMÈTRE (M)' : 'DIAMÈTRE (CM)',
+      inChips: [{ id: 'cm', label: 'cm' }, { id: 'm', label: 'm' }].map(function (x) { var on = (c0.inU || 'cm') === x.id; return { label: x.label, on: on, style: on ? 'background: #2C3038; color: #EEF0F3' : 'background: transparent; color: #9AA1AC', pick: setInU(x.id) }; }),
+      outChips: [{ id: 'm', label: 'm' }, { id: 'cm', label: 'cm' }].map(function (x) { var on = (c0.outU || 'm') === x.id; return { label: x.label, on: on, style: on ? 'background: #2C3038; color: #EEF0F3' : 'background: transparent; color: #9AA1AC', pick: function () { setCot({ outU: x.id }); } }; }),
+      blurL: cmBlur('L', 'lTxt'), blurE: cmBlur('e', 'eTxt'), blurD: cmBlur('D', 'dTxt'),
+      blurN: function () { setCot({ nTxt: null }); }, blurNc: function () { setCot({ ncTxt: null }); }, blurOff: function () { setCot({ offTxt: String(self.state.cot.off || 0).replace('.', ',') }); }, gap: fix ? String(nM) : f2(gapV), gapUnit: fix ? ' machines' : U, total: f2(L),
       gapLabel: fix ? 'Machines sur le pont' : (ext ? 'Entraxe entre machines' : 'Espace égal (bouts et machines)'),
-      gapSub: fix ? 'Marge de ' + f2(offM) + ' m à chaque bout' : '', hasSub: fix,
+      gapSub: fix ? 'Marge de ' + f2(offM) + U + ' à chaque bout' : '', hasSub: fix,
       offLabel: fix ? 'MARGE MINI À CHAQUE BOUT (CM)' : 'OFFSET À CHAQUE BOUT (CM)',
       isExt: ext || fix, offTxt: c0.offTxt, offBad: offBad,
-      offNote: fix ? (offBad ? 'Marge trop grande pour cette longueur : elle est ignorée.' : 'Marge minimum à chaque bout (ex. pour ne pas accrocher sur le bord ou la jonction). Les machines restent centrées.') : offBad ? 'Offset trop grand pour cette longueur : il est ignoré.' : (offM > 0 ? 'Marge de ' + f2(offM) + ' m à chaque bout : machines réparties sur ' + f2(span) + ' m.' : 'Marge laissée à chaque bout quand on ne peut pas accrocher au bord.'),
+      offNote: fix ? (offBad ? 'Marge trop grande pour cette longueur : elle est ignorée.' : 'Marge minimum à chaque bout (ex. pour ne pas accrocher sur le bord ou la jonction). Les machines restent centrées.') : offBad ? 'Offset trop grand pour cette longueur : il est ignoré.' : (offM > 0 ? 'Marge de ' + f2(offM) + U + ' à chaque bout : machines réparties sur ' + f2(span) + U + '.' : 'Marge laissée à chaque bout quand on ne peut pas accrocher au bord.'),
       offPlus: function () { var v = Math.round((self.state.cot.off || 0) + 5); setCot({ off: v, offTxt: String(v) }); },
       offMinus: function () { var v = Math.max(0, Math.round((self.state.cot.off || 0) - 5)); setCot({ off: v, offTxt: String(v) }); },
       setOff: function (e) { var t = e.target.value, v = num(t); setCot(v !== null && v >= 0 ? { off: v, offTxt: t } : { offTxt: t }); },
-      caption: fix ? nM + ' machines à ' + f2(eV) + ' m d’entraxe, centrées : ' + (nM - 1) + ' × ' + f2(eV) + ' m + 2 × ' + f2(offM) + ' m de marge = ' + f2(L) + ' m.' : (ext ? nM + ' machines, la première à ' + f2(offM) + ' m et la dernière à ' + f2(L - offM) + ' m : ' : nM + ' machines, ' + nSeg + ' espaces égaux bouts compris : ') + nSeg + ' × ' + f2(gapV) + ' m' + (offM > 0 ? ' + 2 × ' + f2(offM) + ' m d’offset' : '') + ' = ' + f2(L) + ' m.' + (showLbl ? '' : ' Cotes masquées sur le schéma (trop serrées), voir les positions.'),
+      caption: fix ? nM + ' machines à ' + f2(eV) + U + ' d’entraxe, centrées : ' + (nM - 1) + ' × ' + f2(eV) + U + ' + 2 × ' + f2(offM) + U + ' de marge = ' + f2(L) + U + '.' : (ext ? nM + ' machines, la première à ' + f2(offM) + U + ' et la dernière à ' + f2(L - offM) + U + ' : ' : nM + ' machines, ' + nSeg + ' espaces égaux bouts compris : ') + nSeg + ' × ' + f2(gapV) + U + (offM > 0 ? ' + 2 × ' + f2(offM) + U + ' d’offset' : '') + ' = ' + f2(L) + U + '.' + (showLbl ? '' : ' Cotes masquées sur le schéma (trop serrées), voir les positions.'),
       modes: [ { id: 'pts', label: 'Entre deux points', sub: 'Espaces égaux, bouts compris' }, { id: 'ext', label: 'Entre deux extrémités', sub: 'Une machine à chaque bout' }, { id: 'fix', label: 'Entraxe imposé', sub: 'Combien tiennent, centrées' }, { id: 'circle', label: 'Cercle', sub: 'Pont circulaire' } ].map(function (m) { var on = m.id === c0.mode; return { label: m.label, sub: m.sub, on: on, style: chipStyle(on), ic: on ? '#7CC4FF' : '#9AA1AC', isPts: m.id === 'pts', isExt: m.id === 'ext', isFix: m.id === 'fix', isCircle: m.id === 'circle', pick: function () { setCot({ mode: m.id, n: m.id === 'ext' ? Math.max(2, self.state.cot.n) : self.state.cot.n, nTxt: null }); } }; }),
       machines: posV.map(function (x) { return { x: L > 0 ? x / L * 100 : 0, col: axe ? sideCol(x - L / 2) : '#7CC4FF' }; }),
       segs: segList.map(function (g, i) { var isOff = offM > 0 && (i === 0 || i === segList.length - 1), w = L > 0 ? g[1] / L * 100 : 0; return { x: L > 0 ? g[0] / L * 100 : 0, w: w, label: f2(g[1]), labelStyle: (showLbl && w >= 9 ? '' : 'visibility: hidden') + (isOff ? '; color: #FFB020' : '') }; }),
@@ -2073,7 +2095,7 @@ class Component extends DCLogic {
       boutStyle: !axe ? 'background: #2C3038; color: #EEF0F3' : 'background: transparent; color: #9AA1AC',
       axeStyle: axe ? 'background: #2C3038; color: #EEF0F3' : 'background: transparent; color: #9AA1AC',
       refBout: function () { setCot({ ref: 'bout' }); }, refAxe: function () { setCot({ ref: 'axe' }); },
-      refNote: axe ? 'Axe = milieu de la longueur (' + f2(L / 2) + ' m du bout). Négatif à gauche, positif à droite.' : 'Distance mesurée depuis le bout gauche du pont.',
+      refNote: axe ? 'Axe = milieu de la longueur (' + f2(L / 2) + U + ' du bout). Négatif à gauche, positif à droite.' : 'Distance mesurée depuis le bout gauche du pont.',
       axLabels: posV.map(function (x) { var d = x - L / 2; return { x: L > 0 ? x / L * 100 : 0, label: sgn(d), color: sideCol(d), style: nM <= 8 ? '' : 'visibility: hidden' }; }),
       pos: posV.map(function (x, i) { var d = x - L / 2, c = sideCol(d), side = Math.abs(d) < 1e-9 ? 'SUR L’AXE' : (d < 0 ? '◀ CÔTÉ −' : 'CÔTÉ + ▶');
         return { n: i + 1, m: axe ? sgn(d) : f2(x), color: axe ? c : '#EEF0F3', side: axe ? side : '', sideOn: axe,
@@ -2083,10 +2105,10 @@ class Component extends DCLogic {
       eTxt: c0.eTxt,
       ePlus: cmStep('e', 'eTxt', 5, 1), eMinus: cmStep('e', 'eTxt', -5, 1), setE: cmSet('e', 'eTxt'),
       parChips: [{ id: 'auto', label: 'Au plus' }, { id: 'pair', label: 'Nombre pair' }, { id: 'impair', label: 'Impair (une au centre)' }].map(function (x) { var on = (c0.par || 'auto') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ par: x.id }); } }; }),
-      nPlus: function () { setCot({ n: Math.min(40, self.state.cot.n + 1), nTxt: null }); },
+      nPlus: function () { setCot({ n: Math.min(100, self.state.cot.n + 1), nTxt: null }); },
       nMinus: function () { setCot({ n: Math.max(ext ? 2 : 1, self.state.cot.n - 1), nTxt: null }); },
       nTxt: c0.nTxt != null ? c0.nTxt : String(c0.n),
-      setN: function (e) { var t = e.target.value.replace(/[^0-9]/g, '').slice(0, 2), v = parseInt(t, 10); setCot(v >= (ext ? 2 : 1) && v <= 40 ? { n: v, nTxt: t } : { nTxt: t }); },
+      setN: function (e) { var t = e.target.value.replace(/[^0-9]/g, '').slice(0, 3), v = parseInt(t, 10); setCot(v >= (ext ? 2 : 1) && v <= 100 ? { n: v, nTxt: t } : { nTxt: t }); },
       lPlus: cmStep('L', 'lTxt', 50, 10), lMinus: cmStep('L', 'lTxt', -50, 10), setL: cmSet('L', 'lTxt')
     };
     /* cercle : n machines réparties sur un pont circulaire de diamètre D (mesuré à l'axe des machines) */
@@ -2094,22 +2116,22 @@ class Component extends DCLogic {
       var D = c0.D || 0, nc = Math.max(2, c0.nc || 2), step = 360 / nc, startA = c0.start === 'half' ? step / 2 : 0;
       var perim = Math.PI * D, arc = perim / nc, chord = D * Math.sin(Math.PI / nc);
       var fdeg = function (a) { a = ((a % 360) + 360) % 360; return (Math.round(a * 10) / 10).toString().replace('.', ',') + '°'; };
-      if (circ) { ct.gap = fdeg(step); ct.gapUnit = ''; ct.gapLabel = 'Angle entre machines'; ct.gapSub = 'Arc ' + f2(arc) + ' m · corde ' + f2(chord) + ' m entre deux machines'; ct.hasSub = true; }
+      if (circ) { ct.gap = fdeg(step); ct.gapUnit = ''; ct.gapLabel = 'Angle entre machines'; ct.gapSub = 'Arc ' + f2(arc) + U + ' · corde ' + f2(chord) + U + ' entre deux machines'; ct.hasSub = true; }
       ct.dTxt = c0.dTxt; ct.nc = nc;
       ct.dPlus = cmStep('D', 'dTxt', 50, 10); ct.dMinus = cmStep('D', 'dTxt', -50, 10); ct.setD = cmSet('D', 'dTxt');
-      ct.ncPlus = function () { setCot({ nc: Math.min(48, (self.state.cot.nc || 2) + 1), ncTxt: null }); };
+      ct.ncPlus = function () { setCot({ nc: Math.min(100, (self.state.cot.nc || 2) + 1), ncTxt: null }); };
       ct.ncMinus = function () { setCot({ nc: Math.max(2, (self.state.cot.nc || 2) - 1), ncTxt: null }); };
       ct.ncTxt = c0.ncTxt != null ? c0.ncTxt : String(nc);
-      ct.setNc = function (e) { var t = e.target.value.replace(/[^0-9]/g, '').slice(0, 2), v = parseInt(t, 10); setCot(v >= 2 && v <= 48 ? { nc: v, ncTxt: t } : { ncTxt: t }); };
+      ct.setNc = function (e) { var t = e.target.value.replace(/[^0-9]/g, '').slice(0, 3), v = parseInt(t, 10); setCot(v >= 2 && v <= 100 ? { nc: v, ncTxt: t } : { ncTxt: t }); };
       ct.startChips = [{ id: 'top', label: 'Machine en haut (0°)' }, { id: 'half', label: 'Écart centré en haut' }].map(function (x) { var on = (c0.start || 'top') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ start: x.id }); } }; });
       var pts = [];
       for (var i = 0; i < nc; i++) {
         var a = startA + i * step, r = a * Math.PI / 180;
-        pts.push({ n: i + 1, x: 50 + 42 * Math.sin(r), y: 50 - 42 * Math.cos(r), lx: 50 + 49 * Math.sin(r), ly: 50 - 49 * Math.cos(r), lbl: nc <= 16 ? String(i + 1) : '', ang: fdeg(a), arcFrom: f2(i * arc) });
+        pts.push({ n: i + 1, x: 50 + 42 * Math.sin(r), y: 50 - 42 * Math.cos(r), lx: 50 + 49 * Math.sin(r), ly: 50 - 49 * Math.cos(r), lbl: nc <= 24 ? String(i + 1) : '', ang: fdeg(a), arcFrom: f2(i * arc) });
       }
       ct.cpts = pts;
-      ct.cDiam = 'Ø ' + f2(D) + ' m';
-      ct.cStats = [{ k: 'Circonférence', v: f2(perim) + ' m' }, { k: 'Arc entre machines', v: f2(arc) + ' m' }, { k: 'Corde entre machines', v: f2(chord) + ' m' }, { k: 'Rayon', v: f2(D / 2) + ' m' }];
+      ct.cDiam = 'Ø ' + f2(D) + U;
+      ct.cStats = [{ k: 'Circonférence', v: f2(perim) + U }, { k: 'Arc entre machines', v: f2(arc) + U }, { k: 'Corde entre machines', v: f2(chord) + U }, { k: 'Rayon', v: f2(D / 2) + U }];
       ct.cCaption = nc + ' machines tous les ' + fdeg(step) + ', machine 1 ' + (c0.start === 'half' ? 'à ' + fdeg(startA) + ' (un écart centré en haut)' : 'en haut à 0°') + ', sens des aiguilles d’une montre. Diamètre mesuré à l’axe des machines.';
     })();
 
@@ -2698,7 +2720,7 @@ class Component extends DCLogic {
   var WHOLE = /^\s*\{\{\s*([^}]+?)\s*\}\}\s*$/;
   function interp(str, scope) { return str.replace(/\{\{\s*([^}]+?)\s*\}\}/g, function (m, p) { var v = lookup(p, scope); return v == null ? '' : String(v); }); }
   function styleObj(str) { var o = {}; str.split(';').forEach(function (d) { var i = d.indexOf(':'); if (i < 0) return; var k = d.slice(0, i).trim(), v = d.slice(i + 1).trim(); if (!k) return; if (k.indexOf('--') !== 0) k = k.replace(/-([a-z])/g, function (m, c) { return c.toUpperCase(); }); o[k] = v; }); return o; }
-  var MAP = { 'class': 'className', 'for': 'htmlFor', onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', inputmode: 'inputMode', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete' };
+  var MAP = { 'class': 'className', 'for': 'htmlFor', onclick: 'onClick', onchange: 'onChange', oninput: 'onInput', inputmode: 'inputMode', tabindex: 'tabIndex', readonly: 'readOnly', maxlength: 'maxLength', autocomplete: 'autoComplete', onblur: 'onBlur', onkeydown: 'onKeyDown', enterkeyhint: 'enterKeyHint' };
   function propsOf(el, scope) {
     var p = {};
     for (var i = 0; i < el.attributes.length; i++) {
