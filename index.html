@@ -163,7 +163,7 @@ input{font-family:'JetBrains Mono',monospace}
     </sc-for>
     <button type="button" onClick="{{openPickPower}}" style="height: 48px; border-radius: 14px; border: 1px dashed #3A3F48; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 600">+ Ajouter un projecteur</button>
     <sc-if value="{{pwFromPatch.show}}" hint-placeholder-val="{{ true }}">
-      <button type="button" onClick="{{pwFromPatch.go}}" style="min-height: 54px; flex-shrink: 0; padding: 8px 12px; border-radius: 14px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 15px; font-weight: 600">{{pwFromPatch.label}}</button>
+      <button type="button" onClick="{{pwFromPatch.go}}" style="min-height: 46px; flex-shrink: 0; padding: 6px 10px; border-radius: 12px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 13.5px; font-weight: 600; line-height: 1.2">{{pwFromPatch.label}}</button>
       <sc-if value="{{pwFromPatch.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #9AA1AC; margin-top: -4px">{{pwFromPatch.note}}</span></sc-if>
     </sc-if>
   </section>
@@ -306,6 +306,10 @@ input{font-family:'JetBrains Mono',monospace}
       </div>
     </sc-for>
     <button type="button" onClick="{{openPickDmx}}" style="height: 48px; border-radius: 14px; border: 1px dashed #3A3F48; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 600">+ Ajouter un groupe</button>
+    <sc-if value="{{dxFromKit.show}}" hint-placeholder-val="{{ true }}">
+      <button type="button" onClick="{{dxFromKit.go}}" style="min-height: 46px; flex-shrink: 0; padding: 6px 10px; border-radius: 12px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 13.5px; font-weight: 600; line-height: 1.2">{{dxFromKit.label}}<br><span style="font-size: 12px; color: #C5E4FF; font-weight: 500">{{dxFromKit.sub}}</span></button>
+      <sc-if value="{{dxFromKit.hasNote}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #9AA1AC; margin-top: -6px">{{dxFromKit.note}}</span></sc-if>
+    </sc-if>
     <button type="button" onClick="{{toggleRound}}" aria-pressed="{{dx.roundOn}}" style="min-height: 48px; border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; display: flex; align-items: center; gap: 12px; padding: 0 14px; text-align: left; font-size: 14px">
       <span style="width: 40px; height: 24px; border-radius: 12px; position: relative; flex-shrink: 0; {{dx.roundTrack}}"><span style="position: absolute; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #0D0E10; {{dx.roundKnob}}"></span></span>
       Chaque groupe démarre sur une adresse ronde (x1)
@@ -362,7 +366,10 @@ input{font-family:'JetBrains Mono',monospace}
       <input type="number" inputmode="numeric" min="0" value="{{rg.load}}" onChange="{{setLoad}}" style="height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%">
     </label>
   </section>
-  <button type="button" onClick="{{loadFromKit}}" style="min-height: 54px; flex-shrink: 0; padding: 8px 12px; border-radius: 14px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 15px; font-weight: 600">Reprendre le kit Power ({{rg.kitKg}} kg)</button>
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+    <button type="button" onClick="{{loadFromKit}}" style="min-height: 46px; flex-shrink: 0; padding: 6px 10px; border-radius: 12px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 13.5px; font-weight: 600; line-height: 1.2">Kit Power<br><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5E4FF">{{rg.kitKg}} kg</span></button>
+    <button type="button" onClick="{{loadFromPatch}}" style="min-height: 46px; flex-shrink: 0; padding: 6px 10px; border-radius: 12px; border: 1px dashed #4A5260; background: #7CC4FF0D; color: #7CC4FF; font-size: 13.5px; font-weight: 600; line-height: 1.2">Patch DMX<br><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #C5E4FF">{{rg.patchKg}} kg</span></button>
+  </div>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">CAS DE CHARGE</div>
@@ -1696,7 +1703,7 @@ class Component extends DCLogic {
     super(props);
     this.state = {
       screen: 'home', picker: null, pickBrand: 'all', pickSrc: 'all', pickQuery: '', edit: null, rev: 0,
-      kit: initialPower().kit, pwImportArm: false,
+      kit: initialPower().kit, pwImportArm: false, dxImportArm: false,
       source: '32T', multi: 'soca', sameType: true, balancePh: true, marge: 80,
       dmxTab: 'patch',
       groups: [{ fid: 'iforte', mode: 0, qty: 4 }, { fid: 'esprite', mode: 0, qty: 6 }, { fid: 'aura', mode: 1, qty: 8 }],
@@ -1927,7 +1934,7 @@ class Component extends DCLogic {
     var CASES = [ { id: 'Q', label: 'répartie' }, { id: 'P1', label: 'centre' }, { id: 'P2', label: '2 points' }, { id: 'P3', label: '3 points' }, { id: 'P4', label: '4 points' } ];
     var setRig = function (patch) { return function () { self.setState({ rigg: Object.assign({}, s.rigg, patch) }); }; };
     var rg = {
-      span: fmt(rg0.span, rg0.span % 1 ? 1 : 0), load: rg0.load, kitKg: fmt(totalKg, 0), gName: T.name, tDesc: T.desc,
+      span: fmt(rg0.span, rg0.span % 1 ? 1 : 0), load: rg0.load, kitKg: fmt(totalKg, 0), patchKg: fmt(s.groups.reduce(function (t, g) { return t + (FX[g.fid] && FX[g.fid].kg || 0) * g.qty; }, 0), 0), gName: T.name, tDesc: T.desc,
       vColor: COL[rst], vBg: COL[rst] + '17', vWord: { ok: 'OK', warn: 'ATTENTION', bad: 'DÉPASSE' }[rst],
       util: isFinite(util) ? Math.round(util * 100) + ' %' : '—', utilW: isFinite(util) ? Math.min(100, util * 100) : 100,
       vSub: !row ? 'Portée au-delà de l’abaque (' + fmtN(maxSpan) + ' m max).' : (val === null ? 'Cas de charge non autorisé ou absent de l’abaque à cette portée.' : 'Charge totale admissible : ' + fmt(admTotal, 0) + ' kg pour ' + rg0.load + ' kg prévus.'),
@@ -2674,7 +2681,7 @@ class Component extends DCLogic {
         else self.setState({ groups: [] });
       },
       fixtureCount: FX_ORDER.filter(function (k) { return !FX[k].missing; }).length, trussCount: TRUSS_ORDER.length,
-      goPower: set({ screen: 'power', pwImportArm: false }), goDmx: set({ screen: 'dmx' }), goRigg: set({ screen: 'rigg' }), goAutre: set({ screen: 'autre' }), goBase: set({ screen: 'base' }),
+      goPower: set({ screen: 'power', pwImportArm: false }), goDmx: set({ screen: 'dmx', dxImportArm: false }), goRigg: set({ screen: 'rigg' }), goAutre: set({ screen: 'autre' }), goBase: set({ screen: 'base' }),
       pw: pw, dx: dx, rg: rg,
       toggleSame: set({ sameType: !s.sameType }), toggleBal: set({ balancePh: !s.balancePh }), toggleRound: set({ round: !s.round }),
       tabQuick: set({ dmxTab: 'quick' }), tabPatch: set({ dmxTab: 'patch' }),
@@ -2730,6 +2737,22 @@ class Component extends DCLogic {
           go: function () {
             if (self.state.kit.length && !self.state.pwImportArm) { self.setState({ pwImportArm: true }); return; }
             self.setState({ kit: ord.map(function (fid) { return { fid: fid, qty: cnt[fid], per: null }; }), pwImportArm: false });
+          }
+        };
+      })(),
+      loadFromPatch: function () { var kg = s.groups.reduce(function (t, g) { return t + (FX[g.fid] && FX[g.fid].kg || 0) * g.qty; }, 0); self.setState({ rigg: Object.assign({}, s.rigg, { load: Math.round(kg) }) }); },
+      dxFromKit: (function () {
+        var cnt = {}, ord = [], nOut = 0, nTot = 0;
+        s.kit.forEach(function (k) { var f = FX[k.fid]; if (!f || !k.qty) return; if (!f.modes || !f.modes.length) { nOut += k.qty; return; } if (!cnt[k.fid]) { cnt[k.fid] = 0; ord.push(k.fid); } cnt[k.fid] += k.qty; nTot += k.qty; });
+        var armed = s.dxImportArm;
+        return {
+          show: nTot > 0,
+          label: armed ? 'Remplacer le patch ?' : 'Reprendre le kit Power',
+          sub: armed ? 'Touche encore pour confirmer' : nTot + ' machine' + (nTot > 1 ? 's' : ''),
+          hasNote: nOut > 0, note: nOut + ' machine' + (nOut > 1 ? 's' : '') + ' sans modes DMX ignorée' + (nOut > 1 ? 's' : '') + ' (à compléter dans Autre).',
+          go: function () {
+            if (self.state.groups.length && !self.state.dxImportArm) { self.setState({ dxImportArm: true }); return; }
+            self.setState({ groups: ord.map(function (fid) { return { fid: fid, mode: 0, qty: cnt[fid] }; }), dxImportArm: false });
           }
         };
       })(),
