@@ -1058,7 +1058,7 @@ input{font-family:'JetBrains Mono',monospace}
     <div class="scroll" style="overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0">
       <div style="font-size: 12px; color: #9AA1AC">{{ne.model}}</div>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de l'appareil<input type="text" value="{{ne.name}}" onChange="{{ne.setName}}" placeholder="ex. MA3 FOH principale" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-      <sc-if value="{{ne.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">Nom automatique : modèle - zone, et n°x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.</span></sc-if>
+      <sc-if value="{{ne.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.</span></sc-if>
       <sc-if value="{{ne.autoOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ne.autoBack}}" style="align-self: flex-start; margin-top: -4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3038; background: transparent; color: #7CC4FF; font-size: 12.5px; font-weight: 600">Revenir au nom automatique</button></sc-if>
 
       <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9AA1AC">Zone
@@ -2165,7 +2165,7 @@ class Component extends DCLogic {
       return devs.map(function (d) {
         if (!d.auto || !autoOk(d.model)) return d;
         var k = d.model + '|' + (d.zone || ''); idx[k] = (idx[k] || 0) + 1;
-        return Object.assign({}, d, { name: baseOf(d.model) + (d.zone ? ' - ' + d.zone : '') + (tot[k] > 1 ? ' - n°' + idx[k] + '/' + tot[k] : '') });
+        return Object.assign({}, d, { name: baseOf(d.model) + (d.zone ? ' - ' + d.zone : '') + (tot[k] > 1 ? ' - ' + idx[k] + '/' + tot[k] : '') });
       });
     };
     var ipCount = {}, ipOwners = {};
