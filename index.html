@@ -943,6 +943,7 @@ input{font-family:'JetBrains Mono',monospace}
     <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Adresse IP (optionnelle)<input type="text" inputmode="decimal" value="{{se.ip}}" onChange="{{se.setIp}}" placeholder="ex. 192.168.1.250" autocomplete="off" pattern="[0-9.]*" style="height: 44px; border-radius: 10px; border: 1px solid {{se.ipBorder}}; background: #0D0E10; color: #EEF0F3; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
     <span style="font-size: 12px; font-weight: 600; color: #FF8A8E; margin-top: -6px">{{se.conflictTxt}}</span>
     <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Emplacement<input type="text" value="{{se.loc}}" onChange="{{se.setLoc}}" placeholder="ex. Régie FOH, rack lumière" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
+    <sc-if value="{{se.hasLoc}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px"><sc-for list="{{se.locChips}}" as="lc" hint-placeholder-count="3"><button type="button" onClick="{{lc.pick}}" aria-pressed="{{lc.on}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{lc.style}}">{{lc.label}}</button></sc-for></div></sc-if>
     <div style="font-size: 12.5px; color: #FF8A8E; min-height: 16px">{{se.err}}</div>
     <div style="display: grid; grid-template-columns: {{se.btnCols}}; gap: 8px">
       <sc-if value="{{se.canDelete}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{se.del}}" style="height: 48px; width: 100%; border-radius: 12px; border: 1px solid #FF5A5F66; background: transparent; color: #FF8A8E; font-weight: 600">{{se.delLabel}}</button></sc-if>
@@ -2304,6 +2305,14 @@ class Component extends DCLogic {
         ipBorder: SE.ip && (!ipValid(SE.ip) || others.length) ? '#FF5A5F' : '#2C3038',
         conflictTxt: SE.ip && !ipValid(SE.ip) ? 'Adresse invalide (format 192.168.1.10).' : (others.length ? 'Conflit : déjà utilisée par ' + others.map(function (o) { return o.txt; }).join(', ') : ''),
         setName: function (e) { updS({ name: e.target.value }); }, setIp: function (e) { updS({ ip: ipClean(e.target.value), clashOk: false, err: '' }); }, setLoc: function (e) { updS({ loc: e.target.value }); },
+        hasLoc: self.state.net.zones.length > 0 || self.state.net.switches.some(function (w) { return w.loc; }),
+        locChips: (function () {
+          var L = [], add = function (t) { t = (t || '').trim(); if (t && L.indexOf(t) < 0) L.push(t); };
+          self.state.net.zones.forEach(add);
+          self.state.net.devices.forEach(function (d) { if (d.zone && d.sub) add(d.zone + ' / ' + d.sub); });
+          self.state.net.switches.forEach(function (w) { add(w.loc); });
+          return L.map(function (t) { var on = (SE.loc || '').trim() === t; return { label: t, on: on, style: chipStyle(on), pick: function () { updS({ loc: on ? '' : t }); } }; });
+        })(),
         close: set({ swEdit: null }),
         canDelete: SE.idx !== null, delLabel: SE.delArm ? 'Confirmer' : 'Supprimer',
         btnCols: SE.idx !== null ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
