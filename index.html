@@ -1658,7 +1658,7 @@ var NET_CAT = [
   { id: 'other', cat: 'Autre', name: 'Autre appareil', ports: 1, proto: '' }
 ];
 /* switchs : une seule IP (optionnelle) */
-var SW_CAT = [{ id: 'gc30i', name: 'GigaCore 30i', brand: 'Luminex' }, { id: 'gc20t', name: 'GigaCore 20t', brand: 'Luminex' }, { id: 'gc10t', name: 'GigaCore 10t', brand: 'Luminex' }, { id: '', name: 'Autre', brand: '' }];
+var SW_CAT = [{ id: 'gc30i', name: 'GigaCore 30i', brand: 'Luminex' }, { id: 'gc20t', name: 'GigaCore 20T', brand: 'Luminex' }, { id: 'gc10t', name: 'GigaCore 10T', brand: 'Luminex' }, { id: '', name: 'Autre', brand: '' }];
 var NET_PROTOS = ['MA-Net', 'Art-Net', 'sACN', 'DMX', 'RDMnet', 'Autre'];
 /* code couleur protocole : MA-Net rouge, Art-Net orange, sACN vert, DMX bleu profond */
 var PROTO_COL = { 'MA-Net': '#FF5A5F', 'Art-Net': '#FF9F43', 'sACN': '#3FD08A', 'DMX': '#4F7BFF' };
@@ -1677,7 +1677,9 @@ function netSeed() {
     ]
   };
 }
-function netNormalize(o) { o.event = o.event || { name: '', date: '', place: '' }; o.switches = (o.switches || []).map(function (w) { return typeof w === 'string' ? { name: w, ip: '', loc: '' } : w; }); o.devices.forEach(function (d) { var c = NET_CAT.find(function (x) { return x.id === d.model; }); if (c && c.single && d.ports.length) { d.ports = [Object.assign({}, d.ports[0], { label: 'IP' })]; } }); return o; }
+function netNormalize(o) { o.event = o.event || { name: '', date: '', place: '' }; o.switches = (o.switches || []).map(function (w) { return typeof w === 'string' ? { name: w, ip: '', loc: '' } : w; });
+  var gcUp = function (t) { return String(t || '').replace(/GigaCore (20|10)t\b/g, 'GigaCore $1T'); };
+  o.switches.forEach(function (w) { w.name = gcUp(w.name); }); o.devices.forEach(function (d) { if (d.sw) d.sw = gcUp(d.sw); }); o.devices.forEach(function (d) { var c = NET_CAT.find(function (x) { return x.id === d.model; }); if (c && c.single && d.ports.length) { d.ports = [Object.assign({}, d.ports[0], { label: 'IP' })]; } }); return o; }
 function netLoad() { try { var t = window.localStorage.getItem(NET_KEY); if (t) { var o = JSON.parse(t); if (o && o.devices) return netNormalize(o); } } catch (e) {} return netSeed(); }
 /* événements enregistrés : copies complètes du mémo, gardées sur le téléphone */
 var EV_KEY = 'ntool-reseau-events-v1';
@@ -2342,7 +2344,7 @@ class Component extends DCLogic {
       hasWarn: warns.length > 0, warnTxt: warns.join('\n'),
       zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
         var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-        return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw || '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+        return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
           ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', color: p.ip && ipCount[p.ip] > 1 ? '#C62828' : '#1A1C20', pills: p.protos.map(function (x) { return { label: x, style: lightPill(x) }; }) }; }) };
       }) }; }),
       switches: N.switches.map(function (w) { var n = N.devices.filter(function (d) { return d.sw === w.name; }).length; return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(n) }; }),
@@ -2362,7 +2364,7 @@ class Component extends DCLogic {
       return { evName: pr.evName, evLine: pr.evLine, date: pr.date, summary: pr.summary, warns: warns.slice(),
         zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
           var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-          return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw || '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+          return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
             ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
         }) }; }),
         switches: N.switches.map(function (w) { return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
@@ -2396,10 +2398,18 @@ class Component extends DCLogic {
         title: NE.id ? 'Modifier l’appareil' : (NE.model ? 'Nouvel appareil' : 'Choisir le modèle'),
         choosing: !NE.model, form: !!NE.model,
         close: set({ netEdit: null }),
-        catalog: cats.map(function (c) { return { cat: c.toUpperCase(), items: NET_CAT.filter(function (x) { return x.cat === c; }).map(function (x) { return { name: x.name, meta: x.single ? '1 IP' : x.ports + (x.ports > 1 ? ' cartes réseau' : ' carte réseau') + (x.check ? ' ?' : ''), pick: function () {
+        catalog: (function (base) {
+          var i = base.findIndex(function (x) { return x.cat === 'NODES'; });
+          var swCat = { cat: 'SWITCHS', items: SW_CAT.map(function (m) { return { name: m.id ? m.brand + ' ' + m.name : 'Autre switch', meta: '1 IP (optionnelle)', pick: function () {
+            var nm = '';
+            if (m.id) { var k = 1; nm = m.name; while (self.state.net.switches.some(function (x) { return x.name === nm; })) { k++; nm = m.name + ' ' + k; } }
+            self.setState({ netEdit: null, swEdit: { idx: null, name: nm, ip: '', loc: '', model: m.id, err: '', clashOk: false, delArm: false } });
+          } }; }) };
+          base.splice(i >= 0 ? i + 1 : base.length, 0, swCat); return base;
+        })(cats.map(function (c) { return { cat: c.toUpperCase(), items: NET_CAT.filter(function (x) { return x.cat === c; }).map(function (x) { return { name: x.name, meta: x.single ? '1 IP' : x.ports + (x.ports > 1 ? ' cartes réseau' : ' carte réseau') + (x.check ? ' ?' : ''), pick: function () {
           var ports = []; for (var i = 0; i < x.ports; i++) ports.push({ label: x.single ? 'IP' : 'ETH' + i, ip: '', mask: '/16', protos: i === 0 && x.proto ? [x.proto] : [] });
           updE({ model: x.id, name: x.short || x.name.replace('grandMA3 ', 'MA3 ').replace('processing unit', 'PU'), ports: ports });
-        } }; }) }; }),
+        } }; }) }; })),
         model: cm ? cm.name : '', name: (function () {
           if (!NE.model || !NE.auto || !autoOk(NE.model)) return NE.name;
           var tmp = { id: NE.id || '__new', model: NE.model, auto: true, zone: NE.zone };
