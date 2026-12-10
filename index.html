@@ -1097,12 +1097,19 @@ input{font-family:'JetBrains Mono',monospace}
 
       <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ADRESSES IP</div>
       <sc-for list="{{ne.ports}}" as="np" hint-placeholder-count="2">
-        <div style="border-radius: 12px; border: 1px solid #2C3038; background: #0D0E10; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+        <sc-if value="{{np.isCon}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px solid #2C3038; background: #0D0E10; padding: 10px; display: flex; flex-direction: column; gap: 8px">
+          <div style="display: grid; grid-template-columns: minmax(0, 1fr) 36px; gap: 6px; align-items: center"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{np.eths}}" as="et" hint-placeholder-count="3"><button type="button" onClick="{{et.pick}}" aria-pressed="{{et.on}}" style="height: 40px; border-radius: 8px; font-size: 13px; font-weight: 700; font-family: 'JetBrains Mono', monospace; {{et.style}}">{{et.label}}</button></sc-for></div><sc-if value="{{np.canRemove}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{np.remove}}" aria-label="Supprimer ce port" style="height: 40px; width: 36px; border-radius: 9px; border: 1px solid #2C3038; background: #20232A; color: #FF8A8E; font-size: 18px">×</button></sc-if></div>
+          <div style="display: flex; gap: 6px; flex-wrap: wrap"><sc-for list="{{np.protos}}" as="pr" hint-placeholder-count="4"><button type="button" onClick="{{pr.pick}}" aria-pressed="{{pr.on}}" style="height: 32px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; {{pr.style}}">{{pr.label}}</button></sc-for></div>
+          <input type="text" inputmode="decimal" value="{{np.ip}}" onChange="{{np.setIp}}" placeholder="Adresse IP" aria-label="Adresse IP" autocomplete="off" pattern="[0-9.]*" style="height: 40px; border-radius: 9px; border: 1px solid {{np.border}}; background: #17191D; color: #EEF0F3; font-size: 16px; padding: 0 10px; box-sizing: border-box; min-width: 0; width: 100%">
+          <span style="font-size: 12px; font-weight: 600; color: #FF8A8E">{{np.conflictTxt}}</span>
+          <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap"><sc-for list="{{np.masks}}" as="mk" hint-placeholder-count="3"><button type="button" onClick="{{mk.pick}}" aria-pressed="{{mk.on}}" style="height: 32px; min-width: 48px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: 'JetBrains Mono', monospace; {{mk.style}}">{{mk.label}}</button></sc-for></div>
+        </div></sc-if><sc-if value="{{np.notCon}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 12px; border: 1px solid #2C3038; background: #0D0E10; padding: 10px; display: flex; flex-direction: column; gap: 8px">
           <div style="display: grid; grid-template-columns: 50px minmax(0, 1fr) 36px; gap: 6px; align-items: center">
             <span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #7CC4FF">{{np.label}}</span>
             <input type="text" inputmode="decimal" value="{{np.ip}}" onChange="{{np.setIp}}" placeholder="Adresse IP" aria-label="Adresse IP" autocomplete="off" pattern="[0-9.]*" style="height: 40px; border-radius: 9px; border: 1px solid {{np.border}}; background: #17191D; color: #EEF0F3; font-size: 16px; padding: 0 10px; box-sizing: border-box; min-width: 0">
             <sc-if value="{{np.canRemove}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{np.remove}}" aria-label="Supprimer ce port" style="height: 40px; width: 36px; border-radius: 9px; border: 1px solid #2C3038; background: #20232A; color: #FF8A8E; font-size: 18px">×</button></sc-if>
           </div>
+          
           <span style="font-size: 12px; font-weight: 600; color: #FF8A8E">{{np.conflictTxt}}</span>
           <div style="display: flex; gap: 6px; align-items: center; flex-wrap: wrap">
             <sc-for list="{{np.masks}}" as="mk" hint-placeholder-count="3"><button type="button" onClick="{{mk.pick}}" aria-pressed="{{mk.on}}" style="height: 32px; min-width: 48px; border-radius: 8px; font-size: 13px; font-weight: 600; font-family: 'JetBrains Mono', monospace; {{mk.style}}">{{mk.label}}</button></sc-for>
@@ -1110,9 +1117,9 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="display: flex; gap: 6px; flex-wrap: wrap">
             <sc-for list="{{np.protos}}" as="pr" hint-placeholder-count="4"><button type="button" onClick="{{pr.pick}}" aria-pressed="{{pr.on}}" style="height: 32px; padding: 0 10px; border-radius: 8px; font-size: 12.5px; font-weight: 600; {{pr.style}}">{{pr.label}}</button></sc-for>
           </div>
-        </div>
+        </div></sc-if>
       </sc-for>
-      <sc-if value="{{ne.canAddPort}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ne.addPort}}" style="height: 42px; width: 100%; border-radius: 12px; border: 1px dashed #3A3F48; background: transparent; color: #7CC4FF; font-size: 14px; font-weight: 600">+ Ajouter une carte réseau</button></sc-if>
+      <sc-if value="{{ne.canAddPort}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ne.addPort}}" disabled="{{ne.addFull}}" style="min-height: 46px; flex-shrink: 0; width: 100%; border-radius: 12px; border: 1px dashed; background: transparent; font-size: 14px; font-weight: 600; {{ne.addStyle}}">{{ne.addLabel}}</button></sc-if>
       <div style="font-size: 11.5px; color: #9AA1AC">{{ne.portNote}}</div>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Note<input type="text" value="{{ne.note}}" onChange="{{ne.setNote}}" placeholder="ex. session MA 1, univers 1 à 8" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
     </div>
@@ -2468,7 +2475,7 @@ class Component extends DCLogic {
           } }; }) };
           base.splice(i >= 0 ? i + 1 : base.length, 0, swCat); return base;
         })(cats.map(function (c) { return { cat: c.toUpperCase(), items: NET_CAT.filter(function (x) { return x.cat === c; }).map(function (x) { return { name: x.name, meta: x.single ? '1 IP' : x.ports + (x.ports > 1 ? ' cartes réseau' : ' carte réseau') + (x.check ? ' ?' : ''), pick: function () {
-          var ports = []; for (var i = 0; i < x.ports; i++) ports.push({ label: x.single ? 'IP' : 'ETH' + i, ip: '', mask: '/16', protos: i === 0 && x.proto ? [x.proto] : [] });
+          var ports = []; if (x.cat !== 'Consoles') for (var i = 0; i < x.ports; i++) ports.push({ label: x.single ? 'IP' : 'ETH' + i, ip: '', mask: '/16', protos: i === 0 && x.proto ? [x.proto] : [] });
           updE({ model: x.id, name: x.short || x.name.replace('grandMA3 ', 'MA3 ').replace('processing unit', 'PU'), ports: ports });
         } }; }) }; })),
         model: cm ? cm.name : '', name: (function () {
@@ -2488,19 +2495,32 @@ class Component extends DCLogic {
         switches: N.switches.map(function (w0) { var w = w0.name, on = NE.sw === w; return { label: w, on: on, style: chipStyle(on), pick: function () { updE({ sw: on ? '' : w }); } }; }),
         addZone: function () { var z = self.state.netEdit.newZone.trim(); if (!z) return; var n2 = Object.assign({}, self.state.net, { zones: self.state.net.zones.indexOf(z) < 0 ? self.state.net.zones.concat([z]) : self.state.net.zones }); setNet(n2); updE({ zone: z, newZone: '' }); },
         addSw: function () { var w = self.state.netEdit.newSw.trim(); if (!w) return; var n2 = Object.assign({}, self.state.net, { switches: self.state.net.switches.some(function (x) { return x.name === w; }) ? self.state.net.switches : self.state.net.switches.concat([{ name: w, ip: '', loc: '' }]) }); setNet(n2); updE({ sw: w, newSw: '' }); },
-        ports: NE.ports.map(function (p, i) { return {
-          label: p.label, ip: p.ip,
+        ports: NE.ports.map(function (p, i) { var isCon = !!(cm && cm.cat === 'Consoles'); return {
+          label: p.label, ip: p.ip, isCon: isCon, notCon: !isCon,
+          eths: ['ETH0', 'ETH1', 'ETH2'].map(function (eLab) { var on = p.label === eLab; return { label: eLab, on: on, style: chipStyle(on), pick: function () { updP(i, function (q) { q.label = eLab; return q; }); } }; }),
           conflictTxt: (function () { if (!p.ip) return ''; if (!ipValid(p.ip)) return 'Adresse invalide (format 192.168.1.10).'; var o = (ipOwners[p.ip] || []).filter(function (x) { return x.id !== NE.id; }); var same = NE.ports.filter(function (q, j) { return j !== i && q.ip === p.ip; }).length; return o.length ? 'Conflit : déjà utilisée par ' + o.map(function (x) { return x.txt; }).join(', ') : (same ? 'Conflit : même IP sur un autre port de cet appareil' : ''); })(),
           border: p.ip && (!ipValid(p.ip) || (ipOwners[p.ip] || []).some(function (x) { return x.id !== NE.id; })) ? '#FF5A5F' : '#2C3038',
           canRemove: !(cm && cm.single),
           setIp: function (e) { var v = ipClean(e.target.value); updP(i, function (q) { q.ip = v; return q; }); },
-          remove: function () { var E4 = self.state.netEdit; updE({ ports: E4.ports.filter(function (x, j) { return j !== i; }).map(function (x, j) { return Object.assign({}, x, { label: 'ETH' + j }); }) }); },
+          remove: function () { var E4 = self.state.netEdit, rest = E4.ports.filter(function (x, j) { return j !== i; }); updE({ ports: isCon ? rest : rest.map(function (x, j) { return Object.assign({}, x, { label: 'ETH' + j }); }) }); },
           masks: NET_MASKS.map(function (m) { var on = p.mask === m; return { label: m, on: on, style: chipStyle(on), pick: function () { updP(i, function (q) { q.mask = m; return q; }); } }; }),
           protos: NET_PROTOS.map(function (pr) { var on = p.protos.indexOf(pr) >= 0; return { label: pr, on: on, style: protoChip(pr, on), pick: function () { updP(i, function (q) { q.protos = on ? q.protos.filter(function (x) { return x !== pr; }) : q.protos.concat([pr]); return q; }); } }; })
         }; }),
         canAddPort: !(cm && cm.single),
-        addPort: function () { var E4 = self.state.netEdit; updE({ ports: E4.ports.concat([{ label: 'ETH' + E4.ports.length, ip: '', mask: '/16', protos: [] }]) }); },
-        portNote: cm && cm.single ? 'Un node n’a qu’une seule adresse IP.' : (cm && cm.check ? 'Une IP par carte réseau, protocole au choix sur chacune. Nombre de cartes à confirmer pour ce modèle.' : 'Une IP par carte réseau, protocole au choix sur chacune.'),
+        conPorts: !!(cm && cm.cat === 'Consoles'),
+        addLabel: (cm && cm.cat === 'Consoles') ? '+ Ajouter un protocole' : '+ Ajouter une carte réseau',
+        addFull: !!(cm && cm.cat === 'Consoles') && NE.ports.length >= 5,
+        addStyle: (cm && cm.cat === 'Consoles') && NE.ports.length >= 5 ? 'color: #5A616C; border-color: #2C3038; opacity: 0.6' : 'color: #7CC4FF; border-color: #3A3F48',
+        addPort: function () {
+          var E4 = self.state.netEdit;
+          if (cm && cm.cat === 'Consoles') {
+            if (E4.ports.length >= 5) return;
+            var used = E4.ports.map(function (q) { return q.label; }), free = ['ETH0', 'ETH1', 'ETH2'].filter(function (x) { return used.indexOf(x) < 0; })[0] || 'ETH0';
+            updE({ ports: E4.ports.concat([{ label: free, ip: '', mask: '/16', protos: [] }]) }); return;
+          }
+          updE({ ports: E4.ports.concat([{ label: 'ETH' + E4.ports.length, ip: '', mask: '/16', protos: [] }]) });
+        },
+        portNote: (cm && cm.cat === 'Consoles') ? (NE.ports.length ? 'Jusqu’à 5 protocoles. Plusieurs protocoles peuvent partager le même port ETH.' : 'Ajoute un protocole : choix du port ETH, protocole, adresse IP et masque.') : cm && cm.single ? 'Un node n’a qu’une seule adresse IP.' : (cm && cm.check ? 'Une IP par carte réseau, protocole au choix sur chacune. Nombre de cartes à confirmer pour ce modèle.' : 'Une IP par carte réseau, protocole au choix sur chacune.'),
         canDelete: !!NE.id, delLabel: NE.delArm ? 'Confirmer' : 'Supprimer',
         btnCols: NE.id ? 'repeat(3, minmax(0, 1fr))' : 'repeat(2, minmax(0, 1fr))',
         del: function () { var E4 = self.state.netEdit; if (!E4.delArm) { updE({ delArm: true }); return; } setNet(Object.assign({}, self.state.net, { devices: netRename(self.state.net.devices.filter(function (d) { return d.id !== E4.id; })) })); self.setState({ netEdit: null }); },
