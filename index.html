@@ -2229,7 +2229,7 @@ class Component extends DCLogic {
       var pr = protosOf(d), k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return pr.indexOf(x) >= 0; });
       return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), name: d.name, model: catOf(d.model).name + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
         conflict: d.ports.some(function (p) { return p.ip && ipCount[p.ip] > 1; }),
-        accent: k ? PROTO_COL[k] : '#3A3F48',
+        accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || '#3A3F48') : (k ? PROTO_COL[k] : '#3A3F48'),
         pills: pr.map(function (x) { return { label: x, style: protoStyle(x) }; }),
         ports: d.ports.map(function (p) { var dup = p.ip && ipCount[p.ip] > 1, bad = p.ip && !ipValid(p.ip); return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '— libre', color: dup || bad ? '#FF8A8E' : (p.ip ? '#EEF0F3' : '#6B727D'), pills: p.protos.map(function (x) { return { label: x, style: protoStyle(x) }; }) }; }) };
     };
