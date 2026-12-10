@@ -1032,7 +1032,7 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 6px; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; color: #555B66"><span>APPAREIL</span><span>SWITCH</span><span>IP · MASQUE · PROTOCOLES</span></div>
           <sc-for list="{{pz.rows}}" as="rw" hint-placeholder-count="2">
             <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 6px; font-size: 10.5px; border-left: 3px solid {{rw.bar}}; padding: 3px 0 3px 6px; border-bottom: 1px solid #ECEEF1">
-              <span style="display: flex; flex-direction: column"><b>{{rw.name}}</b><span style="font-size: 9px; color: #555B66">{{rw.model}}</span><sc-if value="{{rw.hasVer}}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; color: #555B66; font-weight: 600">{{rw.ver}}</span></sc-if><span style="font-size: 9px; color: #555B66; font-style: italic">{{rw.note}}</span></span>
+              <span style="display: flex; flex-direction: column"><b>{{rw.name}}</b><sc-if value="{{rw.hasTags}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 3px; flex-wrap: wrap; margin: 1px 0"><sc-for list="{{rw.tags}}" as="tg" hint-placeholder-count="1"><span style="{{tg.style}}">{{tg.t}}</span></sc-for></span></sc-if><span style="font-size: 9px; color: #555B66">{{rw.model}}</span><sc-if value="{{rw.hasVer}}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; color: #555B66; font-weight: 600">{{rw.ver}}</span></sc-if><span style="font-size: 9px; color: #555B66; font-style: italic">{{rw.note}}</span></span>
               <span>{{rw.sw}}</span>
               <span style="display: flex; flex-direction: column; gap: 2px">
                 <sc-for list="{{rw.ports}}" as="rp" hint-placeholder-count="1">
@@ -1048,7 +1048,7 @@ input{font-family:'JetBrains Mono',monospace}
         <div style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 1px; border-bottom: 1px solid #C9CDD3; padding-bottom: 2px">SWITCHS</div>
         <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) 40px; gap: 6px; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; color: #555B66"><span>NOM</span><span>IP</span><span>EMPLACEMENT</span><span>APP.</span></div>
         <sc-for list="{{pr.switches}}" as="ps" hint-placeholder-count="2">
-          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) 40px; gap: 6px; font-size: 10.5px; border-left: 3px solid #4A90C8; padding: 3px 0 3px 6px; border-bottom: 1px solid #ECEEF1"><b>{{ps.name}}</b><span style="font-family: 'JetBrains Mono', monospace">{{ps.ip}}</span><span>{{ps.loc}}</span><span>{{ps.count}}</span></div>
+          <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) minmax(0, 1.4fr) 40px; gap: 6px; font-size: 10.5px; border-left: 3px solid #4A90C8; padding: 3px 0 3px 6px; border-bottom: 1px solid #ECEEF1"><span style="display: flex; flex-direction: column"><b>{{ps.name}}</b><sc-if value="{{ps.hasTags}}" hint-placeholder-val="{{ false }}"><span style="display: flex; gap: 3px; flex-wrap: wrap; margin: 1px 0"><sc-for list="{{ps.tags}}" as="tg" hint-placeholder-count="1"><span style="{{tg.style}}">{{tg.t}}</span></sc-for></span></sc-if></span><span style="font-family: 'JetBrains Mono', monospace">{{ps.ip}}</span><span>{{ps.loc}}</span><span>{{ps.count}}</span></div>
         </sc-for>
       </div>
       </sc-if>
@@ -1388,6 +1388,11 @@ input{font-family:'JetBrains Mono',monospace}
       ctx.text(label, x + 3, y, s, F.b, color);
       return w;
     };
+    ctx.tags = function (x, y, tags) {
+      (tags || []).forEach(function (g) { var s = 6.8, w = F.b.widthOfTextAtSize(g.t, s) + 8;
+        ctx.page.drawRectangle({ x: x, y: y - 2.6, width: w, height: 10, color: hex(g.c) });
+        ctx.text(g.t, x + 4, y, s, F.b, '#111111'); x += w + 3; });
+    };
     ctx.ensure = function (h, onBreak) { if (ctx.y - h < M + 18) { ctx.newPage(); if (onBreak) onBreak(); } };
     ctx.header = function (kind, p) {
       var W = A4[0];
@@ -1441,13 +1446,14 @@ input{font-family:'JetBrains Mono',monospace}
       c.section('ZONE ' + z.title.toUpperCase(), z.rows.length + ' appareil' + (z.rows.length > 1 ? 's' : ''));
       colHead();
       z.rows.forEach(function (r) {
-        var lines = 2 + (r.ver ? 1 : 0) + (r.note ? 1 : 0), h = Math.max(lines * 10, r.ports.length * 11.5) + 6;
+        var nt = r.tags && r.tags.length ? 1 : 0, lines = 2 + nt + (r.ver ? 1 : 0) + (r.note ? 1 : 0), h = Math.max(lines * 10, r.ports.length * 11.5) + 6;
         c.ensure(h, function () { c.section('ZONE ' + z.title.toUpperCase() + ' (suite)'); colHead(); });
         var top = c.y;
         c.bar(M, top - h + 2, h - 4, r.bar);
         c.text(r.name, cx.name, top - 10, 9, F.b, INK, 160);
-        c.text(r.model, cx.name, top - 20, 7, F.r, GREY, 160);
-        var ny = top - 30; if (r.ver) { c.text(r.ver, cx.name, ny, 7, F.b, GREY, 160); ny -= 10; }
+        if (nt) c.tags(cx.name, top - 21, r.tags);
+        c.text(r.model, cx.name, top - 20 - nt * 11, 7, F.r, GREY, 160);
+        var ny = top - 30 - nt * 11; if (r.ver) { c.text(r.ver, cx.name, ny, 7, F.b, GREY, 160); ny -= 10; }
         if (r.note) c.text(r.note, cx.name, ny, 7, F.r, GREY, 160);
         c.wrap2(r.sw, 8.5, F.r, 112).forEach(function (ln, j) { c.text(ln, cx.sw, top - 10 - j * 10, 8.5, F.r, INK, 112); });
         r.ports.forEach(function (pt, i) {
@@ -1466,10 +1472,10 @@ input{font-family:'JetBrains Mono',monospace}
       var sx = { n: M + 7, ip: M + 175, loc: M + 268, k: W - M };
       c.text('NOM', sx.n, c.y - 7, 6.5, F.b, GREY); c.text('IP', sx.ip, c.y - 7, 6.5, F.b, GREY); c.text('EMPLACEMENT', sx.loc, c.y - 7, 6.5, F.b, GREY); c.text('APPAREILS', sx.k, c.y - 7, 6.5, F.b, GREY, 0, 'right'); c.y -= 11;
       p.switches.forEach(function (w) {
-        var nl = c.wrap2(w.name, 9, F.b, 160), rh = 16 + (nl.length - 1) * 11;
+        var nl = c.wrap2(w.name, 9, F.b, 160), wt = w.tags && w.tags.length ? 1 : 0, rh = 16 + (nl.length - 1) * 11 + wt * 12;
         c.ensure(rh); var top = c.y;
         c.bar(M, top - rh + 2, rh - 4, '#4A90C8');
-        nl.forEach(function (ln, j) { c.text(ln, sx.n, top - 10 - j * 11, 9, F.b, INK, 160); }); c.text(w.ip, sx.ip, top - 10, 8.5, F.mb, INK, 88); c.text(w.loc, sx.loc, top - 10, 8.5, F.r, INK, 200); c.text(w.count, sx.k, top - 10, 8.5, F.r, INK, 0, 'right');
+        nl.forEach(function (ln, j) { c.text(ln, sx.n, top - 10 - j * 11, 9, F.b, INK, 160); }); if (wt) c.tags(sx.n, top - 10 - nl.length * 11 - 1, w.tags); c.text(w.ip, sx.ip, top - 10, 8.5, F.mb, INK, 88); c.text(w.loc, sx.loc, top - 10, 8.5, F.r, INK, 200); c.text(w.count, sx.k, top - 10, 8.5, F.r, INK, 0, 'right');
         c.y = top - rh; c.line(M + 6, c.y + 1, W - M, c.y + 1, 0.4, SOFT);
       });
     }
@@ -1715,6 +1721,7 @@ function maMode(d) { var f = maFam(d.model); return f === 'ma3' ? (d.swMode === 
 function maVer(d) { var m = maMode(d); if (!m) return ''; var l = MA_VER[m]; return l.indexOf(d.swVer) >= 0 ? d.swVer : l[0]; }
 function maTxt(d) { var m = maMode(d); return m ? ' · ' + m.toUpperCase() + ' v' + maVer(d) : ''; }
 function roleChipStyle(r, on) { var c = ROLE_COL[r]; return on ? 'background: ' + c + '2E; border: 1.5px solid ' + c + '; color: ' + c : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC'; }
+function roleTags(x) { var L = []; if (x.role && ROLE_COL[x.role]) L.push(x.role); if (x.accueil) L.push('accueil'); return L.map(function (r) { return { t: r.toUpperCase(), c: ROLE_COL[r], style: 'background: ' + ROLE_COL[r] + '; color: #111; font-size: 8px; font-weight: 800; letter-spacing: 0.6px; border-radius: 3px; padding: 1px 5px' }; }); }
 function roleTag(x) { return [x.role ? x.role.toUpperCase() : '', x.accueil ? 'ACCUEIL' : ''].filter(function (t) { return t; }).join(' - '); }
 function roleBadge(r) { var c = ROLE_COL[r]; return c ? 'background: ' + c + '26; color: ' + c + '; border: 1px solid ' + c + '99' : ''; }
 /* nom automatique des switchs : modèle - emplacement, puis x/y si plusieurs identiques au même endroit ; les appareils suivent le renommage */
@@ -2465,10 +2472,10 @@ class Component extends DCLogic {
       hasWarn: warns.length > 0, warnTxt: warns.join('\n'),
       zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
         var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-        return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+        return { name: d.name, tags: roleTags(d), hasTags: roleTags(d).length > 0, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
           ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', color: p.ip && ipCount[p.ip] > 1 ? '#C62828' : '#1A1C20', pills: p.protos.map(function (x) { return { label: x, style: lightPill(x) }; }) }; }) };
       }) }; }),
-      switches: N.switches.map(function (w) { var n = N.devices.filter(function (d) { return d.sw === w.name; }).length; return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(n) }; }),
+      switches: N.switches.map(function (w) { var n = N.devices.filter(function (d) { return d.sw === w.name; }).length; return { name: w.name, tags: roleTags(w), hasTags: roleTags(w).length > 0, ip: w.ip || '—', loc: w.loc || '—', count: String(n) }; }),
       hasSw: N.switches.length > 0,
       msg: s.printMsg || '',
       close: set({ netPrint: false }),
@@ -2485,10 +2492,10 @@ class Component extends DCLogic {
       return { evName: pr.evName, evLine: pr.evLine, date: pr.date, summary: pr.summary, warns: warns.slice(),
         zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
           var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-          return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+          return { name: d.name, tags: roleTags(d), hasTags: roleTags(d).length > 0, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
             ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
         }) }; }),
-        switches: N.switches.map(function (w) { return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
+        switches: N.switches.map(function (w) { return { name: w.name, tags: roleTags(w), ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
         colors: LIGHT };
     }
     /* feuille de patch A4 */
