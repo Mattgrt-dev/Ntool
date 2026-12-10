@@ -1082,7 +1082,7 @@ input{font-family:'JetBrains Mono',monospace}
     <div class="scroll" style="overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0">
       <div style="font-size: 12px; color: #9AA1AC">{{ne.model}}</div>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de l'appareil<input type="text" value="{{ne.name}}" onChange="{{ne.setName}}" placeholder="ex. MA3 FOH principale" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-      <sc-if value="{{ne.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ne.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
+      <sc-if value="{{ne.hasRoles}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: {{ne.roleCols}}; gap: 6px"><sc-for list="{{ne.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
       <sc-if value="{{ne.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">{{ne.autoNote}}</span></sc-if>
       <sc-if value="{{ne.autoOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ne.autoBack}}" style="align-self: flex-start; margin-top: -4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3038; background: transparent; color: #7CC4FF; font-size: 12.5px; font-weight: 600">Revenir au nom automatique</button></sc-if>
       <sc-if value="{{ne.isMA}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
@@ -2263,7 +2263,7 @@ class Component extends DCLogic {
       var pr = protosOf(d), k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return pr.indexOf(x) >= 0; });
       return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), hasAcc: !!d.accueil, accStyle: roleBadge('accueil'), name: d.name, model: catOf(d.model).name + maTxt(d) + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
         conflict: d.ports.some(function (p) { return p.ip && ipCount[p.ip] > 1; }),
-        accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || (d.accueil ? ROLE_COL.accueil : '#3A3F48')) : (k ? PROTO_COL[k] : '#3A3F48'),
+        accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || (d.accueil ? ROLE_COL.accueil : '#3A3F48')) : (k ? PROTO_COL[k] : (d.accueil ? ROLE_COL.accueil : '#3A3F48')),
         pills: pr.map(function (x) { return { label: x, style: protoStyle(x) }; }),
         ports: d.ports.map(function (p) { var dup = p.ip && ipCount[p.ip] > 1, bad = p.ip && !ipValid(p.ip); return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '— libre', color: dup || bad ? '#FF8A8E' : (p.ip ? '#EEF0F3' : '#6B727D'), pills: p.protos.map(function (x) { return { label: x, style: protoStyle(x) }; }) }; }) };
     };
@@ -2526,8 +2526,8 @@ class Component extends DCLogic {
         })(),
         autoOn: !!NE.model && NE.auto, autoOff: !!NE.model && !NE.auto,
         autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - rôle(s) - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
-        isConsole: !!NE.model && !autoOk(NE.model),
-        roles: ['main', 'backup', 'accueil'].map(function (r) { var acc = r === 'accueil', on = acc ? !!NE.accueil : NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE(acc ? { accueil: !on } : { role: on ? '' : r }); } }; }),
+        isConsole: !!NE.model && !autoOk(NE.model), hasRoles: !!NE.model, roleCols: NE.model && !autoOk(NE.model) ? 'repeat(3, minmax(0, 1fr))' : 'repeat(3, minmax(0, 1fr))',
+        roles: (NE.model && !autoOk(NE.model) ? ['main', 'backup', 'accueil'] : ['accueil']).map(function (r) { var acc = r === 'accueil', on = acc ? !!NE.accueil : NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE(acc ? { accueil: !on } : { role: on ? '' : r }); } }; }),
         isMA: !!maFam(NE.model), isMA3: maFam(NE.model) === 'ma3',
         modes: ['ma3', 'ma2'].map(function (m) { var on = maMode(NE) === m; return { label: 'MODE ' + m.toUpperCase(), on: on, style: on ? 'background: #7CC4FF26; border: 1.5px solid #7CC4FF; color: #7CC4FF' : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC', pick: function () { if (!on) updE({ swMode: m, swVer: MA_VER[m][0] }); } }; }),
         verLabel: 'Version du software ' + (maMode(NE) === 'ma2' ? 'grandMA2' : 'grandMA3'),
@@ -2578,7 +2578,7 @@ class Component extends DCLogic {
           if (badP) { updE({ err: badP.label + ' : adresse IP invalide (format 192.168.1.10).' }); return; }
           var clash = E4.ports.find(function (p) { return p.ip && (ipOwners[p.ip] || []).some(function (x) { return x.id !== E4.id; }); });
           if (clash && !E4.clashOk) { updE({ err: 'Conflit IP sur ' + clash.label + ' (' + clash.ip + '). Touche encore Enregistrer pour garder quand même.', clashOk: true }); return; }
-          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', accueil: catOf(E4.model).cat === 'Consoles' && !!E4.accueil, swMode: maFam(E4.model) === 'ma3' ? maMode(E4) : '', swVer: maFam(E4.model) ? maVer(E4) : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
+          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', accueil: !!E4.accueil, swMode: maFam(E4.model) === 'ma3' ? maMode(E4) : '', swVer: maFam(E4.model) ? maVer(E4) : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
           var devs = E4.id ? self.state.net.devices.map(function (x) { return x.id === E4.id ? d : x; }) : self.state.net.devices.concat([d]);
           setNet(Object.assign({}, self.state.net, { devices: netRename(devs) }));
           self.setState({ netEdit: null });
