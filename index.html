@@ -1079,6 +1079,10 @@ input{font-family:'JetBrains Mono',monospace}
       <sc-if value="{{ne.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ne.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
       <sc-if value="{{ne.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">{{ne.autoNote}}</span></sc-if>
       <sc-if value="{{ne.autoOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ne.autoBack}}" style="align-self: flex-start; margin-top: -4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3038; background: transparent; color: #7CC4FF; font-size: 12.5px; font-weight: 600">Revenir au nom automatique</button></sc-if>
+      <sc-if value="{{ne.isMA}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
+        <sc-if value="{{ne.isMA3}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ne.modes}}" as="mo" hint-placeholder-count="2"><button type="button" onClick="{{mo.pick}}" aria-pressed="{{mo.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{mo.style}}">{{mo.label}}</button></sc-for></div></sc-if>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">{{ne.verLabel}}<div style="position: relative"><select value="{{ne.ver}}" onChange="{{ne.setVer}}" style="appearance: none; -webkit-appearance: none; height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 36px 0 10px; box-sizing: border-box; width: 100%"><sc-for list="{{ne.vers}}" as="vo" hint-placeholder-count="4"><option value="{{vo.v}}">{{vo.label}}</option></sc-for></select><span style="position: absolute; right: 12px; top: 50%; transform: translateY(-50%); pointer-events: none; color: #7CC4FF; font-size: 13px">▼</span></div></label>
+      </div></sc-if>
 
       <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9AA1AC">Zone
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -1680,6 +1684,11 @@ var NET_CAT = [
 var SW_CAT = [{ id: 'gc30i', name: 'GigaCore 30i', brand: 'Luminex' }, { id: 'gc20t', name: 'GigaCore 20T', brand: 'Luminex' }, { id: 'gc10t', name: 'GigaCore 10T', brand: 'Luminex' }, { id: '', name: 'Autre', brand: '' }];
 /* rôle MAIN / BACKUP (consoles et switchs) */
 var ROLE_COL = { main: '#FF7AC6', backup: '#B39DFF' };
+var MA_VER = { ma3: ['2.5.1.1', '2.5.1.0', '2.5.0.3', '2.4.2.2'], ma2: ['3.9.63.11', '3.9.63.10', '3.9.63.6'] };
+function maFam(id) { return /^ma3/.test(id || '') ? 'ma3' : (/^ma2/.test(id || '') ? 'ma2' : ''); }
+function maMode(d) { var f = maFam(d.model); return f === 'ma3' ? (d.swMode === 'ma2' ? 'ma2' : 'ma3') : f; }
+function maVer(d) { var m = maMode(d); if (!m) return ''; var l = MA_VER[m]; return l.indexOf(d.swVer) >= 0 ? d.swVer : l[0]; }
+function maTxt(d) { var m = maMode(d); return m ? ' · ' + m.toUpperCase() + ' v' + maVer(d) : ''; }
 function roleChipStyle(r, on) { var c = ROLE_COL[r]; return on ? 'background: ' + c + '2E; border: 1.5px solid ' + c + '; color: ' + c : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC'; }
 function roleBadge(r) { var c = ROLE_COL[r]; return c ? 'background: ' + c + '26; color: ' + c + '; border: 1px solid ' + c + '99' : ''; }
 /* nom automatique des switchs : modèle - emplacement, puis x/y si plusieurs identiques au même endroit ; les appareils suivent le renommage */
@@ -2224,10 +2233,10 @@ class Component extends DCLogic {
     N.devices.forEach(function (d) { d.ports.forEach(function (p) { if (p.ip && !ipValid(p.ip)) warns.push(d.name + ' ' + p.label + ' : adresse « ' + p.ip + ' » invalide.'); }); });
     N.switches.forEach(function (w) { if (w.ip && !ipValid(w.ip)) warns.push(w.name + ' : adresse « ' + w.ip + ' » invalide.'); });
     var protosOf = function (d) { var all = []; d.ports.forEach(function (p) { p.protos.forEach(function (x) { if (all.indexOf(x) < 0) all.push(x); }); }); return NET_PROTOS.filter(function (x) { return all.indexOf(x) >= 0; }); };
-    var openEdit = function (d) { return function () { self.setState({ netEdit: { id: d.id, model: d.model, name: d.name, auto: !!d.auto, role: d.role || '', zone: d.zone, sub: d.sub || '', sw: d.sw || '', note: d.note || '', ports: d.ports.map(function (p) { return { label: p.label, ip: p.ip, mask: p.mask, protos: p.protos.slice() }; }), newZone: '', newSw: '', err: '', delArm: false } }); }; };
+    var openEdit = function (d) { return function () { self.setState({ netEdit: { id: d.id, model: d.model, name: d.name, auto: !!d.auto, role: d.role || '', swMode: d.swMode || '', swVer: d.swVer || '', zone: d.zone, sub: d.sub || '', sw: d.sw || '', note: d.note || '', ports: d.ports.map(function (p) { return { label: p.label, ip: p.ip, mask: p.mask, protos: p.protos.slice() }; }), newZone: '', newSw: '', err: '', delArm: false } }); }; };
     var devCard = function (d) {
       var pr = protosOf(d), k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return pr.indexOf(x) >= 0; });
-      return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), name: d.name, model: catOf(d.model).name + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
+      return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), name: d.name, model: catOf(d.model).name + maTxt(d) + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
         conflict: d.ports.some(function (p) { return p.ip && ipCount[p.ip] > 1; }),
         accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || '#3A3F48') : (k ? PROTO_COL[k] : '#3A3F48'),
         pills: pr.map(function (x) { return { label: x, style: protoStyle(x) }; }),
@@ -2412,7 +2421,7 @@ class Component extends DCLogic {
       hasWarn: warns.length > 0, warnTxt: warns.join('\n'),
       zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
         var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-        return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+        return { name: d.name, model: catOf(d.model).name + maTxt(d) + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
           ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', color: p.ip && ipCount[p.ip] > 1 ? '#C62828' : '#1A1C20', pills: p.protos.map(function (x) { return { label: x, style: lightPill(x) }; }) }; }) };
       }) }; }),
       switches: N.switches.map(function (w) { var n = N.devices.filter(function (d) { return d.sw === w.name; }).length; return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(n) }; }),
@@ -2432,7 +2441,7 @@ class Component extends DCLogic {
       return { evName: pr.evName, evLine: pr.evLine, date: pr.date, summary: pr.summary, warns: warns.slice(),
         zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
           var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-          return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+          return { name: d.name, model: catOf(d.model).name + maTxt(d) + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
             ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
         }) }; }),
         switches: N.switches.map(function (w) { return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
@@ -2488,6 +2497,11 @@ class Component extends DCLogic {
         autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - MAIN/BACKUP - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
         isConsole: !!NE.model && !autoOk(NE.model),
         roles: ['main', 'backup'].map(function (r) { var on = NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE({ role: on ? '' : r }); } }; }),
+        isMA: !!maFam(NE.model), isMA3: maFam(NE.model) === 'ma3',
+        modes: ['ma3', 'ma2'].map(function (m) { var on = maMode(NE) === m; return { label: 'MODE ' + m.toUpperCase(), on: on, style: on ? 'background: #7CC4FF26; border: 1.5px solid #7CC4FF; color: #7CC4FF' : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC', pick: function () { if (!on) updE({ swMode: m, swVer: MA_VER[m][0] }); } }; }),
+        verLabel: 'Version du software ' + (maMode(NE) === 'ma2' ? 'grandMA2' : 'grandMA3'),
+        ver: maVer(NE), setVer: function (e) { updE({ swVer: e.target.value }); },
+        vers: maMode(NE) ? MA_VER[maMode(NE)].map(function (v, j) { return { v: v, label: 'V ' + v + (j === 0 ? '  (dernière)' : '') }; }) : [],
         autoBack: function () { updE({ auto: true }); }, sub: NE.sub, note: NE.note, newZone: NE.newZone, newSw: NE.newSw, err: NE.err,
         setName: function (e) { updE({ name: e.target.value, auto: false }); }, setSub: function (e) { updE({ sub: e.target.value }); }, setNote: function (e) { updE({ note: e.target.value }); },
         setNewZone: function (e) { updE({ newZone: e.target.value }); }, setNewSw: function (e) { updE({ newSw: e.target.value }); },
@@ -2532,7 +2546,7 @@ class Component extends DCLogic {
           if (badP) { updE({ err: badP.label + ' : adresse IP invalide (format 192.168.1.10).' }); return; }
           var clash = E4.ports.find(function (p) { return p.ip && (ipOwners[p.ip] || []).some(function (x) { return x.id !== E4.id; }); });
           if (clash && !E4.clashOk) { updE({ err: 'Conflit IP sur ' + clash.label + ' (' + clash.ip + '). Touche encore Enregistrer pour garder quand même.', clashOk: true }); return; }
-          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
+          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', swMode: maFam(E4.model) === 'ma3' ? maMode(E4) : '', swVer: maFam(E4.model) ? maVer(E4) : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
           var devs = E4.id ? self.state.net.devices.map(function (x) { return x.id === E4.id ? d : x; }) : self.state.net.devices.concat([d]);
           setNet(Object.assign({}, self.state.net, { devices: netRename(devs) }));
           self.setState({ netEdit: null });
