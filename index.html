@@ -949,11 +949,17 @@ input{font-family:'JetBrains Mono',monospace}
     <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom du switch<input type="text" value="{{se.nameShown}}" onChange="{{se.setName}}" placeholder="ex. Switch FOH" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
     <sc-if value="{{se.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">Nom automatique : modèle - emplacement, et x/y si plusieurs identiques au même endroit. Tape un autre nom pour le changer.</span></sc-if>
     <sc-if value="{{se.autoOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{se.autoBack}}" style="align-self: flex-start; margin-top: -4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3038; background: transparent; color: #7CC4FF; font-size: 12.5px; font-weight: 600">Revenir au nom automatique</button></sc-if>
-      <sc-if value="{{se.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{se.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
+      <sc-if value="{{se.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{se.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
     <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Adresse IP (optionnelle)<input type="text" inputmode="decimal" value="{{se.ip}}" onChange="{{se.setIp}}" placeholder="ex. 192.168.1.250" autocomplete="off" pattern="[0-9.]*" style="height: 44px; border-radius: 10px; border: 1px solid {{se.ipBorder}}; background: #0D0E10; color: #EEF0F3; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
     <span style="font-size: 12px; font-weight: 600; color: #FF8A8E; margin-top: -6px">{{se.conflictTxt}}</span>
-    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Emplacement<input type="text" value="{{se.loc}}" onChange="{{se.setLoc}}" placeholder="ex. Régie FOH, rack lumière" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-    <sc-if value="{{se.hasLoc}}" hint-placeholder-val="{{ true }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px"><sc-for list="{{se.locChips}}" as="lc" hint-placeholder-count="3"><button type="button" onClick="{{lc.pick}}" aria-pressed="{{lc.on}}" style="min-height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{lc.style}}">{{lc.label}}</button></sc-for></div></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9AA1AC">Zone
+        <div style="display: flex; flex-wrap: wrap; gap: 6px">
+          <sc-for list="{{se.zones}}" as="z" hint-placeholder-count="3"><button type="button" onClick="{{z.pick}}" aria-pressed="{{z.on}}" style="height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{z.style}}">{{z.label}}</button></sc-for>
+        </div>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px"><input type="text" value="{{se.newZone}}" onChange="{{se.setNewZone}}" placeholder="Nouvelle zone (ex. Plateau)" aria-label="Nouvelle zone" style="height: 38px; border-radius: 9px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; min-width: 0"><button type="button" onClick="{{se.addZone}}" style="height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-weight: 600">Ajouter</button></div>
+      </div>
+    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Sous-zone<input type="text" value="{{se.sub}}" onChange="{{se.setSub}}" placeholder="ex. Régie lumière, Jardin, Cour" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
+      <sc-if value="{{se.hasSubs}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px"><sc-for list="{{se.subChips}}" as="sc" hint-placeholder-count="2"><button type="button" onClick="{{sc.pick}}" aria-pressed="{{sc.on}}" style="height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{sc.style}}">{{sc.label}}</button></sc-for></div></sc-if>
     <div style="font-size: 12.5px; color: #FF8A8E; min-height: 16px">{{se.err}}</div>
     <div style="display: grid; grid-template-columns: {{se.btnCols}}; gap: 8px">
       <sc-if value="{{se.canDelete}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{se.del}}" style="height: 48px; width: 100%; border-radius: 12px; border: 1px solid #FF5A5F66; background: transparent; color: #FF8A8E; font-weight: 600">{{se.delLabel}}</button></sc-if>
@@ -1076,7 +1082,7 @@ input{font-family:'JetBrains Mono',monospace}
     <div class="scroll" style="overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0">
       <div style="font-size: 12px; color: #9AA1AC">{{ne.model}}</div>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de l'appareil<input type="text" value="{{ne.name}}" onChange="{{ne.setName}}" placeholder="ex. MA3 FOH principale" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-      <sc-if value="{{ne.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ne.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
+      <sc-if value="{{ne.isConsole}}" hint-placeholder-val="{{ false }}"><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{ne.roles}}" as="ro" hint-placeholder-count="2"><button type="button" onClick="{{ro.pick}}" aria-pressed="{{ro.on}}" style="height: 38px; border-radius: 10px; font-size: 13px; font-weight: 700; letter-spacing: 1px; {{ro.style}}">{{ro.label}}</button></sc-for></div></sc-if>
       <sc-if value="{{ne.autoOn}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11.5px; color: #9AA1AC; margin-top: -4px">{{ne.autoNote}}</span></sc-if>
       <sc-if value="{{ne.autoOff}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{ne.autoBack}}" style="align-self: flex-start; margin-top: -4px; height: 32px; padding: 0 10px; border-radius: 8px; border: 1px solid #2C3038; background: transparent; color: #7CC4FF; font-size: 12.5px; font-weight: 600">Revenir au nom automatique</button></sc-if>
       <sc-if value="{{ne.isMA}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
@@ -1091,6 +1097,7 @@ input{font-family:'JetBrains Mono',monospace}
         <div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px"><input type="text" value="{{ne.newZone}}" onChange="{{ne.setNewZone}}" placeholder="Nouvelle zone (ex. Plateau)" aria-label="Nouvelle zone" style="height: 38px; border-radius: 9px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; min-width: 0"><button type="button" onClick="{{ne.addZone}}" style="height: 38px; padding: 0 12px; border-radius: 9px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-weight: 600">Ajouter</button></div>
       </div>
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Sous-zone<input type="text" value="{{ne.sub}}" onChange="{{ne.setSub}}" placeholder="ex. Régie lumière, Jardin, Cour" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
+      <sc-if value="{{ne.hasSubs}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: -4px"><sc-for list="{{ne.subChips}}" as="sc" hint-placeholder-count="2"><button type="button" onClick="{{sc.pick}}" aria-pressed="{{sc.on}}" style="height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{sc.style}}">{{sc.label}}</button></sc-for></div></sc-if>
 
       <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #9AA1AC">Branché sur le switch
         <div style="display: flex; flex-wrap: wrap; gap: 6px">
@@ -1363,6 +1370,14 @@ input{font-family:'JetBrains Mono',monospace}
       ctx.page.drawText(t, { x: align === 'right' ? x - w : x, y: y, size: size, font: font, color: hex(color || INK) });
       return w;
     };
+    ctx.wrap2 = function (t, size, font, maxW) {
+      t = clean(t); font = font || F.r; if (font.widthOfTextAtSize(t, size) <= maxW) return [t];
+      var words = t.split(' '), a = '';
+      for (var i = 0; i < words.length; i++) { var tr = a ? a + ' ' + words[i] : words[i]; if (a && font.widthOfTextAtSize(tr, size) > maxW) break; a = tr; }
+      if (font.widthOfTextAtSize(a, size) > maxW) { var k = a.length; while (k > 1 && font.widthOfTextAtSize(a.slice(0, k), size) > maxW) k--; return [a.slice(0, k), t.slice(k).trim()]; }
+      var rest = words.slice(i).join(' ');
+      return rest ? [a, rest] : [a];
+    };
     ctx.line = function (x1, y1, x2, y2, th, color) { ctx.page.drawLine({ start: { x: x1, y: y1 }, end: { x: x2, y: y2 }, thickness: th, color: hex(color || RULE) }); };
     ctx.bar = function (x, y, h, color) { ctx.page.drawRectangle({ x: x, y: y, width: 2.4, height: h, color: hex(color) }); };
     ctx.pill = function (x, y, label, color) {
@@ -1418,7 +1433,7 @@ input{font-family:'JetBrains Mono',monospace}
       p.warns.forEach(function (w, i) { c.text(w, M + 6, c.y - 11 - i * 10, 8, F.r, '#C62828', W - 2 * M - 12); });
       c.y -= h + 10;
     }
-    var cx = { name: M + 7, sw: M + 175, ip: M + 268 };
+    var cx = { name: M + 7, sw: M + 172, ip: M + 290 };
     function colHead() { c.text('APPAREIL', cx.name, c.y - 7, 6.5, F.b, GREY); c.text('SWITCH', cx.sw, c.y - 7, 6.5, F.b, GREY); c.text('IP · MASQUE · PROTOCOLES', cx.ip, c.y - 7, 6.5, F.b, GREY); c.y -= 11; }
     p.zones.forEach(function (z) {
       c.section('ZONE ' + z.title.toUpperCase(), z.rows.length + ' appareil' + (z.rows.length > 1 ? 's' : ''));
@@ -1432,7 +1447,7 @@ input{font-family:'JetBrains Mono',monospace}
         c.text(r.model, cx.name, top - 20, 7, F.r, GREY, 160);
         var ny = top - 30; if (r.ver) { c.text(r.ver, cx.name, ny, 7, F.b, GREY, 160); ny -= 10; }
         if (r.note) c.text(r.note, cx.name, ny, 7, F.r, GREY, 160);
-        c.text(r.sw, cx.sw, top - 10, 8.5, F.r, INK, 88);
+        c.wrap2(r.sw, 8.5, F.r, 112).forEach(function (ln, j) { c.text(ln, cx.sw, top - 10 - j * 10, 8.5, F.r, INK, 112); });
         r.ports.forEach(function (pt, i) {
           var yy = top - 10 - i * 11.5, xx = cx.ip;
           c.text(pt.label, xx, yy, 7, F.r, GREY); xx += 26;
@@ -1449,10 +1464,11 @@ input{font-family:'JetBrains Mono',monospace}
       var sx = { n: M + 7, ip: M + 175, loc: M + 268, k: W - M };
       c.text('NOM', sx.n, c.y - 7, 6.5, F.b, GREY); c.text('IP', sx.ip, c.y - 7, 6.5, F.b, GREY); c.text('EMPLACEMENT', sx.loc, c.y - 7, 6.5, F.b, GREY); c.text('APPAREILS', sx.k, c.y - 7, 6.5, F.b, GREY, 0, 'right'); c.y -= 11;
       p.switches.forEach(function (w) {
-        c.ensure(16); var top = c.y;
-        c.bar(M, top - 14, 12, '#4A90C8');
-        c.text(w.name, sx.n, top - 10, 9, F.b, INK, 160); c.text(w.ip, sx.ip, top - 10, 8.5, F.mb, INK, 88); c.text(w.loc, sx.loc, top - 10, 8.5, F.r, INK, 200); c.text(w.count, sx.k, top - 10, 8.5, F.r, INK, 0, 'right');
-        c.y = top - 16; c.line(M + 6, c.y + 1, W - M, c.y + 1, 0.4, SOFT);
+        var nl = c.wrap2(w.name, 9, F.b, 160), rh = 16 + (nl.length - 1) * 11;
+        c.ensure(rh); var top = c.y;
+        c.bar(M, top - rh + 2, rh - 4, '#4A90C8');
+        nl.forEach(function (ln, j) { c.text(ln, sx.n, top - 10 - j * 11, 9, F.b, INK, 160); }); c.text(w.ip, sx.ip, top - 10, 8.5, F.mb, INK, 88); c.text(w.loc, sx.loc, top - 10, 8.5, F.r, INK, 200); c.text(w.count, sx.k, top - 10, 8.5, F.r, INK, 0, 'right');
+        c.y = top - rh; c.line(M + 6, c.y + 1, W - M, c.y + 1, 0.4, SOFT);
       });
     }
     return c.finish();
@@ -1684,7 +1700,13 @@ var NET_CAT = [
 /* switchs : une seule IP (optionnelle) */
 var SW_CAT = [{ id: 'gc30i', name: 'GigaCore 30i', brand: 'Luminex' }, { id: 'gc20t', name: 'GigaCore 20T', brand: 'Luminex' }, { id: 'gc10t', name: 'GigaCore 10T', brand: 'Luminex' }, { id: '', name: 'Autre', brand: '' }];
 /* rôle MAIN / BACKUP (consoles et switchs) */
-var ROLE_COL = { main: '#FF7AC6', backup: '#B39DFF' };
+var ROLE_COL = { main: '#FF7AC6', backup: '#B39DFF', accueil: '#E4FF1A' };
+function subsFor(N, z) { var L = []; if (!z) return L; var add = function (t) { t = (t || '').trim(); if (t && L.indexOf(t) < 0) L.push(t); };
+  N.devices.forEach(function (d) { if (d.zone === z) add(d.sub); });
+  N.switches.forEach(function (w) { var l = w.loc || ''; if (l.indexOf(z + ' / ') === 0) add(l.slice(z.length + 3)); });
+  return L; }
+function locSplit(loc, zones) { loc = loc || ''; var i = loc.indexOf(' / '); if (i > 0 && zones.indexOf(loc.slice(0, i)) >= 0) return { zone: loc.slice(0, i), sub: loc.slice(i + 3) }; if (zones.indexOf(loc) >= 0) return { zone: loc, sub: '' }; return { zone: '', sub: loc }; }
+function locJoin(z, s) { return [(z || '').trim(), (s || '').trim()].filter(function (x) { return x; }).join(' / '); }
 var MA_VER = { ma3: ['2.5.1.1', '2.5.1.0', '2.5.0.3', '2.4.2.2'], ma2: ['3.9.63.11', '3.9.63.10', '3.9.63.6'] };
 function maFam(id) { var c = NET_CAT.find(function (x) { return x.id === id; }); if (!c || c.cat !== 'Consoles') return ''; return /^ma3/.test(id) ? 'ma3' : (/^ma2/.test(id) ? 'ma2' : ''); }
 function maMode(d) { var f = maFam(d.model); return f === 'ma3' ? (d.swMode === 'ma2' ? 'ma2' : 'ma3') : f; }
@@ -2272,7 +2294,7 @@ class Component extends DCLogic {
       });
       showSw = s.netType === 'all' || s.netType === 'Switchs';
     }
-    var swOpen = function (i) { return function () { var w = i === null ? { name: '', ip: '', loc: '', model: '' } : self.state.net.switches[i]; self.setState({ swEdit: { idx: i, name: w.name, auto: i === null ? true : !!w.auto, role: w.role || '', ip: w.ip, loc: w.loc, model: w.model || '', err: '', clashOk: false, delArm: false } }); }; };
+    var swOpen = function (i) { return function () { var w = i === null ? { name: '', ip: '', loc: self.state.netZone && self.state.netZone !== 'all' ? self.state.netZone : '', model: '' } : self.state.net.switches[i]; var ls = locSplit(w.loc, self.state.net.zones); self.setState({ swEdit: { zone: ls.zone, sub: ls.sub, newZone: '', idx: i, name: w.name, auto: i === null ? true : !!w.auto, role: w.role || '', ip: w.ip, loc: w.loc, model: w.model || '', err: '', clashOk: false, delArm: false } }); }; };
     var nIp = 0; N.devices.forEach(function (d) { d.ports.forEach(function (p) { if (p.ip) nIp++; }); });
     var onlySw = s.netView === 'type' && s.netType === 'Switchs';
     var EV = N.event || { name: '', date: '', place: '' };
@@ -2362,7 +2384,7 @@ class Component extends DCLogic {
         ipBorder: SE.ip && (!ipValid(SE.ip) || others.length) ? '#FF5A5F' : '#2C3038',
         nameShown: (function () {
           if (!SE.auto) return SE.name;
-          var tmp = { name: '__tmp', auto: true, model: SE.model, loc: (SE.loc || '').trim() };
+          var tmp = { name: '__tmp', auto: true, model: SE.model, loc: locJoin(SE.zone, SE.sub) };
           var list = SE.idx === null ? N.switches.concat([tmp]) : N.switches.map(function (x, j) { return j === SE.idx ? tmp : x; });
           var pos = SE.idx === null ? list.length - 1 : SE.idx;
           return swRename(list, []).switches[pos].name;
@@ -2371,7 +2393,13 @@ class Component extends DCLogic {
         setName: function (e) { updS({ name: e.target.value, auto: false }); }, setIp: function (e) { updS({ ip: ipClean(e.target.value), clashOk: false, err: '' }); },
         autoOn: !!SE.auto, autoOff: !SE.auto, autoBack: function () { updS({ auto: true }); },
         isConsole: true,
-        roles: ['main', 'backup'].map(function (r) { var on = SE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updS({ role: on ? '' : r }); } }; }), setLoc: function (e) { updS({ loc: e.target.value }); },
+        roles: ['main', 'backup', 'accueil'].map(function (r) { var on = SE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updS({ role: on ? '' : r }); } }; }), setLoc: function (e) { updS({ loc: e.target.value }); },
+        sub: SE.sub || '', newZone: SE.newZone || '',
+        setSub: function (e) { updS({ sub: e.target.value }); }, setNewZone: function (e) { updS({ newZone: e.target.value }); },
+        zones: N.zones.map(function (z) { var on = SE.zone === z; return { label: z, on: on, style: chipStyle(on), pick: function () { updS({ zone: on ? '' : z }); } }; }),
+        addZone: function () { var z = (self.state.swEdit.newZone || '').trim(); if (!z) return; if (self.state.net.zones.indexOf(z) < 0) setNet(Object.assign({}, self.state.net, { zones: self.state.net.zones.concat([z]) })); updS({ zone: z, newZone: '' }); },
+        subChips: subsFor(N, SE.zone).map(function (t) { var on = (SE.sub || '').trim() === t; return { label: t, on: on, style: chipStyle(on), pick: function () { updS({ sub: on ? '' : t }); } }; }),
+        hasSubs: subsFor(N, SE.zone).length > 0,
         hasLoc: self.state.net.zones.length > 0 || self.state.net.switches.some(function (w) { return w.loc; }),
         locChips: (function () {
           var L = [], add = function (t) { t = (t || '').trim(); if (t && L.indexOf(t) < 0) L.push(t); };
@@ -2397,7 +2425,7 @@ class Component extends DCLogic {
           if (S2.ip && !ipValid(S2.ip)) { updS({ err: 'Adresse IP invalide.' }); return; }
           var sid = S2.idx === null ? null : 'sw:' + self.state.net.switches[S2.idx].name;
           if (S2.ip && (ipOwners[S2.ip] || []).some(function (o) { return o.id !== sid; }) && !S2.clashOk) { updS({ err: 'Conflit IP. Touche encore Enregistrer pour garder quand même.', clashOk: true }); return; }
-          var w = { name: nm, auto: !!S2.auto, role: S2.role || '', ip: S2.ip, loc: S2.loc.trim(), model: S2.model || '' }, sws, devs = self.state.net.devices;
+          var w = { name: nm, auto: !!S2.auto, role: S2.role || '', ip: S2.ip, loc: locJoin(S2.zone, S2.sub), model: S2.model || '' }, sws, devs = self.state.net.devices;
           if (S2.idx === null) sws = self.state.net.switches.concat([w]);
           else { var old = self.state.net.switches[S2.idx].name; sws = self.state.net.switches.map(function (x, j) { return j === S2.idx ? w : x; }); if (old !== nm) devs = devs.map(function (d) { return d.sw === old ? Object.assign({}, d, { sw: nm }) : d; }); }
           var rn = swRename(sws, devs);
@@ -2495,16 +2523,17 @@ class Component extends DCLogic {
           return netRename(list).find(function (x) { return x.id === tmp.id; }).name;
         })(),
         autoOn: !!NE.model && NE.auto, autoOff: !!NE.model && !NE.auto,
-        autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - MAIN/BACKUP - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
+        autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - rôle - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
         isConsole: !!NE.model && !autoOk(NE.model),
-        roles: ['main', 'backup'].map(function (r) { var on = NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE({ role: on ? '' : r }); } }; }),
+        roles: ['main', 'backup', 'accueil'].map(function (r) { var on = NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE({ role: on ? '' : r }); } }; }),
         isMA: !!maFam(NE.model), isMA3: maFam(NE.model) === 'ma3',
         modes: ['ma3', 'ma2'].map(function (m) { var on = maMode(NE) === m; return { label: 'MODE ' + m.toUpperCase(), on: on, style: on ? 'background: #7CC4FF26; border: 1.5px solid #7CC4FF; color: #7CC4FF' : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC', pick: function () { if (!on) updE({ swMode: m, swVer: MA_VER[m][0] }); } }; }),
         verLabel: 'Version du software ' + (maMode(NE) === 'ma2' ? 'grandMA2' : 'grandMA3'),
         ver: maVer(NE), setVer: function (e) { updE({ swVer: e.target.value }); },
         vers: maMode(NE) ? MA_VER[maMode(NE)].map(function (v, j) { return { v: v, label: 'V ' + v + (j === 0 ? '  (dernière)' : '') }; }) : [],
         autoBack: function () { updE({ auto: true }); }, sub: NE.sub, note: NE.note, newZone: NE.newZone, newSw: NE.newSw, err: NE.err,
-        setName: function (e) { updE({ name: e.target.value, auto: false }); }, setSub: function (e) { updE({ sub: e.target.value }); }, setNote: function (e) { updE({ note: e.target.value }); },
+        setName: function (e) { updE({ name: e.target.value, auto: false }); }, setSub: function (e) { updE({ sub: e.target.value }); },
+        subChips: subsFor(N, NE.zone).map(function (t) { var on = (NE.sub || '').trim() === t; return { label: t, on: on, style: chipStyle(on), pick: function () { updE({ sub: on ? '' : t }); } }; }), hasSubs: subsFor(N, NE.zone).length > 0, setNote: function (e) { updE({ note: e.target.value }); },
         setNewZone: function (e) { updE({ newZone: e.target.value }); }, setNewSw: function (e) { updE({ newSw: e.target.value }); },
         zones: N.zones.map(function (z) { var on = NE.zone === z; return { label: z, on: on, style: chipStyle(on), pick: function () { updE({ zone: z }); } }; }),
         switches: N.switches.map(function (w0) { var w = w0.name, on = NE.sw === w; return { label: w, on: on, style: chipStyle(on), pick: function () { updE({ sw: on ? '' : w }); } }; }),
