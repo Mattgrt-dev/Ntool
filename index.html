@@ -869,7 +869,7 @@ input{font-family:'JetBrains Mono',monospace}
       <sc-for list="{{gr.devices}}" as="dv" hint-placeholder-count="2">
         <button type="button" onClick="{{dv.edit}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; box-shadow: inset 4px 0 0 {{dv.accent}}; color: #EEF0F3; padding: 12px 12px 12px 16px; display: flex; flex-direction: column; gap: 8px; text-align: left">
           <span style="display: flex; align-items: flex-start; gap: 8px; width: 100%">
-            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{dv.name}}</span><sc-if value="{{dv.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{dv.roleStyle}}">{{dv.roleTxt}}</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{dv.model}}</span><span style="display: flex; gap: 4px; margin-top: 4px"><sc-for list="{{dv.pills}}" as="dp" hint-placeholder-count="1"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 6px; {{dp.style}}">{{dp.label}}</span></sc-for></span></span>
+            <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{dv.name}}</span><sc-if value="{{dv.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{dv.roleStyle}}">{{dv.roleTxt}}</span></sc-if><sc-if value="{{dv.hasAcc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{dv.accStyle}}">ACCUEIL</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{dv.model}}</span><span style="display: flex; gap: 4px; margin-top: 4px"><sc-for list="{{dv.pills}}" as="dp" hint-placeholder-count="1"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 2px 6px; {{dp.style}}">{{dp.label}}</span></sc-for></span></span>
             <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 4px"><span style="font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 4px 9px; background: #7CC4FF1F; color: #9ED3FF; white-space: nowrap">{{dv.sw}}</span><sc-if value="{{dv.conflict}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: #FF5A5F; color: #0D0E10; white-space: nowrap">CONFLIT IP</span></sc-if></span>
           </span>
           <sc-for list="{{dv.ports}}" as="pt" hint-placeholder-count="2">
@@ -884,7 +884,7 @@ input{font-family:'JetBrains Mono',monospace}
       </sc-for>
       <sc-if value="{{gr.hasSw}}" hint-placeholder-val="{{ false }}"><sc-for list="{{gr.switches}}" as="gw" hint-placeholder-count="1">
       <button type="button" onClick="{{gw.edit}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; box-shadow: inset 4px 0 0 #7CC4FF; color: #EEF0F3; padding: 12px 12px 12px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left">
-        <span style="display: flex; align-items: flex-start; gap: 8px; width: 100%"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{gw.name}}</span><sc-if value="{{gw.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{gw.roleStyle}}">{{gw.roleTxt}}</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{gw.loc}}</span></span>
+        <span style="display: flex; align-items: flex-start; gap: 8px; width: 100%"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{gw.name}}</span><sc-if value="{{gw.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{gw.roleStyle}}">{{gw.roleTxt}}</span></sc-if><sc-if value="{{gw.hasAcc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{gw.accStyle}}">ACCUEIL</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{gw.loc}}</span></span>
           <sc-if value="{{gw.conflict}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: #FF5A5F; color: #0D0E10; white-space: nowrap">CONFLIT IP</span></sc-if></span>
         <span style="display: flex; justify-content: space-between; width: 100%; font-size: 13px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{gw.ipColor}}">{{gw.ip}}</span><span style="color: #9AA1AC; font-size: 12px">{{gw.count}}</span></span>
       </button>
@@ -898,7 +898,7 @@ input{font-family:'JetBrains Mono',monospace}
     </div>
     <sc-for list="{{nt.swCards}}" as="wc" hint-placeholder-count="2">
       <button type="button" onClick="{{wc.edit}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; box-shadow: inset 4px 0 0 #7CC4FF; color: #EEF0F3; padding: 12px 12px 12px 16px; display: flex; flex-direction: column; gap: 6px; text-align: left">
-        <span style="display: flex; align-items: flex-start; gap: 8px; width: 100%"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{wc.name}}</span><sc-if value="{{wc.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{wc.roleStyle}}">{{wc.roleTxt}}</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{wc.loc}}</span></span>
+        <span style="display: flex; align-items: flex-start; gap: 8px; width: 100%"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap"><span style="font-weight: 600; font-size: 16px">{{wc.name}}</span><sc-if value="{{wc.hasRole}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{wc.roleStyle}}">{{wc.roleTxt}}</span></sc-if><sc-if value="{{wc.hasAcc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 10.5px; font-weight: 800; letter-spacing: 1px; border-radius: 5px; padding: 2px 6px; {{wc.accStyle}}">ACCUEIL</span></sc-if></span><span style="font-size: 12px; color: #9AA1AC">{{wc.loc}}</span></span>
           <sc-if value="{{wc.conflict}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; border-radius: 6px; padding: 3px 7px; background: #FF5A5F; color: #0D0E10; white-space: nowrap">CONFLIT IP</span></sc-if></span>
         <span style="display: flex; justify-content: space-between; width: 100%; font-size: 13px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{wc.ipColor}}">{{wc.ip}}</span><span style="color: #9AA1AC; font-size: 12px">{{wc.count}}</span></span>
       </button>
@@ -1713,6 +1713,7 @@ function maMode(d) { var f = maFam(d.model); return f === 'ma3' ? (d.swMode === 
 function maVer(d) { var m = maMode(d); if (!m) return ''; var l = MA_VER[m]; return l.indexOf(d.swVer) >= 0 ? d.swVer : l[0]; }
 function maTxt(d) { var m = maMode(d); return m ? ' · ' + m.toUpperCase() + ' v' + maVer(d) : ''; }
 function roleChipStyle(r, on) { var c = ROLE_COL[r]; return on ? 'background: ' + c + '2E; border: 1.5px solid ' + c + '; color: ' + c : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC'; }
+function roleTag(x) { return [x.role ? x.role.toUpperCase() : '', x.accueil ? 'ACCUEIL' : ''].filter(function (t) { return t; }).join(' - '); }
 function roleBadge(r) { var c = ROLE_COL[r]; return c ? 'background: ' + c + '26; color: ' + c + '; border: 1px solid ' + c + '99' : ''; }
 /* nom automatique des switchs : modèle - emplacement, puis x/y si plusieurs identiques au même endroit ; les appareils suivent le renommage */
 function swBaseName(w) { var m = SW_CAT.find(function (x) { return x.id && x.id === w.model; }); return m ? m.name : 'Switch'; }
@@ -1748,6 +1749,7 @@ function netSeed() {
 }
 function netNormalize(o) { o.event = o.event || { name: '', date: '', place: '' }; o.switches = (o.switches || []).map(function (w) { return typeof w === 'string' ? { name: w, ip: '', loc: '' } : w; });
   var gcUp = function (t) { return String(t || '').replace(/GigaCore (20|10)t\b/g, 'GigaCore $1T'); };
+  o.switches.concat(o.devices || []).forEach(function (x) { if (x.role === 'accueil') { x.role = ''; x.accueil = true; } });
   o.switches.forEach(function (w) { w.name = gcUp(w.name); }); o.devices.forEach(function (d) { if (d.sw) d.sw = gcUp(d.sw); }); o.devices.forEach(function (d) { var c = NET_CAT.find(function (x) { return x.id === d.model; }); if (c && c.single && d.ports.length) { d.ports = [Object.assign({}, d.ports[0], { label: 'IP' })]; } }); return o; }
 function netLoad() { try { var t = window.localStorage.getItem(NET_KEY); if (t) { var o = JSON.parse(t); if (o && o.devices) return netNormalize(o); } } catch (e) {} return netSeed(); }
 /* événements enregistrés : copies complètes du mémo, gardées sur le téléphone */
@@ -2242,7 +2244,7 @@ class Component extends DCLogic {
       devs.forEach(function (d) { if (d.auto && autoOk(d.model)) { var k = d.model + '|' + (d.zone || ''); tot[k] = (tot[k] || 0) + 1; } });
       return devs.map(function (d) {
         if (!d.auto) return d;
-        if (!autoOk(d.model)) return Object.assign({}, d, { name: baseOf(d.model) + (d.role ? ' - ' + d.role.toUpperCase() + (d.zone ? ' - ' + d.zone : '') : '') });
+        if (!autoOk(d.model)) return Object.assign({}, d, { name: baseOf(d.model) + (roleTag(d) ? ' - ' + roleTag(d) + (d.zone ? ' - ' + d.zone : '') : '') });
         var k = d.model + '|' + (d.zone || ''); idx[k] = (idx[k] || 0) + 1;
         return Object.assign({}, d, { name: baseOf(d.model) + (d.zone ? ' - ' + d.zone : '') + (tot[k] > 1 ? ' - ' + idx[k] + '/' + tot[k] : '') });
       });
@@ -2256,19 +2258,19 @@ class Component extends DCLogic {
     N.devices.forEach(function (d) { d.ports.forEach(function (p) { if (p.ip && !ipValid(p.ip)) warns.push(d.name + ' ' + p.label + ' : adresse « ' + p.ip + ' » invalide.'); }); });
     N.switches.forEach(function (w) { if (w.ip && !ipValid(w.ip)) warns.push(w.name + ' : adresse « ' + w.ip + ' » invalide.'); });
     var protosOf = function (d) { var all = []; d.ports.forEach(function (p) { p.protos.forEach(function (x) { if (all.indexOf(x) < 0) all.push(x); }); }); return NET_PROTOS.filter(function (x) { return all.indexOf(x) >= 0; }); };
-    var openEdit = function (d) { return function () { self.setState({ netEdit: { id: d.id, model: d.model, name: d.name, auto: !!d.auto, role: d.role || '', swMode: d.swMode || '', swVer: d.swVer || '', zone: d.zone, sub: d.sub || '', sw: d.sw || '', note: d.note || '', ports: d.ports.map(function (p) { return { label: p.label, ip: p.ip, mask: p.mask, protos: p.protos.slice() }; }), newZone: '', newSw: '', err: '', delArm: false } }); }; };
+    var openEdit = function (d) { return function () { self.setState({ netEdit: { id: d.id, model: d.model, name: d.name, auto: !!d.auto, role: d.role || '', accueil: !!d.accueil, swMode: d.swMode || '', swVer: d.swVer || '', zone: d.zone, sub: d.sub || '', sw: d.sw || '', note: d.note || '', ports: d.ports.map(function (p) { return { label: p.label, ip: p.ip, mask: p.mask, protos: p.protos.slice() }; }), newZone: '', newSw: '', err: '', delArm: false } }); }; };
     var devCard = function (d) {
       var pr = protosOf(d), k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return pr.indexOf(x) >= 0; });
-      return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), name: d.name, model: catOf(d.model).name + maTxt(d) + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
+      return { hasRole: !!d.role, roleTxt: (d.role || '').toUpperCase(), roleStyle: roleBadge(d.role), hasAcc: !!d.accueil, accStyle: roleBadge('accueil'), name: d.name, model: catOf(d.model).name + maTxt(d) + (s.netView === 'type' && d.zone ? ' · ' + d.zone + (d.sub ? ' / ' + d.sub : '') : ''), sw: d.sw || 'Switch ?', note: d.note, hasNote: !!d.note, edit: openEdit(d),
         conflict: d.ports.some(function (p) { return p.ip && ipCount[p.ip] > 1; }),
-        accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || '#3A3F48') : (k ? PROTO_COL[k] : '#3A3F48'),
+        accent: catOf(d.model).cat === 'Consoles' ? (ROLE_COL[d.role] || (d.accueil ? ROLE_COL.accueil : '#3A3F48')) : (k ? PROTO_COL[k] : '#3A3F48'),
         pills: pr.map(function (x) { return { label: x, style: protoStyle(x) }; }),
         ports: d.ports.map(function (p) { var dup = p.ip && ipCount[p.ip] > 1, bad = p.ip && !ipValid(p.ip); return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '— libre', color: dup || bad ? '#FF8A8E' : (p.ip ? '#EEF0F3' : '#6B727D'), pills: p.protos.map(function (x) { return { label: x, style: protoStyle(x) }; }) }; }) };
     };
     var swCard = function (w, i) {
       var n = N.devices.filter(function (d) { return d.sw === w.name; }).length, dup = w.ip && ipCount[w.ip] > 1;
       var swm = SW_CAT.find(function (x) { return x.id && x.id === w.model; });
-      return { name: w.name, hasRole: !!w.role, roleTxt: (w.role || '').toUpperCase(), roleStyle: roleBadge(w.role), loc: (swm && w.name.indexOf(swm.name) !== 0 ? 'Luminex ' + swm.name + ' · ' : (swm ? 'Luminex · ' : '')) + (w.loc || 'Emplacement ?'), ip: w.ip || '— pas d’IP', ipColor: dup || (w.ip && !ipValid(w.ip)) ? '#FF8A8E' : (w.ip ? '#EEF0F3' : '#6B727D'), count: n + ' appareil' + (n > 1 ? 's' : '') + ' branché' + (n > 1 ? 's' : ''), conflict: !!dup, edit: function () { swOpen(i)(); } };
+      return { name: w.name, hasRole: !!w.role, roleTxt: (w.role || '').toUpperCase(), roleStyle: roleBadge(w.role), hasAcc: !!w.accueil, accStyle: roleBadge('accueil'), loc: (swm && w.name.indexOf(swm.name) !== 0 ? 'Luminex ' + swm.name + ' · ' : (swm ? 'Luminex · ' : '')) + (w.loc || 'Emplacement ?'), ip: w.ip || '— pas d’IP', ipColor: dup || (w.ip && !ipValid(w.ip)) ? '#FF8A8E' : (w.ip ? '#EEF0F3' : '#6B727D'), count: n + ' appareil' + (n > 1 ? 's' : '') + ' branché' + (n > 1 ? 's' : ''), conflict: !!dup, edit: function () { swOpen(i)(); } };
     };
     var TYPES = ['Consoles', 'Processing units', 'Nodes', 'Autre'];
     var groups = [], showSw = false;
@@ -2294,7 +2296,7 @@ class Component extends DCLogic {
       });
       showSw = s.netType === 'all' || s.netType === 'Switchs';
     }
-    var swOpen = function (i) { return function () { var w = i === null ? { name: '', ip: '', loc: self.state.netZone && self.state.netZone !== 'all' ? self.state.netZone : '', model: '' } : self.state.net.switches[i]; var ls = locSplit(w.loc, self.state.net.zones); self.setState({ swEdit: { zone: ls.zone, sub: ls.sub, newZone: '', idx: i, name: w.name, auto: i === null ? true : !!w.auto, role: w.role || '', ip: w.ip, loc: w.loc, model: w.model || '', err: '', clashOk: false, delArm: false } }); }; };
+    var swOpen = function (i) { return function () { var w = i === null ? { name: '', ip: '', loc: self.state.netZone && self.state.netZone !== 'all' ? self.state.netZone : '', model: '' } : self.state.net.switches[i]; var ls = locSplit(w.loc, self.state.net.zones); self.setState({ swEdit: { accueil: !!w.accueil, zone: ls.zone, sub: ls.sub, newZone: '', idx: i, name: w.name, auto: i === null ? true : !!w.auto, role: w.role || '', ip: w.ip, loc: w.loc, model: w.model || '', err: '', clashOk: false, delArm: false } }); }; };
     var nIp = 0; N.devices.forEach(function (d) { d.ports.forEach(function (p) { if (p.ip) nIp++; }); });
     var onlySw = s.netView === 'type' && s.netType === 'Switchs';
     var EV = N.event || { name: '', date: '', place: '' };
@@ -2393,7 +2395,7 @@ class Component extends DCLogic {
         setName: function (e) { updS({ name: e.target.value, auto: false }); }, setIp: function (e) { updS({ ip: ipClean(e.target.value), clashOk: false, err: '' }); },
         autoOn: !!SE.auto, autoOff: !SE.auto, autoBack: function () { updS({ auto: true }); },
         isConsole: true,
-        roles: ['main', 'backup', 'accueil'].map(function (r) { var on = SE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updS({ role: on ? '' : r }); } }; }), setLoc: function (e) { updS({ loc: e.target.value }); },
+        roles: ['main', 'backup', 'accueil'].map(function (r) { var acc = r === 'accueil', on = acc ? !!SE.accueil : SE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updS(acc ? { accueil: !on } : { role: on ? '' : r }); } }; }), setLoc: function (e) { updS({ loc: e.target.value }); },
         sub: SE.sub || '', newZone: SE.newZone || '',
         setSub: function (e) { updS({ sub: e.target.value }); }, setNewZone: function (e) { updS({ newZone: e.target.value }); },
         zones: N.zones.map(function (z) { var on = SE.zone === z; return { label: z, on: on, style: chipStyle(on), pick: function () { updS({ zone: on ? '' : z }); } }; }),
@@ -2425,7 +2427,7 @@ class Component extends DCLogic {
           if (S2.ip && !ipValid(S2.ip)) { updS({ err: 'Adresse IP invalide.' }); return; }
           var sid = S2.idx === null ? null : 'sw:' + self.state.net.switches[S2.idx].name;
           if (S2.ip && (ipOwners[S2.ip] || []).some(function (o) { return o.id !== sid; }) && !S2.clashOk) { updS({ err: 'Conflit IP. Touche encore Enregistrer pour garder quand même.', clashOk: true }); return; }
-          var w = { name: nm, auto: !!S2.auto, role: S2.role || '', ip: S2.ip, loc: locJoin(S2.zone, S2.sub), model: S2.model || '' }, sws, devs = self.state.net.devices;
+          var w = { name: nm, auto: !!S2.auto, role: S2.role || '', accueil: !!S2.accueil, ip: S2.ip, loc: locJoin(S2.zone, S2.sub), model: S2.model || '' }, sws, devs = self.state.net.devices;
           if (S2.idx === null) sws = self.state.net.switches.concat([w]);
           else { var old = self.state.net.switches[S2.idx].name; sws = self.state.net.switches.map(function (x, j) { return j === S2.idx ? w : x; }); if (old !== nm) devs = devs.map(function (d) { return d.sw === old ? Object.assign({}, d, { sw: nm }) : d; }); }
           var rn = swRename(sws, devs);
@@ -2518,14 +2520,14 @@ class Component extends DCLogic {
         } }; }) }; })),
         model: cm ? cm.name : '', name: (function () {
           if (!NE.model || !NE.auto) return NE.name;
-          var tmp = { id: NE.id || '__new', model: NE.model, auto: true, role: NE.role, zone: NE.zone };
+          var tmp = { id: NE.id || '__new', model: NE.model, auto: true, role: NE.role, accueil: !!NE.accueil, zone: NE.zone };
           var list = NE.id ? N.devices.map(function (x) { return x.id === NE.id ? tmp : x; }) : N.devices.concat([tmp]);
           return netRename(list).find(function (x) { return x.id === tmp.id; }).name;
         })(),
         autoOn: !!NE.model && NE.auto, autoOff: !!NE.model && !NE.auto,
-        autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - rôle - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
+        autoNote: NE.model && !autoOk(NE.model) ? 'Nom automatique : type - rôle(s) - zone quand un rôle est choisi. Tape un autre nom pour le changer.' : 'Nom automatique : modèle - zone, et x/y si plusieurs identiques dans la zone. Tape un autre nom pour le changer.',
         isConsole: !!NE.model && !autoOk(NE.model),
-        roles: ['main', 'backup', 'accueil'].map(function (r) { var on = NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE({ role: on ? '' : r }); } }; }),
+        roles: ['main', 'backup', 'accueil'].map(function (r) { var acc = r === 'accueil', on = acc ? !!NE.accueil : NE.role === r; return { label: r.toUpperCase(), on: on, style: roleChipStyle(r, on), pick: function () { updE(acc ? { accueil: !on } : { role: on ? '' : r }); } }; }),
         isMA: !!maFam(NE.model), isMA3: maFam(NE.model) === 'ma3',
         modes: ['ma3', 'ma2'].map(function (m) { var on = maMode(NE) === m; return { label: 'MODE ' + m.toUpperCase(), on: on, style: on ? 'background: #7CC4FF26; border: 1.5px solid #7CC4FF; color: #7CC4FF' : 'background: #17191D; border: 1px solid #2C3038; color: #9AA1AC', pick: function () { if (!on) updE({ swMode: m, swVer: MA_VER[m][0] }); } }; }),
         verLabel: 'Version du software ' + (maMode(NE) === 'ma2' ? 'grandMA2' : 'grandMA3'),
@@ -2576,7 +2578,7 @@ class Component extends DCLogic {
           if (badP) { updE({ err: badP.label + ' : adresse IP invalide (format 192.168.1.10).' }); return; }
           var clash = E4.ports.find(function (p) { return p.ip && (ipOwners[p.ip] || []).some(function (x) { return x.id !== E4.id; }); });
           if (clash && !E4.clashOk) { updE({ err: 'Conflit IP sur ' + clash.label + ' (' + clash.ip + '). Touche encore Enregistrer pour garder quand même.', clashOk: true }); return; }
-          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', swMode: maFam(E4.model) === 'ma3' ? maMode(E4) : '', swVer: maFam(E4.model) ? maVer(E4) : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
+          var d = { id: E4.id || 'd' + Date.now(), model: E4.model, auto: !!E4.auto, role: catOf(E4.model).cat === 'Consoles' ? (E4.role || '') : '', accueil: catOf(E4.model).cat === 'Consoles' && !!E4.accueil, swMode: maFam(E4.model) === 'ma3' ? maMode(E4) : '', swVer: maFam(E4.model) ? maVer(E4) : '', name: E4.name.trim(), zone: E4.zone, sub: E4.sub.trim(), sw: E4.sw, note: E4.note.trim(), ports: E4.ports };
           var devs = E4.id ? self.state.net.devices.map(function (x) { return x.id === E4.id ? d : x; }) : self.state.net.devices.concat([d]);
           setNet(Object.assign({}, self.state.net, { devices: netRename(devs) }));
           self.setState({ netEdit: null });
