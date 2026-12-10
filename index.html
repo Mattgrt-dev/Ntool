@@ -275,9 +275,10 @@ input{font-family:'JetBrains Mono',monospace}
     </div>
     <sc-if value="{{ev.editing}}" hint-placeholder-val="{{ false }}">
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de l'événement<input type="text" id="ev-name-dmx" value="{{ev.vName}}" onChange="{{ev.setName}}" placeholder="ex. Festival d'été, soir 2" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-      <div style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px">
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Date<input type="date" id="ev-date-dmx" value="{{ev.vDate}}" onChange="{{ev.setDate}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></label>
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Lieu<input type="text" id="ev-place-dmx" value="{{ev.vPlace}}" onChange="{{ev.setPlace}}" placeholder="ex. Zénith, Nantes" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC"><div style="display: flex; align-items: center; justify-content: space-between; height: 22px"><span>{{ev.dLabel}}</span><button type="button" onClick="{{ev.togglePeriod}}" aria-pressed="{{ev.isPeriod}}" style="height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 600; {{ev.perStyle}}">Période</button></div><input type="date" id="ev-date-dmx" aria-label="Date de début" value="{{ev.vDate}}" onChange="{{ev.setDate}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></div>
+        <sc-if value="{{ev.isPeriod}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC"><div style="display: flex; align-items: center; justify-content: space-between; height: 22px"><span>Au</span></div><input type="date" id="ev-end-dmx" aria-label="Date de fin" value="{{ev.vEnd}}" min="{{ev.vDate}}" onChange="{{ev.setEnd}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></div></sc-if>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC; grid-column: {{ev.placeCol}}"><span style="height: 22px; line-height: 22px">Lieu</span><input type="text" id="ev-place-dmx" value="{{ev.vPlace}}" onChange="{{ev.setPlace}}" placeholder="ex. Zénith, Nantes" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
       </div>
     </sc-if>
   </section>
@@ -837,9 +838,10 @@ input{font-family:'JetBrains Mono',monospace}
     </div>
     <sc-if value="{{ev.editing}}" hint-placeholder-val="{{ false }}">
       <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de l'événement<input type="text" id="ev-name" value="{{ev.vName}}" onChange="{{ev.setName}}" placeholder="ex. Festival d'été, soir 2" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
-      <div style="display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: 8px">
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Date<input type="date" id="ev-date" value="{{ev.vDate}}" onChange="{{ev.setDate}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></label>
-        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Lieu<input type="text" id="ev-place" value="{{ev.vPlace}}" onChange="{{ev.setPlace}}" placeholder="ex. Zénith, Nantes" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC"><div style="display: flex; align-items: center; justify-content: space-between; height: 22px"><span>{{ev.dLabel}}</span><button type="button" onClick="{{ev.togglePeriod}}" aria-pressed="{{ev.isPeriod}}" style="height: 22px; padding: 0 8px; border-radius: 6px; font-size: 11px; font-weight: 600; {{ev.perStyle}}">Période</button></div><input type="date" id="ev-date" aria-label="Date de début" value="{{ev.vDate}}" onChange="{{ev.setDate}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></div>
+        <sc-if value="{{ev.isPeriod}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC"><div style="display: flex; align-items: center; justify-content: space-between; height: 22px"><span>Au</span></div><input type="date" id="ev-end" aria-label="Date de fin" value="{{ev.vEnd}}" min="{{ev.vDate}}" onChange="{{ev.setEnd}}" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 8px; box-sizing: border-box; width: 100%; color-scheme: dark"></div></sc-if>
+        <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC; grid-column: {{ev.placeCol}}"><span style="height: 22px; line-height: 22px">Lieu</span><input type="text" id="ev-place" value="{{ev.vPlace}}" onChange="{{ev.setPlace}}" placeholder="ex. Zénith, Nantes" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; width: 100%"></label>
       </div>
     </sc-if>
   </section>
@@ -1756,7 +1758,7 @@ function netLoad() { try { var t = window.localStorage.getItem(NET_KEY); if (t) 
 var EV_KEY = 'ntool-reseau-events-v1';
 function evLoad() { try { var t = window.localStorage.getItem(EV_KEY); var a = t ? JSON.parse(t) : []; return Array.isArray(a) ? a : []; } catch (e) { return []; } }
 function evStore(a) { try { window.localStorage.setItem(EV_KEY, JSON.stringify(a)); return true; } catch (e) { return false; } }
-function evEntry(id, n) { var e = n.event || {}; return { id: id, name: e.name || '', date: e.date || '', place: e.place || '', savedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(n)) }; }
+function evEntry(id, n) { var e = n.event || {}; return { id: id, name: e.name || '', date: e.date || '', dateEnd: e.period ? e.dateEnd || '' : '', place: e.place || '', savedAt: new Date().toISOString(), data: JSON.parse(JSON.stringify(n)) }; }
 function netStore(n) { try { window.localStorage.setItem(NET_KEY, JSON.stringify(n)); return true; } catch (e) { return false; } }
 /* clavier FR : la virgule devient un point, tout le reste hors chiffres et points est retiré */
 function ipClean(t) { return String(t).replace(/,/g, '.').replace(/[^0-9.]/g, '').slice(0, 15); }
@@ -2300,14 +2302,25 @@ class Component extends DCLogic {
     var nIp = 0; N.devices.forEach(function (d) { d.ports.forEach(function (p) { if (p.ip) nIp++; }); });
     var onlySw = s.netView === 'type' && s.netType === 'Switchs';
     var EV = N.event || { name: '', date: '', place: '' };
-    var fmtDate = function (d) { if (!d) return ''; var m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return d; return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+    var fmtDate0 = function (d) { if (!d) return ''; var m = d.match(/^(\d{4})-(\d{2})-(\d{2})$/); if (!m) return d; return new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }); };
+    var fmtDate = function (d, e) {
+      var a = /^\d{4}-\d{2}-\d{2}$/; if (!e || !d || !a.test(d) || !a.test(e) || e <= d) return fmtDate0(d);
+      var A = fmtDate0(d).split(' '), B = fmtDate0(e).split(' ');
+      if (A[1] === B[1] && A[2] === B[2]) return A[0] + ' au ' + B.join(' ');
+      if (A[2] === B[2]) return A[0] + ' ' + A[1] + ' au ' + B.join(' ');
+      return A.join(' ') + ' au ' + B.join(' ');
+    };
     var setEv = function (k) { return function (e) { var o = {}; o[k] = e.target.value; setNet(Object.assign({}, self.state.net, { event: Object.assign({}, self.state.net.event || {}, o) })); }; };
     var ev = {
       name: EV.name || 'Événement sans nom', named: !!EV.name,
-      line: [fmtDate(EV.date), EV.place].filter(function (x) { return x; }).join(' · ') || 'Date et lieu à renseigner',
+      line: [fmtDate(EV.date, EV.period && EV.dateEnd), EV.place].filter(function (x) { return x; }).join(' · ') || 'Date et lieu à renseigner',
       editing: !!s.evEdit, toggle: set({ evEdit: !s.evEdit }), btn: s.evEdit ? 'OK' : 'Modifier',
       vName: EV.name, vDate: EV.date, vPlace: EV.place,
-      setName: setEv('name'), setDate: setEv('date'), setPlace: setEv('place')
+      setName: setEv('name'), setDate: setEv('date'), setPlace: setEv('place'),
+      isPeriod: !!EV.period, vEnd: EV.dateEnd || '', setEnd: setEv('dateEnd'),
+      dLabel: EV.period ? 'Du' : 'Date', placeCol: EV.period ? '1 / -1' : 'auto',
+      perStyle: EV.period ? 'background: #7CC4FF26; border: 1px solid #7CC4FF; color: #7CC4FF' : 'background: transparent; border: 1px solid #2C3038; color: #9AA1AC',
+      togglePeriod: function () { var e0 = self.state.net.event || {}; setNet(Object.assign({}, self.state.net, { event: Object.assign({}, e0, e0.period ? { period: false, dateEnd: '' } : { period: true, dateEnd: e0.dateEnd || e0.date || '' }) })); }
     };
     (function () {
       var L3 = s.evs, cur = N.evId && L3.some(function (x) { return x.id === N.evId; });
@@ -2331,7 +2344,7 @@ class Component extends DCLogic {
         var nd = (x.data && x.data.devices || []).length, nsw = (x.data && x.data.switches || []).length, isCur = x.id === N.evId;
         var dk = 'del:' + x.id, ok2 = 'open:' + x.id;
         return {
-          name: x.name || 'Événement sans nom', line: [fmtDate(x.date), x.place].filter(function (y) { return y; }).join(' · ') || 'Date et lieu non renseignés',
+          name: x.name || 'Événement sans nom', line: [fmtDate(x.date, x.dateEnd), x.place].filter(function (y) { return y; }).join(' · ') || 'Date et lieu non renseignés',
           meta: nd + ' appareil' + (nd > 1 ? 's' : '') + ' · ' + nsw + ' switch' + (nsw > 1 ? 's' : ''), isCur: isCur, notCur: !isCur,
           border: isCur ? '#7CC4FF' : '#2C3038',
           openLabel: s.evArm === ok2 ? 'Remplacer le récap ?' : 'Ouvrir',
@@ -2446,7 +2459,7 @@ class Component extends DCLogic {
     var today = new Date();
     var pr = {
       date: today.toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' }),
-      evName: EV.name || 'Événement sans nom', evLine: [fmtDate(EV.date), EV.place].filter(function (x) { return x; }).join(' · '),
+      evName: EV.name || 'Événement sans nom', evLine: [fmtDate(EV.date, EV.period && EV.dateEnd), EV.place].filter(function (x) { return x; }).join(' · '),
       summary: nt.summary,
       legend: ['MA-Net', 'Art-Net', 'sACN', 'DMX'].map(function (x) { return { label: x, style: lightPill(x) }; }),
       hasWarn: warns.length > 0, warnTxt: warns.join('\n'),
