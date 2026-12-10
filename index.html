@@ -1024,7 +1024,7 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 6px; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; color: #555B66"><span>APPAREIL</span><span>SWITCH</span><span>IP · MASQUE · PROTOCOLES</span></div>
           <sc-for list="{{pz.rows}}" as="rw" hint-placeholder-count="2">
             <div style="display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 1.6fr); gap: 6px; font-size: 10.5px; border-left: 3px solid {{rw.bar}}; padding: 3px 0 3px 6px; border-bottom: 1px solid #ECEEF1">
-              <span style="display: flex; flex-direction: column"><b>{{rw.name}}</b><span style="font-size: 9px; color: #555B66">{{rw.model}}</span><span style="font-size: 9px; color: #555B66; font-style: italic">{{rw.note}}</span></span>
+              <span style="display: flex; flex-direction: column"><b>{{rw.name}}</b><span style="font-size: 9px; color: #555B66">{{rw.model}}</span><sc-if value="{{rw.hasVer}}" hint-placeholder-val="{{ false }}"><span style="font-size: 9px; color: #555B66; font-weight: 600">{{rw.ver}}</span></sc-if><span style="font-size: 9px; color: #555B66; font-style: italic">{{rw.note}}</span></span>
               <span>{{rw.sw}}</span>
               <span style="display: flex; flex-direction: column; gap: 2px">
                 <sc-for list="{{rw.ports}}" as="rp" hint-placeholder-count="1">
@@ -1424,13 +1424,14 @@ input{font-family:'JetBrains Mono',monospace}
       c.section('ZONE ' + z.title.toUpperCase(), z.rows.length + ' appareil' + (z.rows.length > 1 ? 's' : ''));
       colHead();
       z.rows.forEach(function (r) {
-        var lines = 2 + (r.note ? 1 : 0), h = Math.max(lines * 10, r.ports.length * 11.5) + 6;
+        var lines = 2 + (r.ver ? 1 : 0) + (r.note ? 1 : 0), h = Math.max(lines * 10, r.ports.length * 11.5) + 6;
         c.ensure(h, function () { c.section('ZONE ' + z.title.toUpperCase() + ' (suite)'); colHead(); });
         var top = c.y;
         c.bar(M, top - h + 2, h - 4, r.bar);
         c.text(r.name, cx.name, top - 10, 9, F.b, INK, 160);
         c.text(r.model, cx.name, top - 20, 7, F.r, GREY, 160);
-        if (r.note) c.text(r.note, cx.name, top - 30, 7, F.r, GREY, 160);
+        var ny = top - 30; if (r.ver) { c.text(r.ver, cx.name, ny, 7, F.b, GREY, 160); ny -= 10; }
+        if (r.note) c.text(r.note, cx.name, ny, 7, F.r, GREY, 160);
         c.text(r.sw, cx.sw, top - 10, 8.5, F.r, INK, 88);
         r.ports.forEach(function (pt, i) {
           var yy = top - 10 - i * 11.5, xx = cx.ip;
@@ -1685,7 +1686,7 @@ var SW_CAT = [{ id: 'gc30i', name: 'GigaCore 30i', brand: 'Luminex' }, { id: 'gc
 /* rôle MAIN / BACKUP (consoles et switchs) */
 var ROLE_COL = { main: '#FF7AC6', backup: '#B39DFF' };
 var MA_VER = { ma3: ['2.5.1.1', '2.5.1.0', '2.5.0.3', '2.4.2.2'], ma2: ['3.9.63.11', '3.9.63.10', '3.9.63.6'] };
-function maFam(id) { return /^ma3/.test(id || '') ? 'ma3' : (/^ma2/.test(id || '') ? 'ma2' : ''); }
+function maFam(id) { var c = NET_CAT.find(function (x) { return x.id === id; }); if (!c || c.cat !== 'Consoles') return ''; return /^ma3/.test(id) ? 'ma3' : (/^ma2/.test(id) ? 'ma2' : ''); }
 function maMode(d) { var f = maFam(d.model); return f === 'ma3' ? (d.swMode === 'ma2' ? 'ma2' : 'ma3') : f; }
 function maVer(d) { var m = maMode(d); if (!m) return ''; var l = MA_VER[m]; return l.indexOf(d.swVer) >= 0 ? d.swVer : l[0]; }
 function maTxt(d) { var m = maMode(d); return m ? ' · ' + m.toUpperCase() + ' v' + maVer(d) : ''; }
@@ -2421,7 +2422,7 @@ class Component extends DCLogic {
       hasWarn: warns.length > 0, warnTxt: warns.join('\n'),
       zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
         var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-        return { name: d.name, model: catOf(d.model).name + maTxt(d) + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+        return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
           ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', color: p.ip && ipCount[p.ip] > 1 ? '#C62828' : '#1A1C20', pills: p.protos.map(function (x) { return { label: x, style: lightPill(x) }; }) }; }) };
       }) }; }),
       switches: N.switches.map(function (w) { var n = N.devices.filter(function (d) { return d.sw === w.name; }).length; return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(n) }; }),
@@ -2441,7 +2442,7 @@ class Component extends DCLogic {
       return { evName: pr.evName, evLine: pr.evLine, date: pr.date, summary: pr.summary, warns: warns.slice(),
         zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
           var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
-          return { name: d.name, model: catOf(d.model).name + maTxt(d) + (d.sub ? ' · ' + d.sub : ''), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
+          return { name: d.name, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
             ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
         }) }; }),
         switches: N.switches.map(function (w) { return { name: w.name, ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
