@@ -1526,7 +1526,7 @@ input{font-family:'JetBrains Mono',monospace}
     var blob = data instanceof Blob ? data : new Blob([data], { type: type });
     try {
       var file = new File([blob], filename, { type: type });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: filename }); return 'Fichier prêt : ' + filename; }
+      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'Fichier prêt : ' + filename; }
     } catch (e) { if (e && e.name === 'AbortError') return 'Partage annulé.'; }
     var url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
