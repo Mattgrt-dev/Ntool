@@ -1035,7 +1035,7 @@ input{font-family:'JetBrains Mono',monospace}
               <span>{{rw.sw}}</span>
               <span style="display: flex; flex-direction: column; gap: 2px">
                 <sc-for list="{{rw.ports}}" as="rp" hint-placeholder-count="1">
-                  <span style="display: flex; gap: 4px; align-items: center; flex-wrap: wrap"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #555B66; min-width: 30px">{{rp.label}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{rp.color}}">{{rp.addr}}</span><sc-for list="{{rp.pills}}" as="pp" hint-placeholder-count="1"><span style="font-size: 9px; font-weight: 700; border-radius: 4px; padding: 0 4px; {{pp.style}}">{{pp.label}}</span></sc-for></span>
+                  <span style="display: grid; grid-template-columns: 30px 20ch minmax(0, 1fr); gap: 4px; align-items: center"><span style="font-family: 'JetBrains Mono', monospace; font-size: 9px; color: #555B66">{{rp.label}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; white-space: nowrap; color: {{rp.color}}">{{rp.addr}}</span><span style="display: flex; gap: 4px; flex-wrap: wrap"><sc-for list="{{rp.pills}}" as="pp" hint-placeholder-count="1"><span style="font-size: 9px; font-weight: 700; border-radius: 4px; padding: 0 4px; {{pp.style}}">{{pp.label}}</span></sc-for></span></span>
                 </sc-for>
               </span>
             </div>
@@ -1454,8 +1454,10 @@ input{font-family:'JetBrains Mono',monospace}
         c.wrap2(r.sw, 8.5, F.r, 112).forEach(function (ln, j) { c.text(ln, cx.sw, top - 10 - j * 10, 8.5, F.r, INK, 112); });
         r.ports.forEach(function (pt, i) {
           var yy = top - 10 - i * 11.5, xx = cx.ip;
+          var ipW = F.mb.widthOfTextAtSize('255.255.255.255', 8.5) + 5, mkW = F.mb.widthOfTextAtSize('/24', 8.5) + 9;
           c.text(pt.label, xx, yy, 7, F.r, GREY); xx += 26;
-          xx += c.text(pt.addr, xx, yy, 8.5, F.mb, pt.dup ? '#C62828' : INK) + 6;
+          c.text(pt.ip || pt.addr, xx, yy, 8.5, F.mb, pt.dup ? '#C62828' : INK); xx += ipW;
+          if (pt.mask) c.text(pt.mask, xx, yy, 8.5, F.mb, GREY); xx += mkW;
           pt.protos.forEach(function (k) { xx += c.pill(xx, yy, k, p.colors[k] || GREY) + 3; });
         });
         c.y = top - h;
@@ -2489,7 +2491,7 @@ class Component extends DCLogic {
         zones: pzo.map(function (z) { return { title: z, rows: pz[z].slice().sort(function (a2, b2) { return (a2.sub || '').localeCompare(b2.sub || ''); }).map(function (d) {
           var k = ['MA-Net', 'Art-Net', 'sACN', 'DMX'].find(function (x) { return protosOf(d).indexOf(x) >= 0; });
           return { name: d.name, tags: roleTags(d), hasTags: roleTags(d).length > 0, model: catOf(d.model).name + (d.sub ? ' · ' + d.sub : ''), ver: maMode(d) ? 'Mode ' + maMode(d).toUpperCase() + ' · V ' + maVer(d) : '', hasVer: !!maMode(d), sw: d.sw ? d.sw.replace(/^GigaCore\s*/, 'GC ') : '—', bar: k ? LIGHT[k] : '#C9CDD3', note: d.note || '',
-            ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
+            ports: d.ports.map(function (p) { return { label: p.label, addr: p.ip ? p.ip + ' ' + p.mask : '—', ip: p.ip || '—', mask: p.ip ? p.mask : '', dup: !!(p.ip && ipCount[p.ip] > 1), protos: p.protos.slice() }; }) };
         }) }; }),
         switches: N.switches.map(function (w) { return { name: w.name, tags: roleTags(w), ip: w.ip || '—', loc: w.loc || '—', count: String(N.devices.filter(function (d) { return d.sw === w.name; }).length) }; }),
         colors: LIGHT };
