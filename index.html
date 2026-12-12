@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 16h15';
+var NTOOL_BUILD = '12/12/2026 à 16h19';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1621,6 +1621,9 @@ var FX = {
   ax2_50:     { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX2 PixelBar 50', p: 49, pf: PF_DEFAULT, pfKnown: false, kg: 4.5, modes: ASTERA_HEL },
   ax2_100:    { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX2 PixelBar 100', p: 104, pf: PF_DEFAULT, pfKnown: false, kg: 7.4, modes: ASTERA_PX },
   quikpunch:  { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'QuikPunch', p: 100, pf: PF_DEFAULT, pfKnown: false, kg: 6.567, modes: ASTERA_QUIK },
+  pixelbrick: { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'PixelBrick', p: 20, pf: PF_DEFAULT, pfKnown: false, kg: 1.12, modes: ASTERA_1PX },
+  lunabulb:   { brand: 'Astera', src: 'led', range: 'IP44', ip: true, name: 'LunaBulb', p: 4.25, pf: PF_DEFAULT, pfKnown: false, kg: 0.081, modes: ASTERA_1PX },
+  quikspot:   { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'QuikSpot', p: 50, pf: PF_DEFAULT, pfKnown: false, kg: 3.45, modes: ASTERA_1PX },
   /* Claypaky : la fiche donne une puissance apparente en VA ; va: true, le courant vaut VA / 230 (cos φ déjà inclus) */
   hybeyek25:  { brand: 'Claypaky', src: 'led', range: '', ip: false, name: 'Hy B-Eye K25', p: 1250, va: true, pf: 1, pfKnown: true, kg: 27.5, modes: [['Standard', 21], ['Standard + Frequency', 22], ['Shape', 35], ['Shape + Frequency', 36], ['Pixel Engine RGB', 111], ['Pixel Engine RGBW', 148]] },
   mythos:     { brand: 'Claypaky', src: 'dis', range: '', ip: false, name: 'Mythos', p: 700, va: true, pf: 1, pfKnown: true, kg: 32, modes: [['Mode A', 30], ['Mode B', 34]] },
@@ -1660,7 +1663,7 @@ function specOf(f) {
     pTxt: f.p ? f.p + (f.va ? ' VA' : ' W') : '? W', kgTxt: f.kg ? String(f.kg).replace('.', ',') + ' kg' : '? kg',
     lsStyle: ls ? 'color: #FFE7A0' : 'color: #6B727D' };
 }
-var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'colorstrikem', 'wellfit', 'pixellineip'];
+var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 'pixelbrick', 'lunabulb', 'quikspot', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'colorstrikem', 'wellfit', 'pixellineip'];
 var SOURCES = [
   { id: '16M', label: 'PC16\nmono', short: 'PC16 mono', cal: 16, ph: 1 },
   { id: '32M', label: '32 A\nmono', short: '32 A mono', cal: 32, ph: 1 },
