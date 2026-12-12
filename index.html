@@ -84,6 +84,7 @@ input{font-family:'JetBrains Mono',monospace}
   <div style="margin-top: auto; display: flex; justify-content: center">
     <span style="font-size: 13px; color: #9AA1AC; border: 1px solid #2C3038; border-radius: 999px; padding: 8px 14px; display: flex; gap: 8px; align-items: center"><span style="width: 8px; height: 8px; border-radius: 50%; background: #3FD08A"></span>Hors ligne · {{fixtureCount}} projecteurs · {{trussCount}} abaques</span>
   </div>
+  <div style="text-align: center; font-size: 11.5px; color: #6B727D; margin-top: -6px">Mise à jour du {{build}}</div>
 </div>
 </sc-if>
 
@@ -1562,6 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
+var NTOOL_BUILD = '12/12/2026 à 11h36';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2849,6 +2851,7 @@ class Component extends DCLogic {
         if (s.screen === 'power') self.setState({ kit: [] });
         else self.setState({ groups: [] });
       },
+      build: NTOOL_BUILD,
       fixtureCount: FX_ORDER.filter(function (k) { return !FX[k].missing; }).length, trussCount: TRUSS_ORDER.length,
       goPower: set({ screen: 'power', pwImportArm: false }), goDmx: set({ screen: 'dmx', dxImportArm: false }), goRigg: set({ screen: 'rigg' }), goAutre: set({ screen: 'autre' }), goBase: set({ screen: 'base' }),
       pw: pw, dx: dx, rg: rg,
