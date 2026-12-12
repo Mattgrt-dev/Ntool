@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 16h11';
+var NTOOL_BUILD = '12/12/2026 à 16h13';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1636,7 +1636,7 @@ var FX = {
   /* Chauvet : WELL Fit sur batterie, non accrochable -> outil DMX uniquement (dmxOnly) */
   wellfit:    { brand: 'Chauvet', src: 'led', range: 'Batterie', ip: false, name: 'WELL Fit', p: null, pf: PF_DEFAULT, pfKnown: false, kg: null, dmxOnly: true, modes: [['10Ch', 10], ['6Ch', 6], ['4Ch', 4], ['HSV', 3]] },
   /* ARRI */
-  s60c:       { brand: 'ARRI', src: 'led', range: '', ip: false, name: 'SkyPanel S60-C', p: 400, pf: PF_DEFAULT, pfKnown: false, kg: 10.6, modes: [['P01 CCT & RGBW 8 bit', 12], ['P02 CCT 8 bit', 7], ['P03 CCT & HSI 8 bit', 10], ['P04 RGBW 8 bit', 9], ['P05 HSI 8 bit', 6], ['P06 CCT & RGBW 16 bit', 20], ['P07 CCT 16 bit', 10], ['P08 CCT & HSI 16 bit', 16], ['P09 RGBW 16 bit', 14], ['P10 HSI 16 bit', 10]], ext: 'modes DMX (Open Fixture Library)' },
+  s60c:       { brand: 'ARRI', src: 'led', range: '', ip: false, name: 'SkyPanel S60-C', p: 400, pf: PF_DEFAULT, pfKnown: false, kg: 10.6, modes: [['Mode 1 (CCT + RGBW 8-Bit)', 12], ['Mode 2 (CCT 8-Bit)', 7], ['Mode 3 (CCT + HSI 8-Bit)', 10], ['Mode 4 (RGBW 8-Bit)', 9], ['Mode 5 (HSI 8-Bit)', 7], ['Mode 6 (CCT + RGBW 16-Bit)', 20], ['Mode 7 (CCT 16-Bit)', 10], ['Mode 8 (CCT + HSI 16-Bit)', 16], ['Mode 9 (RGBW 16-Bit)', 14], ['Mode 10 (HSI 16-Bit)', 10]] },
   aura:       { brand: 'Martin', src: 'led', range: '', ip: false, name: 'MAC Aura XB', p: 400, pf: 0.95, pfKnown: true, kg: 6.5, modes: [['Basic', 14], ['Extended', 25]] }
 };
 /* Source lumineuse (fiches constructeur ; e: true = source non constructeur, revendeur) : [watts totaux, libellé] */
