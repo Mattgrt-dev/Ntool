@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 15h57';
+var NTOOL_BUILD = '12/12/2026 à 16h02';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1617,7 +1617,7 @@ var FX = {
   helios:     { brand: 'Astera', src: 'led', range: 'IP65 (housse)', ip: true, name: 'Helios Tube', p: 36, pf: PF_DEFAULT, pfKnown: false, kg: 0.765, modes: ASTERA_HEL },
   hyperion:   { brand: 'Astera', src: 'led', range: 'IP65 (housse)', ip: true, name: 'Hyperion Tube', p: 144, pf: PF_DEFAULT, pfKnown: false, kg: 2.9, modes: ASTERA_HYP, kgCheck: true },
   ax9:        { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX9 PowerPAR', p: 110, pf: PF_DEFAULT, pfKnown: false, kg: 5.66, modes: ASTERA_1PX },
-  ax5:        { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX5 TriplePAR', p: null, pf: PF_DEFAULT, pfKnown: false, kg: 3.4, modes: ASTERA_1PX, missing: true },
+  ax5:        { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX5 TriplePAR', p: 45, pf: PF_DEFAULT, pfKnown: false, kg: 3.4, modes: ASTERA_1PX },
   ax2_50:     { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX2 PixelBar 50', p: 49, pf: PF_DEFAULT, pfKnown: false, kg: 4.5, modes: ASTERA_HEL },
   ax2_100:    { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'AX2 PixelBar 100', p: 104, pf: PF_DEFAULT, pfKnown: false, kg: 7.4, modes: ASTERA_PX },
   quikpunch:  { brand: 'Astera', src: 'led', range: 'IP65', ip: true, name: 'QuikPunch', p: 100, pf: PF_DEFAULT, pfKnown: false, kg: 6.567, modes: ASTERA_QUIK },
