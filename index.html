@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 16h02';
+var NTOOL_BUILD = '12/12/2026 à 16h04';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1585,7 +1585,7 @@ var FX = {
   arianne6:   { brand: 'Robe', src: 'led', range: 'Gamme i · IP65', ip: true, name: 'Arianne 6', p: 950, pf: PF_DEFAULT, pfKnown: false, kg: 17.8, modes: [['Mode A', 22], ['Mode B', 27], ['Mode C', 43], ['Mode D', 50]] },
   iforte:     { brand: 'Robe', src: 'led', range: 'Gamme i · IP65', ip: true, name: 'iForte LTX WB/FS', p: 1250, pf: 0.98, pfKnown: true, kg: 48, modes: [['Mode 1', 54]] },
   ledbeam150: { brand: 'Robe', src: 'led', range: '', ip: false, name: 'LEDBeam 150', p: 220, pf: PF_DEFAULT, pfKnown: false, kg: 5.7, modes: [['Mode A', 22], ['Mode B', 16]] },
-  ledbeam200: { brand: 'Robe', src: 'led', range: '', ip: false, name: 'LEDBeam 200', p: 330, pf: PF_DEFAULT, pfKnown: false, kg: 6, modes: [['Mode 1', 22], ['Mode 2', 25], ['Mode 3', 32]], check: true, ext: 'puissance, poids et modes (gogobo.app)' },
+  ledbeam200: { brand: 'Robe', src: 'led', range: '', ip: false, name: 'LEDBeam 200', p: 330, pf: PF_DEFAULT, pfKnown: false, kg: 6, modes: [['Mode 1', 22], ['Mode 2', 25], ['Mode 3', 32]] },
   megapointe: { brand: 'Robe', src: 'dis', range: '', ip: false, name: 'MegaPointe', p: 670, pf: PF_DEFAULT, pfKnown: false, kg: 22, modes: [['Mode A', 39], ['Mode B', 34]] },
   pointe:     { brand: 'Robe', src: 'dis', range: '', ip: false, name: 'Pointe', p: 470, pf: PF_DEFAULT, pfKnown: false, kg: 15, modes: [['Mode A', 24], ['Mode B', 16], ['Mode C', 30]] },
   forte:      { brand: 'Robe', src: 'led', range: '', ip: false, name: 'Forte', p: 1250, pf: PF_DEFAULT, pfKnown: false, kg: 41, modes: [['Mode 1', 54]] },
@@ -1648,7 +1648,7 @@ var LS = {
   paladinp: [750, '50 × 15 W', true], klpanel: [295, 'LED 295 W'], klfresnel8: [350, 'LED 350 W'], klfresnel6: [150, 'LED 150 W'],
   peclypse: [960, '96 × 10 W'], dtw350ip: [350, '2 × 175 W'], dartz360: [50, 'LED 50 W', true],
   aura: [285, '19 × 15 W', true], auraxip: [468, '7 × 60 + 12 × 4 W', true], qwash: [750, '50 × 15 W'], qprofile: [475, 'LED 475 W'], viper: [1000, 'Lampe 1000 W'],
-  hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
+  ledbeam200: [385, '7 × 55 W'], hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
   me2wpe: [null, 'Pas de source'], atme: [null, 'Pas de source'],
   colorstrikem: [null, '896 LED RGB + 2 tubes blancs'], pixellineip: [672, '672 × 0,5 + 112 × 3 W']
 };
