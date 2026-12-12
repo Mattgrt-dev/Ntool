@@ -1588,6 +1588,7 @@ class DCLogic {
 /* cos φ appliqué quand le constructeur ne le publie pas */
 var NTOOL_LOG = [
   { date: '12/12/2026', items: [
+    { t: 'Nouveau projecteur', d: 'Showtec Sunstrip Active MKII (550 W, 6,2 kg, 4 modes DMX)' },
     { t: 'Nouveaux projecteurs', d: 'Chauvet Color STRIKE M · ACME Pixel Line IP · Astera PixelBrick · Astera LunaBulb · Astera QuikSpot' },
     { t: 'Modes DMX ajoutés', d: 'Astera Titan Tube et AX2-100 (143) · Hyperion Tube (143) · Helios Tube et AX2-50 (165) · QuikPunch (60) · AX5 TriplePAR et AX9 PowerPAR (30) · Elation KL Panel (9) · Protron Eclypse (17) · DTW Blinder 350 IP (9) · KL Fresnel 6 (5) · Claypaky Hy B-Eye K25 (6)' },
     { t: 'Modes DMX mis à jour', d: 'ARRI SkyPanel S60-C : 10 modes (Mode 5 HSI passe à 7 canaux)' },
@@ -1607,7 +1608,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '12/12/2026 à 16h25';
+var NTOOL_BUILD = '12/12/2026 à 16h40';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1639,6 +1640,7 @@ var FX = {
   ledbeam350: { brand: 'Robe', src: 'led', range: '', ip: false, name: 'LEDBeam 350', p: 450, pf: PF_DEFAULT, pfKnown: false, kg: 9.85, modes: [['Mode A', 22], ['Mode B', 16], ['Mode C', 24]] },
   /* PATT 2013 : lampe halogène 750 W, pas de DMX embarqué, pilotée par un gradateur externe (1 circuit) */
   patt2013:   { brand: 'Robe', src: 'trad', range: '', ip: false, name: 'PATT 2013', p: 750, pf: PF_DEFAULT, pfKnown: false, kg: 7.2, modes: [['Via gradateur', 1]] },
+  sunstripmk2: { brand: 'Showtec', src: 'trad', range: '', ip: false, name: 'Sunstrip Active MKII', p: 550, pf: PF_DEFAULT, pfKnown: false, kg: 6.2, modes: [['1 canal', 1], ['2 canaux', 2], ['5 canaux', 5], ['10 canaux', 10]] },
   esprite:    { brand: 'Robe', src: 'led', range: '', ip: false, name: 'Esprite', p: 950, pf: 0.98, pfKnown: true, kg: 28.2, modes: [['M1', 49], ['M2', 42], ['M3', 50], ['M4', 43], ['M5', 51]] },
   proteus:    { brand: 'Elation', src: 'led', range: 'IP65', ip: true, name: 'Proteus Maximus', p: 1400, pf: PF_DEFAULT, pfKnown: false, kg: 53, modes: [['Standard', 37], ['Étendu', 61]] },
   auraxip:    { brand: 'Martin', src: 'led', range: 'IP54', ip: true, name: 'MAC Aura XIP', p: 340, pf: 0.97, pfKnown: true, kg: 8.95, modes: [['Compact', 20], ['Basic', 36], ['Extended', 57], ['Ludicrous', 93], ['Compact Direct', 20], ['XB Standard', 14], ['XB Extended', 25]] },
@@ -1695,7 +1697,7 @@ var LS = {
   paladinp: [750, '50 × 15 W', true], klpanel: [295, 'LED 295 W'], klfresnel8: [350, 'LED 350 W'], klfresnel6: [150, 'LED 150 W'],
   peclypse: [960, '96 × 10 W'], dtw350ip: [350, '2 × 175 W'], dartz360: [50, 'LED 50 W', true],
   aura: [285, '19 × 15 W', true], auraxip: [468, '7 × 60 + 12 × 4 W', true], qwash: [750, '50 × 15 W'], qprofile: [475, 'LED 475 W'], viper: [1000, 'Lampe 1000 W'],
-  ledbeam200: [385, '7 × 55 W'], hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
+  ledbeam200: [385, '7 × 55 W'], sunstripmk2: [500, '10 × GU10 50 W'], hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
   me2wpe: [null, 'Pas de source'], atme: [null, 'Pas de source'],
   colorstrikem: [null, '896 LED RGB + 2 tubes blancs'], pixellineip: [672, '672 × 0,5 + 112 × 3 W']
 };
@@ -1707,7 +1709,7 @@ function specOf(f) {
     pTxt: f.p ? f.p + (f.va ? ' VA' : ' W') : '? W', kgTxt: f.kg ? String(f.kg).replace('.', ',') + ' kg' : '? kg',
     lsStyle: ls ? 'color: #FFE7A0' : 'color: #6B727D' };
 }
-var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 'pixelbrick', 'lunabulb', 'quikspot', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'colorstrikem', 'wellfit', 'pixellineip'];
+var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'sunstripmk2', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 'pixelbrick', 'lunabulb', 'quikspot', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'colorstrikem', 'wellfit', 'pixellineip'];
 var SOURCES = [
   { id: '16M', label: 'PC16\nmono', short: 'PC16 mono', cal: 16, ph: 1 },
   { id: '32M', label: '32 A\nmono', short: '32 A mono', cal: 32, ph: 1 },
