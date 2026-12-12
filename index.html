@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 16h04';
+var NTOOL_BUILD = '12/12/2026 à 16h06';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1608,7 +1608,7 @@ var FX = {
   paladinp:   { brand: 'Elation', src: 'led', range: 'IP65', ip: true, name: 'Paladin Panel', p: 800, pf: PF_DEFAULT, pfKnown: false, kg: 15, modes: [['RGB', 3], ['8 bit', 4], ['16 bit', 8], ['16 bit Dim', 10], ['Extended', 16], ['Cells', 80], ['Cells Dim', 82], ['Ext-Cells', 88]] },
   klpanel:    { brand: 'Elation', src: 'led', range: '', ip: false, name: 'KL Panel', p: 295, pf: PF_DEFAULT, pfKnown: false, kg: 13, modes: [['Dimmer', 1], ['Dimmer Color', 4], ['Dimmer Color FX', 7], ['RGBWLC', 6], ['RGBWLC 16 bit', 12], ['Standard', 14], ['Extended', 23], ['HSI', 4], ['HSI Extended', 12]] },
   klfresnel8: { brand: 'Elation', src: 'led', range: '', ip: false, name: 'KL Fresnel 8', p: 430, pf: PF_DEFAULT, pfKnown: false, kg: 12.7, modes: [['Mode 1', 2], ['Mode 2', 3], ['Mode 3', 3], ['Mode 4', 6], ['Mode 5', 7]] },
-  klfresnel6: { brand: 'Elation', src: 'led', range: '', ip: false, name: 'KL Fresnel 6', p: 180, pf: PF_DEFAULT, pfKnown: false, kg: 8.4, modes: [] },
+  klfresnel6: { brand: 'Elation', src: 'led', range: '', ip: false, name: 'KL Fresnel 6', p: 180, pf: PF_DEFAULT, pfKnown: false, kg: 8.4, modes: [['Dimmer', 1], ['Dimmer 16bit', 2], ['3CH', 3], ['Standard', 4], ['Extended', 5]] },
   peclypse:   { brand: 'Elation', src: 'led', range: 'IPX4', ip: true, name: 'Protron Eclypse', p: 843, pf: PF_DEFAULT, pfKnown: false, kg: 15.7, modes: [['RGB', 3], ['RGB 16 bit', 6], ['RGBW', 4], ['RGBW 16 bit', 8], ['Strobe', 4], ['Mode 1', 13], ['Mode 2', 17], ['Mode 3', 21], ['Mode 4', 25], ['Mode 6', 33], ['Mode 12', 57], ['F1', 12], ['F2V / F2H', 16], ['F3', 20], ['F4', 24], ['F6H / F6V', 32], ['F12', 56]] },
   dtw350ip:   { brand: 'Elation', src: 'led', range: 'IP65', ip: true, name: 'DTW Blinder 350 IP', p: 310, pf: PF_DEFAULT, pfKnown: false, kg: 8.2, modes: [['01CH', 1], ['02CH', 2], ['02CH1', 2], ['04CH', 4], ['05CH', 5], ['05CH1', 5], ['06CH', 6], ['07CH', 7], ['09CH', 9]] },
   dartz360:   { brand: 'Elation', src: 'led', range: '', ip: false, name: 'Dartz 360', p: 154, pf: PF_DEFAULT, pfKnown: false, kg: 12.7, modes: [['Mode A', 19], ['Mode B', 22], ['Mode C', 25]] },
