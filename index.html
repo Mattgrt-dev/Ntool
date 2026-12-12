@@ -1563,7 +1563,7 @@ class DCLogic {
 }
 
 /* cos φ appliqué quand le constructeur ne le publie pas */
-var NTOOL_BUILD = '12/12/2026 à 16h13';
+var NTOOL_BUILD = '12/12/2026 à 16h15';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1624,7 +1624,7 @@ var FX = {
   /* Claypaky : la fiche donne une puissance apparente en VA ; va: true, le courant vaut VA / 230 (cos φ déjà inclus) */
   hybeyek25:  { brand: 'Claypaky', src: 'led', range: '', ip: false, name: 'Hy B-Eye K25', p: 1250, va: true, pf: 1, pfKnown: true, kg: 27.5, modes: [['Standard', 21], ['Standard + Frequency', 22], ['Shape', 35], ['Shape + Frequency', 36], ['Pixel Engine RGB', 111], ['Pixel Engine RGBW', 148]] },
   mythos:     { brand: 'Claypaky', src: 'dis', range: '', ip: false, name: 'Mythos', p: 700, va: true, pf: 1, pfKnown: true, kg: 32, modes: [['Mode A', 30], ['Mode B', 34]] },
-  sharpy:     { brand: 'Claypaky', src: 'dis', range: '', ip: false, name: 'Sharpy', p: 350, va: true, pf: 1, pfKnown: true, kg: 19, modes: [['Standard', 16], ['Vector', 20]], ext: 'modes DMX (Open Fixture Library)' },
+  sharpy:     { brand: 'Claypaky', src: 'dis', range: '', ip: false, name: 'Sharpy', p: 350, va: true, pf: 1, pfKnown: true, kg: 19, modes: [['Standard', 16], ['Vector', 20]] },
   stormycc:   { brand: 'Claypaky', src: 'led', range: '', ip: false, name: 'Stormy CC', p: 850, va: true, pf: 1, pfKnown: true, kg: 7.2, modes: [['Mode unique', 7]] },
   /* MDG : machines à brouillard (src eff = effet) */
   me2wpe:     { brand: 'MDG', src: 'eff', range: 'IP55', ip: true, name: 'ME2 WPE', p: 1415, pf: PF_DEFAULT, pfKnown: false, kg: 26.3, modes: [['Standard', 3]] },
