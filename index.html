@@ -1616,6 +1616,10 @@ var FX = {
   /* MDG : machines à brouillard (src eff = effet) */
   me2wpe:     { brand: 'MDG', src: 'eff', range: 'IP55', ip: true, name: 'ME2 WPE', p: 1415, pf: PF_DEFAULT, pfKnown: false, kg: 26.3, modes: [['Standard', 3]] },
   atme:       { brand: 'MDG', src: 'eff', range: '', ip: false, name: 'ATMe', p: 715, pf: PF_DEFAULT, pfKnown: false, kg: 16.8, modes: [['Standard', 3]] },
+  /* Chauvet Color STRIKE M (fiche V2 : 696 W / 3,27 A @ 230 V) */
+  colorstrikem: { brand: 'Chauvet', src: 'led', range: 'IP65', ip: true, name: 'Color STRIKE M', p: 696, pf: PF_DEFAULT, pfKnown: false, kg: 12.1, modes: [['8Ch', 8], ['11Ch', 11], ['13Ch', 13], ['24Ch', 24], ['30Ch', 30], ['47Ch', 47], ['68Ch', 68], ['74Ch', 74], ['97Ch', 97]] },
+  /* ACME */
+  pixellineip: { brand: 'ACME', src: 'led', range: 'IP66', ip: true, name: 'Pixel Line IP', p: 420, pf: PF_DEFAULT, pfKnown: false, kg: 7.3, modes: [['7Ch', 7], ['15Ch', 15], ['17Ch', 17], ['21Ch', 21], ['33Ch', 33], ['35Ch', 35], ['38Ch', 38], ['39Ch', 39], ['70Ch', 70], ['70N', 70], ['112Ch', 112], ['117Ch', 117], ['119Ch', 119]] },
   /* Chauvet : WELL Fit sur batterie, non accrochable -> outil DMX uniquement (dmxOnly) */
   wellfit:    { brand: 'Chauvet', src: 'led', range: 'Batterie', ip: false, name: 'WELL Fit', p: null, pf: PF_DEFAULT, pfKnown: false, kg: null, dmxOnly: true, modes: [['10Ch', 10], ['6Ch', 6], ['4Ch', 4], ['HSV', 3]] },
   /* ARRI */
@@ -1632,7 +1636,8 @@ var LS = {
   peclypse: [960, '96 × 10 W'], dtw350ip: [350, '2 × 175 W'], dartz360: [50, 'LED 50 W', true],
   aura: [285, '19 × 15 W', true], auraxip: [468, '7 × 60 + 12 × 4 W', true], qwash: [750, '50 × 15 W'], qprofile: [475, 'LED 475 W'], viper: [1000, 'Lampe 1000 W'],
   hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
-  me2wpe: [null, 'Pas de source'], atme: [null, 'Pas de source']
+  me2wpe: [null, 'Pas de source'], atme: [null, 'Pas de source'],
+  colorstrikem: [null, '896 LED RGB + 2 tubes blancs'], pixellineip: [672, '672 × 0,5 + 112 × 3 W']
 };
 Object.keys(LS).forEach(function (k) { if (FX[k]) FX[k].ls = { w: LS[k][0], t: LS[k][1], e: !!LS[k][2] }; });
 /* fiche visible : source lumineuse, conso totale, poids */
@@ -1642,7 +1647,7 @@ function specOf(f) {
     pTxt: f.p ? f.p + (f.va ? ' VA' : ' W') : '? W', kgTxt: f.kg ? String(f.kg).replace('.', ',') + ' kg' : '? kg',
     lsStyle: ls ? 'color: #FFE7A0' : 'color: #6B727D' };
 }
-var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'wellfit'];
+var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 's60c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'atme', 'colorstrikem', 'wellfit', 'pixellineip'];
 var SOURCES = [
   { id: '16M', label: 'PC16\nmono', short: 'PC16 mono', cal: 16, ph: 1 },
   { id: '32M', label: '32 A\nmono', short: '32 A mono', cal: 32, ph: 1 },
