@@ -1618,7 +1618,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var NTOOL_LOG = [
   { date: '12/12/2026', items: [
     { t: 'DMX', d: 'L’outil s’ouvre directement sur l’Outil rapide' },
-    { t: 'Couleurs Astera · Whites', d: 'Boutons Warm / Neutral / Cool sous la recherche : 30 températures chacun' },
+    { t: 'Couleurs Astera · Whites', d: 'Boutons Warm (jusqu’à 3200 K), Neutral (3200 → 5600 K) et Cool (5600 → 10 000 K) sous la recherche' },
     { t: 'Nouvel outil · Couleurs Astera', d: 'Dans AUTRE : correspondances Whites, LEE et Rosco (tungstène / daylight) → valeurs DMX RGB, R100 G100 B100, Hue / Sat. Recherche par section, globale ou dans le document.' },
     { t: 'Nouveau projecteur', d: 'Showtec Sunstrip Active MKII (550 W, 6,2 kg, 4 modes DMX)' },
     { t: 'Nouveaux projecteurs', d: 'Chauvet Color STRIKE M · ACME Pixel Line IP · Astera PixelBrick · Astera LunaBulb · Astera QuikSpot' },
@@ -1640,7 +1640,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '12/12/2026 à 16h55';
+var NTOOL_BUILD = '12/12/2026 à 16h58';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2943,8 +2943,8 @@ class Component extends DCLogic {
       coRes = coRes.slice(0, 60);
     } else if (coScope === 'sec') {
       var sec0 = ASTERA_COLORS[coSecIdx]; coTotal = sec0.r.length;
-      var coT = coSecIdx === 0 ? ({ warm: 0, neutral: 30, cool: 60 })[CO.tone || 'warm'] : 0;
-      coRes = sec0.r.slice(coT, coT + 30).map(function (r) { return { r: r, sec: sec0 }; });
+      var coB = ({ warm: [0, 3200], neutral: [3200, 5600], cool: [5600, 10000] })[CO.tone || 'warm'];
+      coRes = (coSecIdx === 0 ? sec0.r.filter(function (r) { var k = parseInt(r[0], 10); return k > coB[0] && k <= coB[1]; }) : sec0.r.slice(0, 30)).map(function (r) { return { r: r, sec: sec0 }; });
     }
     var co = {
       scopes: [['sec', 'Par section'], ['all', 'Globale'], ['txt', 'Dans le doc']].map(function (x) { var on = coScope === x[0]; return { label: x[1], on: on, style: chipStyle(on), pick: function () { setCo({ scope: x[0] }); } }; }),
@@ -2955,7 +2955,7 @@ class Component extends DCLogic {
       ph: coScope === 'txt' ? 'Nom, mot-clé… (ex. lavender, blue)' : (coScope === 'sec' && coSecIdx === 0 ? 'Température (ex. 3200)' : 'Numéro ou nom (ex. 106, R25, E201)'),
       help: coScope === 'sec' ? 'Choisis la section puis tape le numéro de la couleur.' : (coScope === 'all' ? 'Cherche un numéro ou un code dans toutes les sections (Whites, LEE, Rosco).' : 'Cherche des mots dans les noms des couleurs de tout le document.'),
       list: coRes.map(function (x) { return coCard(x.r, x.sec); }), has: coRes.length > 0,
-      count: coQ ? (coTotal ? coTotal + ' résultat' + (coTotal > 1 ? 's' : '') + (coTotal > coRes.length ? ' · ' + coRes.length + ' affichés, précise ta recherche' : '') : '') : (coScope === 'sec' ? (coSecIdx === 0 ? ({ warm: 'Warm · 1750 → 3200 K', neutral: 'Neutral · 3250 → 4700 K', cool: 'Cool · 4750 → 7000 K (au-delà, tape la température)' })[CO.tone || 'warm'] : coTotal + ' couleurs dans la section · 30 premières affichées') : ''),
+      count: coQ ? (coTotal ? coTotal + ' résultat' + (coTotal > 1 ? 's' : '') + (coTotal > coRes.length ? ' · ' + coRes.length + ' affichés, précise ta recherche' : '') : '') : (coScope === 'sec' ? (coSecIdx === 0 ? ({ warm: 'Warm · jusqu’à 3200 K', neutral: 'Neutral · 3200 → 5600 K', cool: 'Cool · 5600 → 10 000 K' })[CO.tone || 'warm'] + ' · ' + coRes.length + ' couleurs' : coTotal + ' couleurs dans la section · 30 premières affichées') : ''),
       none: !!coQ && !coTotal, idle: !coQ && coScope !== 'sec'
     };
     var oh = {
