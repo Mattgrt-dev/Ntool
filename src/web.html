@@ -729,7 +729,7 @@ input{font-family:'JetBrains Mono',monospace}
   <sc-if value="{{el.evOpen}}" hint-placeholder-val="{{ false }}">
   <div style="border-radius: 12px; border: 1px solid #2C3038; background: #17191D; padding: 8px; display: flex; flex-direction: column; gap: 6px; flex-shrink: 0">
     <sc-if value="{{el.noEv}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #9AA1AC; padding: 8px">Aucun événement enregistré.</span></sc-if>
-    <sc-for list="{{el.evs}}" as="ev" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; padding: 4px"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14.5px; color: #EEF0F3">{{ev.name}}</span><span style="font-size: 11.5px; color: #9AA1AC">{{ev.at}}</span></span><button type="button" onClick="{{ev.open}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600; height: 36px; padding: 0 12px; {{ev.openStyle}}">{{ev.openLabel}}</button><button type="button" onClick="{{ev.del}}" aria-label="Supprimer l’événement" style="height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid #FF5A5F55; background: #FF5A5F14; color: #FF8A8E; font-size: 14px; font-weight: 700">{{ev.delLabel}}</button></div></sc-for>
+    <sc-for list="{{el.evs}}" as="ev" hint-placeholder-count="2"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px; align-items: center; padding: 4px"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 600; font-size: 14.5px; color: #EEF0F3">{{ev.name}}</span><span style="font-size: 11.5px; color: #9AA1AC">{{ev.at}}</span></span><button type="button" onClick="{{ev.open}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600; height: 36px; padding: 0 12px; {{ev.openStyle}}">{{ev.openLabel}}</button><sc-if value="{{ev.canDel}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{ev.del}}" aria-label="Supprimer l’événement" style="height: 36px; min-width: 36px; padding: 0 8px; border-radius: 10px; border: 1px solid #FF5A5F55; background: #FF5A5F14; color: #FF8A8E; font-size: 14px; font-weight: 700">{{ev.delLabel}}</button></sc-if></div></sc-for>
   </div>
   </sc-if>
   </div>
@@ -1910,6 +1910,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '13/12/2026', items: [
+    { t: 'Outils', d: 'Récap électrique : événement « Démo · Festival d’été » dans la liste des événements (6 multis, XR48, AR125, AR41) pour découvrir l’outil' },
     { t: 'Outils', d: 'Récap électrique : avec un repère LX, les prises du multi s’appellent LX3-1, LX3-2… (écran et PDF)' },
     { t: 'Outils', d: 'Récap électrique : le repère après LX accepte un numéro ou un texte (jusqu’à 20 caractères)' },
     { t: 'Outils', d: 'Récap électrique : les prises de service s’ajoutent une par une depuis un menu avec les prises de l’armoire (type + disjoncteur)' },
@@ -1965,7 +1966,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '13/12/2026 à 17h30';
+var NTOOL_BUILD = '13/12/2026 à 17h33';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2224,6 +2225,28 @@ function elListLoad(k) { try { var a = JSON.parse(window.localStorage.getItem(k)
 function elListStore(k, a) { try { window.localStorage.setItem(k, JSON.stringify(a)); return true; } catch (e) { return false; } }
 function elUid() { return 'e' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 function elPrise() { return { brk: '', cal: 16, lep: false, unused: false, ok: false, items: [] }; }
+/* événement de démonstration du récap électrique (projecteurs de la base + armoires de la base) */
+function elDemo() {
+  var P = function (fid, q, ids, o) { var f = FX[fid]; return Object.assign(elPrise(), { ok: true, items: f ? [{ t: f.brand + ' ' + f.name, q: String(q), ids: ids || '', w: '', fid: fid }] : [] }, o || {}); };
+  var U = function () { return Object.assign(elPrise(), { unused: true, ok: true }); };
+  var L = function () { return Object.assign(elPrise(), { lep: true, ok: true }); };
+  var M = function (id, lxp, lxn, kind, cab, out, ps) { while (ps.length < (kind === 'h8' ? 8 : 6)) ps.push(U()); return { id: id, name: '', base: 'Multi', lxp: lxp, lxn: lxn, kind: kind, np: kind === 'h8' ? 8 : 6, cab: cab, out: out, prises: ps }; };
+  var C = function (id, db, cfg, pos, src, alim, svc) { return { id: id, db: db, cfg: cfg, name: (CAB_DB.filter(function (t) { return t.id === db; })[0] || {}).name || 'Armoire', pos: pos, src: src, alim: alim, svc: svc || [] }; };
+  return { event: { name: 'Démo · Festival d’été' }, evId: null,
+    cabs: [
+      C('dxr', 'xr48', 'h8', 'Lointain cour', 'Groupe 1 · Powerlock A', 'Ponts lumière', [{ id: 'dsv1', si: 0, label: '32 A tétra · X3', what: 'Gradateur 12 × 2,3 kW' }, { id: 'dsv2', si: 2, label: 'PC16 · X1.1', what: 'Switch réseau ponts' }]),
+      C('dar125', 'ar125a2', '', 'Cour', 'TGBT plateau', 'Sol et effets', [{ id: 'dsv3', si: 0, label: '63 A', what: 'Machines à brouillard' }]),
+      C('dar41', 'ar41a', '', 'Régie', 'TGBT salle', 'Face', [{ id: 'dsv4', si: 0, label: 'PC16 · Q2', what: 'Console lumière' }, { id: 'dsv5', si: 1, label: 'PC16 · Q3', what: 'Node DMX régie' }])
+    ],
+    multis: [
+      M('dm1', 'LX', '1', 'h8', 'dxr', 1, [P('megapointe', 2, '101-102'), P('megapointe', 2, '103-104'), P('megapointe', 2, '105-106'), P('spiider', 2, '111-112'), P('spiider', 2, '113-114'), L()]),
+      M('dm2', 'LX', '2', 'h8', 'dxr', 2, [P('sharpy', 4, '201-204'), P('sharpy', 4, '205-208'), P('x4bar20', 2, '211-212'), P('x4bar20', 2, '213-214'), P('magicdotneo', 6, '221-226')]),
+      M('dm3', 'LX', '3', 'h8', 'dxr', 3, [P('ghibli', 1, '301'), P('ghibli', 1, '302'), P('ghibli', 1, '303'), P('ghibli', 1, '304'), P('jdc1', 1, '311'), P('jdc1', 1, '312'), L()]),
+      M('dm4', 'LX', 'Contres', 'h8', 'dxr', 5, [P('iforte', 1, '401'), P('iforte', 1, '402'), P('auraxip', 4, '411-414'), P('auraxip', 4, '415-418')]),
+      M('dm5', 'SOL', 'Cour', 'h8', 'dar125', 1, [P('proteus', 2, '501-502'), P('pulsebarl', 1, '511'), P('colorstrikem', 2, '521-522'), P('sunstripmk2', 2, '531-532'), P('atme', 1, '541'), U(), U(), L()]),
+      M('dm6', 'FACE', '1', 'h8', 'dar41', 1, [P('s4ledday', 6, '601-606'), P('s4ledday', 6, '607-612'), P('s4ledday', 4, '613-616')])
+    ] };
+}
 var ELK = [['soca', 'Socapex\n6 prises', 6], ['h6', 'Harting 6\n6 prises', 6], ['h8', 'Harting 8\n8 prises', 8]];
 function elMName(m, mi) { var b = (m.base != null ? m.base : m.name) || 'Multi ' + (mi + 1), lx = String(m.lxn || '').trim(); if (!lx) return b; var tag = (String(m.lxp || '').trim() || 'LX') + '_' + lx; return /^\s*multi\s*\d*\s*$/i.test(b) ? tag : b + ' - ' + tag; }
 /* nom des prises : LXn-1, LXn-2… quand le multi a un repère LX, sinon P1, P2… */
@@ -3516,8 +3539,8 @@ class Component extends DCLogic {
         var i = a.findIndex(function (x) { return x.id === id; }); if (i >= 0) a[i] = rec; else a.unshift(rec);
         setEl(n2, { elMsg: elListStore(ELEV_KEY, a) ? 'Événement « ' + n2.event.name + ' » enregistré.' : 'Enregistrement impossible (mémoire pleine ?).' }); },
       evCount: 'Événements (' + elEvs.length + ')', evOpen: !!s.elEvOpen, toggleEv: function () { self.setState({ elEvOpen: !s.elEvOpen, elConfirm: null }); }, noEv: !elEvs.length,
-      evs: elEvs.map(function (x) { var cur = x.id === EL.evId;
-        return { name: x.name + (cur ? ' (en cours)' : ''), at: 'Enregistré le ' + x.at + ' · ' + ((x.data && x.data.multis) || []).length + ' multis',
+      evs: elEvs.concat([{ id: 'demo', demo: true, name: 'Démo · Festival d’été', at: '', data: null }]).map(function (x) { var cur = x.id === EL.evId; if (x.demo) x.data = elDemo();
+        return { name: x.name + (cur ? ' (en cours)' : ''), canDel: !x.demo, at: x.demo ? 'Exemple intégré à NTOOL · 6 multis, 3 armoires (dont une XR48)' : 'Enregistré le ' + x.at + ' · ' + ((x.data && x.data.multis) || []).length + ' multis',
           openLabel: s.elConfirm === 'o' + x.id ? 'Remplacer ?' : 'Ouvrir', openStyle: s.elConfirm === 'o' + x.id ? 'color: #FFB020; border-color: #FFB020' : '',
           open: function () { var dirty = EL.multis.length || EL.cabs.length; if (dirty && !cur && s.elConfirm !== 'o' + x.id) { self.setState({ elConfirm: 'o' + x.id }); return; } setEl(elFix(JSON.parse(JSON.stringify(x.data))), { elEvOpen: false, elOpen: null, elCabOpen: null, elMsg: 'Événement « ' + x.name + ' » ouvert.' }); },
           delLabel: s.elConfirm === 'x' + x.id ? 'Sûr ?' : '×',
