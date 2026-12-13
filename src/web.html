@@ -1868,9 +1868,10 @@ input{font-family:'JetBrains Mono',monospace}
         c.page.drawRectangle({ x: M, y: c.y - 44, width: 5, height: 30, color: hex(GRN) });
         c.text(cb.name, M + 12, c.y - 36, 22, F.b, INK, W - 2 * M - 12);
         c.y -= 54;
-        var rows = [['Source', cb.src || '—'], ['Position', cb.pos || '—'], ['Alimentation', cb.alim || '—'], ['Arrivée', cb.info ? cb.info.replace(/^Arrivée /, '') : '—']];
-        var cw = (W - 2 * M) / 4;
-        rows.forEach(function (r, i) { var x = M + i * cw; c.text(r[0].toUpperCase(), x, c.y - 7, 6.5, F.b, GREY); c.text(r[1], x, c.y - 21, 11, F.b, i === 0 ? GRN : INK, cw - 8); });
+        c.text('SOURCE (ALIMENTATION ÉLECTRIQUE)', M, c.y - 7, 6.5, F.b, GREY); c.text(cb.src || '—', M, c.y - 21, 11, F.b, GRN, W - 2 * M); c.y -= 30;
+        var rows = [['Position', cb.pos || '—'], ['Alimentation', cb.alim || '—'], ['Arrivée', cb.info ? cb.info.replace(/^Arrivée /, '') : '—']];
+        var cw = (W - 2 * M) / 3;
+        rows.forEach(function (r, i) { var x = M + i * cw; c.text(r[0].toUpperCase(), x, c.y - 7, 6.5, F.b, GREY); c.text(r[1], x, c.y - 21, 11, F.b, INK, cw - 8); });
         c.y -= 30;
         cabLines(cb);
         c.y -= 2; c.line(M, c.y, W - M, c.y, 1.4, INK); c.y -= 12;
