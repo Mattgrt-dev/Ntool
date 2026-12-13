@@ -42,6 +42,7 @@ dans le bloc de la date du jour (format `'JJ/MM/AAAA'`, en créer un en tête de
 - `var ASTERA_COLORS` — outil Couleurs Astera. `var SMOKE` — outil Smoke (charts DMX machines à fumée). L'outil « Base de données des projecteurs » (écran `bdd`) lit directement `FX` + `LS` : rien à faire quand on ajoute un projecteur.
 - `var NTOOL_LOG` — Nouveautés. `var NTOOL_BUILD` — date de mise à jour (écrite par le build).
 - Réseau : `NET_CAT`, `SW_CAT`, `MA_VER`, `ROLE_COL`, `NET_PROTOS`…
+- Récap électrique (écran `elr`, Autre › Électricité) : données dans localStorage `ntool-elec-v1` (`elLoad`, `elLoadOf`), PDF `elecPdf` (script d'export, seulement dans `src/web.html`). Base d'armoires à venir (pour l'instant saisie libre : nom, type, lieu, position).
 - Plus de 12 modes → l'app affiche une liste déroulante au lieu de boutons (automatique).
 
 ## Procédure de mise en ligne
