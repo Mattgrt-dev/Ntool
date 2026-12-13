@@ -394,11 +394,6 @@ input{font-family:'JetBrains Mono',monospace}
 <!-- ============ AUTRE ============ -->
 <sc-if value="{{isAutre}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 18px 16px 32px; display: flex; flex-direction: column; gap: 12px">
-  <button type="button" onClick="{{goBase}}" style="border-radius: 14px; background: #17191D; border: 1.5px solid #7CC4FF; color: #EEF0F3; padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3"></path><path d="M17 16v6M14 19h6"></path></svg>
-    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Compléter la base</span><span style="font-size: 13px; color: #9AA1AC">{{baseSummary}}</span></span>
-    <span style="color: #7CC4FF; font-size: 20px">›</span>
-  </button>
   <button type="button" onClick="{{goBdd}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7 8h10M7 12h10M7 16h6"></path></svg>
     <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Base de données des projecteurs</span><span style="font-size: 13px; color: #9AA1AC">{{bd.menuSub}}</span></span>
@@ -698,6 +693,11 @@ input{font-family:'JetBrains Mono',monospace}
 </sc-if>
 <sc-if value="{{isBdd}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 10px">
+  <button type="button" onClick="{{goBase}}" style="border-radius: 14px; background: #17191D; border: 1.5px solid #7CC4FF; color: #EEF0F3; padding: 14px; display: flex; align-items: center; gap: 12px; text-align: left">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"></ellipse><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"></path><path d="M4 11v6c0 1.7 3.6 3 8 3"></path><path d="M17 16v6M14 19h6"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Compléter la base</span><span style="font-size: 13px; color: #9AA1AC">{{baseSummary}}</span></span>
+    <span style="color: #7CC4FF; font-size: 20px">›</span>
+  </button>
   <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MARQUE</div>
   <div class="scroll" style="display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0"><sc-for list="{{bd.brands}}" as="bb" hint-placeholder-count="4"><button type="button" onClick="{{bb.pick}}" aria-pressed="{{bb.on}}" style="height: 40px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; flex-shrink: 0; {{bb.style}}">{{bb.label}}</button></sc-for></div>
   <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">SOURCE</div>
@@ -1388,6 +1388,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '13/12/2026', items: [
+    { t: 'Outils', d: '« Compléter la base » est maintenant en haut de la Base de données des projecteurs' },
     { t: 'Outils', d: 'Autre réorganisé : Base de données en haut, puis volets déroulants Réseau, Électricité et Lumière (avec Smoke)' },
     { t: 'Outils', d: 'Nouvel outil « Base de données des projecteurs » dans Autre : recherche par marque, source ou modèle, et fiche produit (conso, courant, cos φ, poids, source, modes DMX)' },
     { t: 'Bibliothèque', d: 'Elation Pulse Bar L : noms des 9 modes (DMX Traits) · Robe Arianne 6 : source 19 × 55 W · Antari F-7 Smaze validé' },
@@ -1430,7 +1431,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '13/12/2026 à 13h28';
+var NTOOL_BUILD = '13/12/2026 à 13h30';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2863,8 +2864,8 @@ class Component extends DCLogic {
     var showReset = s.screen === 'power' || s.screen === 'net' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
       isHome: s.screen === 'home', isTool: s.screen !== 'home', isPower: s.screen === 'power', isDmx: s.screen === 'dmx', isRigg: s.screen === 'rigg', isAutre: s.screen === 'autre', isBase: s.screen === 'base',
-      toolTitle: titles[s.screen] || '', backLabel: sub ? 'Autre' : 'Accueil',
-      goBack: set({ screen: sub ? 'autre' : 'home', picker: null, edit: null, netEdit: null, swEdit: null, netPrint: false, patchPrint: false, printMsg: '', netConfirm: false }),
+      toolTitle: titles[s.screen] || '', backLabel: s.screen === 'base' ? 'Projecteurs' : (sub ? 'Autre' : 'Accueil'),
+      goBack: set({ screen: s.screen === 'base' ? 'bdd' : (sub ? 'autre' : 'home'), picker: null, edit: null, netEdit: null, swEdit: null, netPrint: false, patchPrint: false, printMsg: '', netConfirm: false }),
       isCot: s.screen === 'cot', goCot: set({ screen: 'cot' }), ct: ct,
       isUniv: s.screen === 'univ', goUniv: set({ screen: 'univ' }), uv: uv,
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
