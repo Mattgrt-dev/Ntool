@@ -35,7 +35,7 @@ dans le bloc de la date du jour (format `'JJ/MM/AAAA'`, en créer un en tête de
 
 ## Où sont les données dans `src/web.html`
 
-- `var FX = { id: { brand, src: 'led'|'dis'|'trad'|'eff', range, ip, name, p (W), pf, pfKnown, kg, modes: [['nom', canaux], …], …flags } }` — bibliothèque projecteurs.
+- `var FX = { id: { brand, src: 'led'|'laser'|'dis'|'trad'|'eff', range, ip, name, p (W), pf, pfKnown, kg, modes: [['nom', canaux], …], …flags } }` — bibliothèque projecteurs.
 - `var FX_ORDER = [...]` — ordre d'affichage ; **tout id de FX doit y être**.
 - `var LS = { id: [W ou null, 'libellé source', externe?] }` — source lumineuse.
 - Tableaux de modes partagés : `ASTERA_PX`, `ASTERA_HYP`, `ASTERA_HEL`, `ASTERA_QUIK`, `ASTERA_1PX`.
