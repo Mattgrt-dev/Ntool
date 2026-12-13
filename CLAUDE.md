@@ -39,7 +39,7 @@ dans le bloc de la date du jour (format `'JJ/MM/AAAA'`, en créer un en tête de
 - `var FX_ORDER = [...]` — ordre d'affichage ; **tout id de FX doit y être**.
 - `var LS = { id: [W ou null, 'libellé source', externe?] }` — source lumineuse.
 - Tableaux de modes partagés : `ASTERA_PX`, `ASTERA_HYP`, `ASTERA_HEL`, `ASTERA_QUIK`, `ASTERA_1PX`.
-- `var ASTERA_COLORS` — outil Couleurs Astera. `var SMOKE` — outil Smoke (charts DMX machines à fumée).
+- `var ASTERA_COLORS` — outil Couleurs Astera. `var SMOKE` — outil Smoke (charts DMX machines à fumée). L'outil « Base de données des projecteurs » (écran `bdd`) lit directement `FX` + `LS` : rien à faire quand on ajoute un projecteur.
 - `var NTOOL_LOG` — Nouveautés. `var NTOOL_BUILD` — date de mise à jour (écrite par le build).
 - Réseau : `NET_CAT`, `SW_CAT`, `MA_VER`, `ROLE_COL`, `NET_PROTOS`…
 - Plus de 12 modes → l'app affiche une liste déroulante au lieu de boutons (automatique).

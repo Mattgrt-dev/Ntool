@@ -410,6 +410,11 @@ input{font-family:'JetBrains Mono',monospace}
     <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Smoke</span><span style="font-size: 13px; color: #9AA1AC">Charts DMX Antari et MDG</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
+  <button type="button" onClick="{{goBdd}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M7 8h10M7 12h10M7 16h6"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Base de données des projecteurs</span><span style="font-size: 13px; color: #9AA1AC">{{bd.menuSub}}</span></span>
+    <span style="color: #7CC4FF; font-size: 20px">›</span>
+  </button>
   <button type="button" onClick="{{goUniv}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"></rect><path d="M7 10v4M11 10v4M15 10v4M19 10v4"></path></svg>
     <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Univers et adresses</span><span style="font-size: 13px; color: #9AA1AC">Art-Net, sACN, MA, dip-switch</span></span>
@@ -663,6 +668,23 @@ input{font-family:'JetBrains Mono',monospace}
   </div>
   <sc-if value="{{sm.hasNote}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 12px; background: #FFB0201A; border: 1px solid #FFB02055; padding: 10px 12px; font-size: 13px; color: #FFD58A; line-height: 1.45">{{sm.note}}</div></sc-if>
   <div style="font-size: 11px; color: #6B727D; line-height: 1.4">Source : {{sm.src}}. Vérifie toujours la version du manuel de ta machine.</div>
+</div>
+</sc-if>
+<sc-if value="{{isBdd}}" hint-placeholder-val="{{ false }}">
+<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 10px">
+  <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MARQUE</div>
+  <div class="scroll" style="display: flex; gap: 6px; overflow-x: auto; flex-shrink: 0"><sc-for list="{{bd.brands}}" as="bb" hint-placeholder-count="4"><button type="button" onClick="{{bb.pick}}" aria-pressed="{{bb.on}}" style="height: 40px; padding: 0 14px; border-radius: 10px; font-size: 14px; font-weight: 600; flex-shrink: 0; {{bb.style}}">{{bb.label}}</button></sc-for></div>
+  <div style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">SOURCE</div>
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; flex-shrink: 0"><sc-for list="{{bd.srcs}}" as="bs" hint-placeholder-count="6"><button type="button" onClick="{{bs.pick}}" aria-pressed="{{bs.on}}" style="height: 40px; border-radius: 10px; font-size: 13px; font-weight: 600; {{bs.style}}">{{bs.label}}</button></sc-for></div>
+  <label style="display: flex; align-items: center; gap: 8px; height: 44px; flex-shrink: 0; border-radius: 12px; background: #0D0E10; border: 1px solid #2C3038; padding: 0 12px; color: #9AA1AC"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-4-4"></path></svg><input type="text" placeholder="Marque ou modèle" aria-label="Rechercher un projecteur" value="{{bd.q}}" onChange="{{bd.setQ}}" enterkeyhint="search" style="flex-grow: 1; min-width: 0; border: none; background: transparent; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; outline: none"></label>
+  <div style="font-size: 12px; color: #9AA1AC">{{bd.count}}</div>
+  <sc-for list="{{bd.list}}" as="bf" hint-placeholder-count="5">
+    <button type="button" onClick="{{bf.open}}" style="border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 10px 12px; display: flex; align-items: center; gap: 10px; text-align: left; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 12px; color: #9AA1AC">{{bf.line}}</span><span style="font-weight: 600">{{bf.name}}<sc-if value="{{bf.ext}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFC75A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Donnée d’une source externe" role="img"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span></sc-if></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #9AA1AC; margin-top: 3px">{{bf.sum}}</span></span>
+      <span style="display: flex; flex-direction: column; align-items: flex-end; gap: 2px"><sc-if value="{{bf.hasTag}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #FFC75A">{{bf.tag}}</span></sc-if><span style="color: #7CC4FF; font-size: 20px">›</span></span>
+    </button>
+  </sc-for>
+  <sc-if value="{{bd.none}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 16px; text-align: center; color: #9AA1AC; font-size: 14px">Aucun projecteur trouvé.</div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{isOhm}}" hint-placeholder-val="{{ false }}">
@@ -1275,6 +1297,28 @@ input{font-family:'JetBrains Mono',monospace}
 </sc-if>
 
 <!-- ============ SÉLECTEUR DE PROJECTEUR ============ -->
+<sc-if value="{{bd.open}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #000000B3; display: flex; flex-direction: column; justify-content: flex-end">
+  <div style="background: #17191D; border-radius: 22px 22px 0 0; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 12px; max-height: 90%; box-sizing: border-box">
+    <div style="display: flex; align-items: flex-start; gap: 10px"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 12.5px; color: #9AA1AC">{{bd.d.line}}</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 26px; line-height: 1.1">{{bd.d.name}}</span></span><button type="button" onClick="{{bd.close}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">×</button></div>
+    <div style="display: flex; flex-wrap: wrap; gap: 6px"><sc-for list="{{bd.d.tags}}" as="bt" hint-placeholder-count="3"><span style="border-radius: 8px; padding: 4px 9px; font-size: 12px; font-weight: 600; {{bt.style}}">{{bt.label}}</span></sc-for></div>
+    <div class="scroll" style="overflow-y: auto; display: flex; flex-direction: column; gap: 12px; min-height: 0">
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{bd.d.cells}}" as="bc" hint-placeholder-count="6">
+          <div style="border-radius: 12px; background: #20232A; border: 1px solid #2C3038; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 11.5px; color: #9AA1AC">{{bc.k}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: {{bc.color}}; overflow-wrap: anywhere; {{bc.fs}}">{{bc.v}}<sc-if value="{{bc.ext}}" hint-placeholder-val="{{ false }}"><span style="margin-left: 6px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFC75A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-label="Donnée d’une source externe" role="img"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span></sc-if></span><sc-if value="{{bc.hasSub}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; color: #6B727D">{{bc.sub}}</span></sc-if></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{bd.d.modesTitle}}</span>
+        <sc-if value="{{bd.d.noModes}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 12px; color: #9AA1AC; font-size: 13px">Modes DMX pas encore renseignés.</div></sc-if>
+        <div style="border-radius: 12px; border: 1px solid #2C3038; overflow: hidden"><sc-for list="{{bd.d.modes}}" as="bm" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 12px; {{bm.style}}"><span style="font-size: 14px; color: #EEF0F3; overflow-wrap: anywhere">{{bm.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #7CC4FF; white-space: nowrap">{{bm.ch}}</span></div></sc-for></div>
+      </div>
+      <sc-if value="{{bd.d.hasNote}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; background: #FFB0201A; border: 1px solid #FFB02055; padding: 10px 12px; font-size: 13px; color: #FFD58A; line-height: 1.45">{{bd.d.note}}</div></sc-if>
+      <div style="font-size: 11.5px; color: #6B727D; line-height: 1.4">Courant calculé en 230 V mono avec le cos φ indiqué. Icône orange : donnée d’une source externe (pas du constructeur).</div>
+    </div>
+  </div>
+</div>
+</sc-if>
 <sc-if value="{{pickerOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: #000000B3; display: flex; flex-direction: column; justify-content: flex-end">
   <div style="background: #17191D; border-radius: 22px 22px 0 0; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 10px; height: 86%; box-sizing: border-box">
@@ -1318,6 +1362,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '13/12/2026', items: [
+    { t: 'Outils', d: 'Nouvel outil « Base de données des projecteurs » dans Autre : recherche par marque, source ou modèle, et fiche produit (conso, courant, cos φ, poids, source, modes DMX)' },
     { t: 'Bibliothèque', d: 'Elation Pulse Bar L : noms des 9 modes (DMX Traits) · Robe Arianne 6 : source 19 × 55 W · Antari F-7 Smaze validé' },
     { t: 'Bibliothèque', d: 'Nouvelle source « Laser » (filtre et fiche) : Robe iBolt, Ayrton Cobra, Cobra², Kyalami' },
     { t: 'Bibliothèque', d: 'Ayrton complétés (modes GDTF) : Cobra, Cobra², Ghibli, Mistral, Domino LT, Rivale Profile, Rivale Wash, Kyalami, MagicDot Neo · sources Cobra/Cobra² laser 260 W, Ghibli 600 W' },
@@ -1358,7 +1403,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '13/12/2026 à 13h06';
+var NTOOL_BUILD = '13/12/2026 à 13h10';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -1640,6 +1685,7 @@ class Component extends DCLogic {
       beam: { mode: 'diam', d: 10, dTxt: '10', a: 25, aTxt: '25', w: 4, wTxt: '4', lmTxt: '' },
       col: { scope: 'sec', sec: 'LEE Tungsten', q: '' },
       smk: { brand: 'all', id: 'f7', mode: 0, addr: '' },
+      bdd: { brand: 'all', src: 'all', q: '', sel: null },
       ohm: { mode: 'PU', sys: 'mono', pf: 1, v: { U: 230, I: 10, R: 23, P: 1000 }, t: { U: '230', I: '10', R: '23', P: '1000' } },
       net: netLoad(), evs: evLoad(), evSheet: false, evArm: null, evMsg: '', evEdit: false, patchPrint: false, netZone: 'all', netView: 'zone', netType: 'all', netEdit: null, swEdit: null, netPrint: false, printMsg: '', netSaved: null, netConfirm: false
     };
@@ -2703,6 +2749,53 @@ class Component extends DCLogic {
       count: coQ ? (coTotal ? coTotal + ' résultat' + (coTotal > 1 ? 's' : '') + (coTotal > coRes.length ? ' · ' + coRes.length + ' affichés, précise ta recherche' : '') : '') : (coScope === 'sec' ? (coSecIdx === 0 ? ({ warm: 'Warm · jusqu’à 3200 K', neutral: 'Neutral · 3200 → 5600 K', cool: 'Cool · 5600 → 10 000 K' })[CO.tone || 'warm'] + ' · ' + coRes.length + ' couleurs' : coTotal + ' couleurs dans la section · 30 premières affichées') : ''),
       none: !!coQ && !coTotal, idle: !coQ && coScope !== 'sec'
     };
+    var BD = s.bdd || {}, setBd = updKey('bdd');
+    var bdBrand = BD.brand || 'all', bdSrc = BD.src || 'all', bdQ = (BD.q || '').toLowerCase().trim();
+    var bdBrands = []; FX_ORDER.forEach(function (k) { if (FX[k] && bdBrands.indexOf(FX[k].brand) < 0) bdBrands.push(FX[k].brand); });
+    var bdIds = FX_ORDER.filter(function (k) { var f = FX[k]; if (!f) return false;
+      if (bdBrand !== 'all' && f.brand !== bdBrand) return false;
+      if (bdSrc !== 'all' && f.src !== bdSrc) return false;
+      if (bdQ && (f.brand + ' ' + f.name + ' ' + (f.range || '')).toLowerCase().indexOf(bdQ) < 0) return false;
+      return true; });
+    var bdNum = function (x) { return String(Math.round(x * 100) / 100).replace('.', ','); };
+    var bdF = BD.sel && FX[BD.sel] ? FX[BD.sel] : null, bdD = {};
+    if (bdF) {
+      var f0 = bdF, ls0 = f0.ls, pf0 = f0.va ? 1 : (f0.pf || PF_DEFAULT);
+      var amps = f0.p ? (f0.va ? f0.p / 230 : f0.p / (230 * pf0)) : null;
+      var tags = [{ label: SRC_LABEL[f0.src] || f0.src, style: 'background: #7CC4FF1F; color: #C5E4FF' }];
+      if (f0.ip) tags.push({ label: (f0.range && /IP\d+/.exec(f0.range) || ['IP'])[0], style: 'background: #3FD08A1F; color: #9BEFC4' });
+      if (f0.dmxOnly) tags.push({ label: 'DMX uniquement', style: 'background: #2C3038; color: #C5CAD2' });
+      if (f0.check) tags.push({ label: 'À vérifier', style: 'background: #FFB02026; color: #FFC75A' });
+      if (f0.missing) tags.push({ label: 'Données manquantes', style: 'background: #FF5A5F26; color: #FF8A8E' });
+      var nm = (f0.modes || []).length;
+      bdD = { line: f0.range ? f0.brand + ' · ' + f0.range : f0.brand, name: f0.name, tags: tags,
+        cells: [
+          { k: 'Consommation max', v: f0.p ? f0.p + (f0.va ? ' VA' : ' W') : '—', color: '#C5E4FF', ext: false, sub: '', hasSub: false },
+          { k: 'Courant (230 V)', v: amps ? bdNum(amps) + ' A' : '—', color: '#C5E4FF', ext: false, sub: '', hasSub: false },
+          { k: 'cos φ', v: f0.va ? '—' : bdNum(pf0), color: '#EEF0F3', ext: false, sub: f0.va ? 'puissance donnée en VA' : (f0.pfKnown ? 'constructeur' : 'par défaut'), hasSub: true },
+          { k: 'Poids', v: f0.kg ? bdNum(f0.kg) + ' kg' : '—', color: '#EEF0F3', ext: false, sub: '', hasSub: false },
+          { k: 'Source lumineuse', v: ls0 ? ls0.t : '—', color: '#FFE7A0', ext: !!(ls0 && ls0.e), sub: ls0 && ls0.w ? ls0.w + ' W de source' : '', hasSub: !!(ls0 && ls0.w && ls0.t.indexOf(ls0.w + ' W') < 0) },
+          { k: 'Modes DMX', v: nm ? nm + ' mode' + (nm > 1 ? 's' : '') : '—', color: '#EEF0F3', ext: false, sub: nm ? (function () { var c = f0.modes.map(function (m) { return m[1]; }); return Math.min.apply(null, c) + ' à ' + Math.max.apply(null, c) + ' canaux'; })() : '', hasSub: nm > 1 }
+        ],
+        _fx: 0,
+        modesTitle: 'MODES DMX' + (nm ? ' · ' + nm : ''), noModes: !nm,
+        modes: (f0.modes || []).map(function (m, i) { return { name: m[0], ch: m[1] + ' ch', style: i ? 'border-top: 1px solid #2C3038' : '' }; }),
+        note: f0.ext ? 'Source externe : ' + f0.ext : '', hasNote: !!f0.ext };
+    }
+    if (bdD.cells) bdD.cells.forEach(function (c) { c.fs = String(c.v).length > 14 ? 'font-size: 13.5px; line-height: 1.35' : 'font-size: 17px'; });
+    var bd = {
+      menuSub: FX_ORDER.length + ' projecteurs · fiches produit',
+      brands: [{ id: 'all', label: 'Tout' }].concat(bdBrands.map(function (b) { return { id: b, label: b }; })).map(function (b) { var on = bdBrand === b.id; return { label: b.label, on: on, style: chipStyle(on), pick: function () { setBd({ brand: b.id }); } }; }),
+      srcs: [['all', 'Toutes'], ['led', 'LED'], ['laser', 'Laser'], ['dis', 'Décharge'], ['trad', 'Tradi.'], ['eff', 'Effet']].map(function (x) { var on = bdSrc === x[0]; return { label: x[1], on: on, style: chipStyle(on), pick: function () { setBd({ src: x[0] }); } }; }),
+      q: BD.q || '', setQ: function (e) { setBd({ q: e.target.value }); },
+      count: bdIds.length + ' projecteur' + (bdIds.length > 1 ? 's' : ''), none: !bdIds.length,
+      list: bdIds.map(function (k) { var f = FX[k], nm = (f.modes || []).length;
+        return { line: (f.range ? f.brand + ' · ' + f.range : f.brand) + ' · ' + (SRC_LABEL[f.src] || f.src), name: f.name, ext: !!(f.ext || (f.ls && f.ls.e)),
+          sum: [f.p ? f.p + (f.va ? ' VA' : ' W') : null, f.kg ? bdNum(f.kg) + ' kg' : null, nm ? nm + ' mode' + (nm > 1 ? 's' : '') : null].filter(Boolean).join(' · '),
+          tag: f.check ? 'à vérifier' : (f.dmxOnly ? 'DMX uniq.' : ''), hasTag: !!(f.check || f.dmxOnly),
+          open: function () { setBd({ sel: k }); } }; }),
+      open: !!bdF && s.screen === 'bdd', d: bdD, close: function () { setBd({ sel: null }); }
+    };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });
@@ -2734,8 +2827,8 @@ class Component extends DCLogic {
       extra: okOh && V.I !== null ? (V.I <= 16 ? 'Tient sur une ligne 16 A' + (V.I > 16 * s.marge / 100 ? ', mais au-delà de ta marge de ' + s.marge + ' %.' : '.') : (V.I <= 32 ? 'Dépasse 16 A : il faut du 32 A.' : (V.I <= 63 ? 'Dépasse 32 A : il faut du 63 A.' : 'Dépasse 63 A.'))) + (tri ? ' (courant par phase)' : '') : '',
       memo: tri ? 'P = √3 × U × I × cos φ\nI = P / (√3 × U × cos φ)\nS = √3 × U × I' : 'U = R × I    I = U / R    R = U / I\nP = U × I × cos φ\nP = R × I²   P = U² / R  (cos φ = 1)'
     };
-    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', col: 'COULEURS', smk: 'SMOKE' };
-    var sub = ['base', 'univ', 'ipc', 'vd', 'beam', 'ohm', 'col', 'smk'].indexOf(s.screen) >= 0;
+    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS' };
+    var sub = ['base', 'univ', 'ipc', 'vd', 'beam', 'ohm', 'col', 'smk', 'bdd'].indexOf(s.screen) >= 0;
     var showReset = s.screen === 'power' || s.screen === 'net' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
       isHome: s.screen === 'home', isTool: s.screen !== 'home', isPower: s.screen === 'power', isDmx: s.screen === 'dmx', isRigg: s.screen === 'rigg', isAutre: s.screen === 'autre', isBase: s.screen === 'base',
@@ -2746,7 +2839,7 @@ class Component extends DCLogic {
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
       isVd: s.screen === 'vd', goVd: set({ screen: 'vd' }), vd: vd,
       isBeam: s.screen === 'beam', goBeam: set({ screen: 'beam' }), bm: bm,
-      isOhm: s.screen === 'ohm', goOhm: set({ screen: 'ohm' }), oh: oh, isCol: s.screen === 'col', goCol: set({ screen: 'col' }), co: co, isSmk: s.screen === 'smk', goSmk: set({ screen: 'smk' }), sm: sm,
+      isOhm: s.screen === 'ohm', goOhm: set({ screen: 'ohm' }), oh: oh, isCol: s.screen === 'col', goCol: set({ screen: 'col' }), co: co, isSmk: s.screen === 'smk', goSmk: set({ screen: 'smk' }), sm: sm, isBdd: s.screen === 'bdd', goBdd: set({ screen: 'bdd' }), bd: bd,
       isNet: s.screen === 'net', goNet: set({ screen: 'net' }), ev: ev, pp: pp, patchPrintOpen: s.patchPrint, printMsgTxt: s.patchPrint || s.netPrint ? '' : (s.printMsg || ''),
       openPatchPrint: set({ patchPrint: true, printMsg: '' }), patchCsv: function () { exportFile('patch-csv', patchPayload()); }, nt: nt, ne: ne, se: se, swEditOpen: !!s.swEdit, pr: pr, printOpen: s.netPrint,
       showReset: showReset, resetLabel: s.screen === 'net' ? (s.netConfirm ? 'Confirmer : tout vider ?' : 'Vider le récap') : 'Nouvelle feuille',
