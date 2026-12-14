@@ -18,9 +18,9 @@ Langue : l'utilisateur écrit en français, on répond en français. Textes de l
 
 ## Règle permanente (publication)
 
-**À chaque mise en ligne, ajouter une entrée dans `NTOOL_LOG`** (écran « Nouveautés » de l'accueil),
-dans le bloc de la date du jour (format `'JJ/MM/AAAA'`, en créer un en tête de liste si besoin) :
-`{ t: 'Bibliothèque' | 'Outils' | 'Réseau' | …, d: 'phrase courte' }`.
+**`NTOOL_LOG`** (écran « Nouveautés » de l'accueil) = **récap global des ajouts et changements majeurs**, pas chaque petite modif.
+Bloc par date (format `'JJ/MM/AAAA'`, en créer un en tête de liste si besoin) : `{ t: 'Bibliothèque' | 'Outils' | 'Réseau' | …, d: 'phrase courte' }`.
+Une petite retouche d'un outil déjà listé ce jour-là → compléter l'entrée existante plutôt qu'en ajouter une.
 
 ## Fichiers
 
