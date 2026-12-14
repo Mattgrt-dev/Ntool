@@ -756,6 +756,7 @@ input{font-family:'JetBrains Mono',monospace}
     <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MULTIS DE L’ÉVÉNEMENT</span>
     <sc-if value="{{el.noMulti}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 16px; text-align: center; color: #9AA1AC; font-size: 14px; line-height: 1.4">Aucun boîtier multipaire. Ajoute ton premier multi, puis indique ce qui est branché sur chaque prise.</div></sc-if>
     <sc-for list="{{el.multis}}" as="em" hint-placeholder-count="2">
+      <sc-if value="{{em.firstPc}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; margin-top: 6px">PC16 DE SERVICE (LIGNES SEULES)</span></sc-if>
       <div style="border-radius: 14px; border: 1px solid #2C3038; background: #17191D; display: flex; flex-direction: column; flex-shrink: 0; {{em.frame}}">
         <button type="button" onClick="{{em.toggle}}" style="border: none; background: transparent; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 10px; text-align: left">
           <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 700; font-size: 16px">{{em.name}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{em.where}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 12px; {{em.sumStyle}}">{{em.sum}}</span></span>
@@ -866,6 +867,7 @@ input{font-family:'JetBrains Mono',monospace}
   </sc-if>
   <sc-if value="{{el.hasWarn}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; background: #FF5A5F14; border: 1px solid #FF5A5F55; padding: 10px 12px; font-size: 13px; color: #FF8A8E; line-height: 1.45; white-space: pre-line">{{el.warn}}</div></sc-if>
   <button type="button" onClick="{{el.exportPdf}}" style="height: 50px; border-radius: 14px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 16px; font-weight: 700; flex-shrink: 0">Exporter le récap PDF</button>
+  <button type="button" onClick="{{el.openEtq}}" style="height: 48px; border-radius: 14px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0">Créer des étiquettes</button>
   <sc-if value="{{el.hasMsg}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #9AA1AC; text-align: center">{{el.msg}}</div></sc-if>
   <div style="font-size: 11.5px; color: #6B727D; line-height: 1.45">Charge par prise : quantité × watts, en 230 V avec cos φ 0,85, ou la conso et le cos φ du constructeur pour une machine choisie dans la base (loupe). Orange au-delà de 80 % du calibre, rouge au-delà. Disjoncteurs auto : Harting 8 = Q1 à Q8, Q9 à Q16… ; Socapex et Harting 6 = Q1 à Q6, Q7 à Q12… Armoires de la base : numérotation réelle de l’armoire, et phases quand elles sont connues (XR48).</div>
 </div>
@@ -1478,11 +1480,20 @@ input{font-family:'JetBrains Mono',monospace}
 </sc-if>
 
 
+<sc-if value="{{el.etqOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #000000B3; display: flex; flex-direction: column; justify-content: flex-end">
+  <div style="background: #17191D; border-radius: 22px 22px 0 0; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Créer des étiquettes</span><button type="button" onClick="{{el.closeEtq}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #20232A; color: #EEF0F3; font-size: 20px">×</button></div>
+    <div style="border-radius: 14px; border: 1px dashed #3A3F48; padding: 16px; color: #9AA1AC; font-size: 14px; line-height: 1.45; text-align: center">Outil en préparation : il servira à imprimer les étiquettes de l’événement (multis, prises, armoires).</div>
+  </div>
+</div>
+</sc-if>
 <sc-if value="{{el.expOpen}}" hint-placeholder-val="{{ false }}">
 <div style="position: absolute; inset: 0; background: #000000B3; display: flex; flex-direction: column; justify-content: flex-end">
   <div style="background: #17191D; border-radius: 22px 22px 0 0; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 10px">
     <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Exporter en PDF</span><button type="button" onClick="{{el.closeExp}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #20232A; color: #EEF0F3; font-size: 20px">×</button></div>
-    <sc-for list="{{el.expOpts}}" as="xo" hint-placeholder-count="3"><button type="button" onClick="{{xo.go}}" style="border-radius: 14px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; text-align: left; {{xo.style}}"><span style="font-weight: 700; font-size: 16px">{{xo.title}}</span><span style="font-size: 12.5px; color: #9AA1AC; line-height: 1.35">{{xo.sub}}</span></button></sc-for>
+    <sc-if value="{{el.expMain}}" hint-placeholder-val="{{ true }}">    <sc-for list="{{el.expOpts}}" as="xo" hint-placeholder-count="3"><button type="button" onClick="{{xo.go}}" style="border-radius: 14px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 12px 14px; display: flex; flex-direction: column; gap: 3px; text-align: left; {{xo.style}}"><span style="font-weight: 700; font-size: 16px">{{xo.title}}</span><span style="font-size: 12.5px; color: #9AA1AC; line-height: 1.35">{{xo.sub}}</span></button></sc-for></sc-if>
+    <sc-if value="{{el.expCabs}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 8px"><div style="display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; color: #9AA1AC">Feuilles par armoire : armoires à exporter</span><button type="button" onClick="{{el.expToggleAll}}" style="height: 34px; padding: 0 10px; border-radius: 9px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-size: 12.5px; font-weight: 600">{{el.expAllLabel}}</button></div><div style="display: flex; flex-direction: column; gap: 6px; max-height: 46vh; overflow-y: auto"><sc-for list="{{el.expCabList}}" as="xc" hint-placeholder-count="3"><button type="button" onClick="{{xc.toggle}}" style="min-height: 46px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 6px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14.5px; font-weight: 600; {{xc.style}}"><span style="font-size: 20px; color: #7CC4FF">{{xc.mark}}</span><span>{{xc.label}}</span></button></sc-for></div><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px"><button type="button" onClick="{{el.expBack}}" style="height: 48px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Retour</button><button type="button" onClick="{{el.expGoCabs}}" style="height: 48px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700">{{el.expGoLabel}}</button></div></div></sc-if>
     <sc-if value="{{el.hasMsg}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #9AA1AC; text-align: center">{{el.msg}}</div></sc-if>
   </div>
 </div>
@@ -1871,6 +1882,28 @@ input{font-family:'JetBrains Mono',monospace}
         c.y -= 16; c.line(M, c.y + 2, W - M, c.y + 2, 0.4, SOFT);
       });
     };
+    /* tableau des prises de service (lignes PC16 détaillées comme une voie de multi) */
+    var X3 = { p: M, b: M + 122, m: M + 172, id: W - M - 206, ch: W - M };
+    var head3 = function () { c.text('Prise de service', X3.p, c.y - 8, 7, F.b, GREY); c.text('Disj.', X3.b, c.y - 8, 7, F.b, GREY); c.text('Branché dessus', X3.m, c.y - 8, 7, F.b, GREY); c.text('ID', X3.id, c.y - 8, 7.5, F.b, INK); c.text('Charge', X3.ch, c.y - 8, 7, F.b, GREY, 0, 'right'); c.y -= 12; c.line(M, c.y, W - M, c.y, 0.4, RULE); };
+    var drawSvc = function (rows, title) {
+      if (!rows || !rows.length) return;
+      c.ensure(50, cont); c.section(title || 'Prises de service utilisées', rows.length + ' prise' + (rows.length > 1 ? 's' : '')); head3();
+      rows.forEach(function (v) {
+        var lines = v.lep ? [{ t: 'Liaison équipotentielle (terre)', ids: '' }] : (v.unused ? [{ t: 'Non utilisée', ids: '' }] : (v.lines && v.lines.length ? v.lines : [{ t: '—', ids: '' }])), h = Math.max(lines.length * 12.5, v.sub ? 22 : 0) + 5;
+        c.ensure(h, function () { if (cont) cont(); head3(); });
+        var top = c.y - 9;
+        c.text(v.p, X3.p, top, 9, F.b, INK, 118); if (v.sub) c.text(v.sub, X3.p, top - 10.5, 7.5, F.r, GREY, 118);
+        if (v.brk) c.text(v.brk, X3.b, top, 8.5, F.b, v.st === 'bad' ? RED : INK, 48);
+        lines.forEach(function (l, i) { var x = X3.m, y = top - i * 12.5;
+          if (v.lep) { lep(x, y); x += 30; }
+          if (v.rep && i === 0) { var tw = F.b.widthOfTextAtSize('REPIQUAGE', 6.5) + 8; c.page.drawRectangle({ x: x, y: y - 2.5, width: tw, height: 10, color: hex('#1A3FB5') }); c.text('REPIQUAGE', x + 4, y, 6.5, F.b, '#FFFFFF'); x += tw + 5; }
+          c.text(l.t, x, y, 8.5, v.rep ? F.b : F.r, v.rep ? '#1A3FB5' : (v.unused ? '#9AA0A8' : INK), X3.id - 8 - x);
+          if (l.ids) { var idm = String(l.ids).replace(/\s*\([^)]*\)/g, '').trim(), ida = (String(l.ids).match(/\([^)]*\)/g) || []).join(' '); var iw = idm ? c.text(idm, X3.id, y - 0.5, 10.5, F.b, '#000000', 92) : 0; if (ida && iw < 78) c.text(ida, X3.id + iw + 3, y, 6.5, F.r, '#8A9099', 89 - iw); } });
+        if (v.charge) c.text(v.charge, X3.ch, top, 7.5, v.st === 'bad' || v.st === 'warn' ? F.b : F.r, stc(v.st), 0, 'right');
+        c.y -= h; c.line(M, c.y + 1, W - M, c.y + 1, 0.4, SOFT);
+      });
+      c.y -= 12;
+    };
     var cabLines = function (cb) {
       if (cb.der) { var dw = F.b.widthOfTextAtSize(clean(cb.der), 8.5) + 10; c.page.drawRectangle({ x: M + 7, y: c.y - 12, width: dw, height: 12, color: hex(RED) }); c.text(cb.der, M + 12, c.y - 9, 8.5, F.b, '#FFFFFF'); c.y -= 16; }
       if (cb.note) { c.text('! ' + cb.note, M + 7, c.y - 6, 8, F.b, ORA, W - 2 * M - 7); c.y -= 12; }
@@ -1897,30 +1930,21 @@ input{font-family:'JetBrains Mono',monospace}
         cabLines(cb);
         c.y -= 2; c.line(M, c.y, W - M, c.y, 1.4, INK); c.y -= 12;
       };
-      if (!p.cabs.length) { c.header('FEUILLES ARMOIRES', p); c.text('Aucune armoire renseignée.', M, c.y - 10, 9, F.r, GREY); }
-      p.cabs.forEach(function (cb, ci) {
+      var selCabs = p.cabSel ? p.cabs.filter(function (cb) { return p.cabSel.indexOf(cb.id) >= 0; }) : p.cabs;
+      if (!selCabs.length) { c.header('FEUILLES ARMOIRES', p); c.text('Aucune armoire renseignée.', M, c.y - 10, 9, F.r, GREY); }
+      selCabs.forEach(function (cb, ci) {
         if (ci > 0) c.newPage();
         cont = function () { sheet(cb, false); };
         sheet(cb, true);
         c.section('Branchements', cb.multis.length + ' multi' + (cb.multis.length > 1 ? 's' : ''));
         drawLinks(cb);
         c.y -= 12;
-        if (cb.svcUsed && cb.svcUsed.length) {
-          c.section('Prises de service utilisées', cb.svcUsed.length + ' prise' + (cb.svcUsed.length > 1 ? 's' : ''));
-          var hs = function () { c.text('Prise', M, c.y - 8, 7, F.b, GREY); c.text('Branché dessus', M + 170, c.y - 8, 7, F.b, GREY); c.y -= 12; c.line(M, c.y, W - M, c.y, 0.4, RULE); };
-          hs();
-          cb.svcUsed.forEach(function (v) { c.ensure(16, function () { if (cont) cont(); hs(); }); var top = c.y - 10;
-            c.text(v.p, M, top, 9.5, F.b, INK, 165);
-            var x0 = M + 170; if (v.rep) { var tw = F.b.widthOfTextAtSize('REPIQUAGE', 6.5) + 8; c.page.drawRectangle({ x: x0, y: top - 2.5, width: tw, height: 10, color: hex('#1A3FB5') }); c.text('REPIQUAGE', x0 + 4, top, 6.5, F.b, '#FFFFFF'); x0 += tw + 5; }
-            c.text(v.w, x0, top, 9.5, v.rep ? F.b : F.r, v.rep ? '#1A3FB5' : INK, W - M - x0);
-            c.y -= 16; c.line(M, c.y + 2, W - M, c.y + 2, 0.4, SOFT); });
-          c.y -= 12;
-        }
+        drawSvc(cb.svcUsed);
         var ms = p.multis.filter(function (m) { return m.cabId === cb.id; }).sort(function (a, b) { return a.out.localeCompare(b.out, 'fr', { numeric: true }); });
         if (ms.length) { c.section('Détail des multis', ''); ms.forEach(function (m) { drawMulti(m, m.out + (m.range && m.range !== '—' ? ' · ' + m.range : '')); }); }
       });
-      var orph = p.multis.filter(function (m) { return !m.cabId; });
-      if (orph.length) { c.newPage(); cont = null; c.header('MULTIS SANS ARMOIRE', p); orph.forEach(function (m) { drawMulti(m, m.where); }); }
+      var orph = p.cabSel ? [] : p.multis.filter(function (m) { return !m.cabId; }), orphPc = p.cabSel ? [] : p.pcs.filter(function (x) { return !x.cabId; });
+      if (orph.length || orphPc.length) { c.newPage(); cont = null; c.header('SANS ARMOIRE', p); orph.forEach(function (m) { drawMulti(m, m.where); }); drawSvc(orphPc, 'Lignes PC16 sans armoire'); }
       return c.finish();
     }
 
@@ -1930,6 +1954,7 @@ input{font-family:'JetBrains Mono',monospace}
       if (mode === 'all') c.section('1 · Boîtiers multipaires', p.multis.length + ' boîtier' + (p.multis.length > 1 ? 's' : ''));
       if (!p.multis.length) { c.text('Aucun multi renseigné.', M, c.y - 10, 9, F.r, GREY); c.y -= 18; }
       p.multis.forEach(function (m) { drawMulti(m, m.where); });
+      drawSvc(p.pcs, 'Lignes PC16 de service');
     }
     if (mode !== 'multis') {
       if (mode === 'all') c.section('2 · Branchements armoires', p.cabs.length + ' armoire' + (p.cabs.length > 1 ? 's' : ''));
@@ -1945,6 +1970,7 @@ input{font-family:'JetBrains Mono',monospace}
         cabLines(cb);
         drawLinks(cb);
         c.y -= 10;
+        if (mode === 'cabs') drawSvc(cb.svcUsed);
       });
       if (p.orphans.length) { c.ensure(30); c.text('Multis sans armoire : ' + p.orphans.join(', '), M, c.y - 10, 8.5, F.b, ORA, W - 2 * M); c.y -= 18; }
     }
@@ -2006,6 +2032,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '14/12/2026', items: [
+    { t: 'Récap électrique · Export', d: 'Feuilles par armoire : choix des armoires à exporter (cases à cocher) ; lignes PC16 rangées dans les prises de service (plus comptées comme multis) ; bouton « Créer des étiquettes » (outil à venir)' },
     { t: 'Récap électrique · PC16 de service', d: 'Bouton « + Ajouter une PC16 A de service » : une ligne seule (mêmes réglages qu’une voie de multi) branchée sur une prise PC16 de service de l’armoire, avec son disjoncteur ; « PC16 seules » dans POWER crée ces lignes' },
     { t: 'POWER ↔ Récap électrique', d: 'Bouton « Créer un récap élec » dans POWER et « Importer le kit Power » dans le récap : les circuits du kit deviennent des multis (Socapex 6 ou Harting 8)' },
     { t: 'Accueil', d: 'Le nombre d’armoires de la base s’affiche à côté des projecteurs et des abaques' },
@@ -2045,7 +2072,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 09h35';
+var NTOOL_BUILD = '14/12/2026 à 14h04';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3603,7 +3630,8 @@ class Component extends DCLogic {
         del: function () { if (s.elConfirm !== 'm' + m.id) { self.setState({ elConfirm: 'm' + m.id }); return; } elUpd(function (n2) { n2.multis.splice(mi, 1); }, { elOpen: null }); }
       };
     };
-    var elMultis = EL.multis.map(elMultiView);
+    var elMultis = EL.multis.map(elMultiView), elNPc = elMultis.filter(function (v) { return v.isPc; }).length;
+    elMultis = elMultis.filter(function (v) { return !v.isPc; }).concat(elMultis.filter(function (v) { return v.isPc; })); elMultis.forEach(function (v, k) { v.firstPc = v.isPc && (k === 0 || !elMultis[k - 1].isPc); });
     var elCdb = elListLoad(ELCDB_KEY);
     var elCabFromTpl = function (t, isDb) { return elCabSync({ id: elUid(), db: isDb ? t.id : '', cfg: '', conn: t.conn || '', name: t.name || '', pos: '', src: '', alim: '', arr: t.arr || '', outKind: t.outKind || 'h8', nOut: t.nOut || 0, svc: [], svcOpts: (t.svc || []).slice() }); };
     /* armoire repiquée : source = celle de l'armoire qui l'alimente (en remontant), « repiquage depuis » = son nom */
@@ -3649,26 +3677,31 @@ class Component extends DCLogic {
     });
     var elTab = s.elTab || 'multi';
     var elEvs = elListLoad(ELEV_KEY);
-    var elPayload = function (mode) {
+    var elPayload = function (mode, sel) {
       var d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
       var mLines = function (p) { return p.items.filter(function (it) { return it.t || it.ids; }).map(function (it) { var q = parseInt(it.q, 10) || 0; return { t: (q ? q + ' × ' : '') + (it.t || 'Machine'), ids: it.ids || '' }; }); };
       var brkRange = function (list) { list = list.filter(function (x) { return x && x !== '—'; }); if (!list.length) return '—'; var n = list.map(function (x) { var r = /^[A-Z]*(\d+)$/i.exec(x.trim()); return r ? +r[1] : null; });
         if (n.some(function (v) { return v === null; })) return list.join(', '); var runs = [], st = 0; for (var i = 1; i <= list.length; i++) { if (i === list.length || n[i] !== n[i - 1] + 1) { runs.push(i - 1 > st ? list[st] + ' à ' + list[i - 1] : list[st]); st = i; } } return runs.join(', '); };
-      var multis = EL.multis.map(function (m, mi) { var cab = elCabOf(m.cab), isPc = elKind(m) === 'pc16', out = !isPc && elOutOk(cab, m.out) ? m.out : 0, pcO = isPc ? elPcOf(m, cab) : null;
+      var allM = EL.multis.map(function (m, mi) { var cab = elCabOf(m.cab), isPc = elKind(m) === 'pc16', out = !isPc && elOutOk(cab, m.out) ? m.out : 0, pcO = isPc ? elPcOf(m, cab) : null;
         var pr = m.prises.slice(0, m.np).map(function (p, pi) { var L = elLoadOf(p); return { n: elPName(m, pi), lep: !!p.lep, unused: !!p.unused, brk: p.unused ? '' : (p.brk || (isPc ? pcO && pcO.brk : (elBrkOf(cab, out, pi) || {}).q) || '—'), ph: (function (b) { return b && b.ph && !p.unused && (!p.brk || p.brk === b.q) ? 'L' + b.ph : ''; })(elBrkOf(cab, out, pi)), lines: p.lep || p.unused ? [] : mLines(p), charge: L.W ? L.W + ' W · ' + elFmtA(L.A) + ' A / ' + L.cal + ' A' : '', st: L.st, W: L.W }; });
         return { name: elMName(m, mi), cabId: cab ? cab.id : '', kind: elKindLabel(m), where: (cab ? elCabName(cab) : 'Pas d’armoire') + (out ? ' · Sortie ' + out : '') + (pcO ? ' · ' + pcO.label : ''), out: out ? 'Sortie ' + out : (pcO ? pcO.label : '—'), isPc: isPc,
-          range: brkRange(pr.filter(function (x) { return !x.unused; }).map(function (x) { return x.brk; })), prises: pr, totW: pr.reduce(function (a, x) { return a + x.W; }, 0) }; });
+          range: brkRange(pr.filter(function (x) { return !x.unused; }).map(function (x) { return x.brk; })), prises: pr, totW: pr.reduce(function (a, x) { return a + x.W; }, 0), svcLabel: pcO ? pcO.label : '', cabName: cab ? elCabName(cab) : '' }; });
+      var multis = allM.filter(function (m) { return !m.isPc; });
+      var pcRow = function (m, inCab) { var pr = m.prises[0] || {}; return { p: inCab ? (m.svcLabel || 'PC16') : m.name, sub: inCab ? m.name : (m.cabName ? m.cabName + (m.svcLabel ? ' · ' + m.svcLabel : '') : 'Pas d’armoire'), brk: pr.unused ? '' : (pr.brk === '—' ? '' : pr.brk), lines: pr.lines || [], lep: pr.lep, unused: pr.unused, charge: pr.charge, st: pr.st, cabId: m.cabId }; };
+      var pcs = allM.filter(function (m) { return m.isPc; }).map(function (m) { return pcRow(m, false); });
+      var brkOfL = function (l) { var b = String(l || '').match(/[QIX]\d+(?:\.\d+)?/g); return b ? b[b.length - 1] : ''; };
       var cabs = EL.cabs.map(function (c) { var ld = elCabLoad(c), pa = elRepParent(c); return { id: c.id, name: elCabName(c), src: elSrcOf(c), repFrom: pa ? elCabName(pa) : '', repPrise: pa && c.rep ? c.rep.label : '',
-        svcUsed: (function () { var o = elSvcOpts(c.svcOpts); return c.svc.map(function (v) { return { p: (v.si != null && o[v.si]) || v.label || 'Prise', w: v.what || '—', rep: false }; }).concat(EL.cabs.filter(function (k) { return k.rep && k.rep.cab === c.id; }).map(function (k) { return { p: o[k.rep.si] || k.rep.label, w: elCabName(k) + (k.der ? ' (déclassée ' + elArrLabel(k.der) + ')' : ''), rep: true }; })).concat(EL.multis.map(function (m, mi) { return { m: m, mi: mi }; }).filter(function (x) { return elKind(x.m) === 'pc16' && x.m.cab === c.id && x.m.svc != null; }).map(function (x) { return { p: o[x.m.svc] || 'PC16', w: 'Ligne ' + elMName(x.m, x.mi), rep: false }; })); })(), pos: c.pos || '', alim: c.alim || '', phases: elCabPh(c), note: (elDb(c) || {}).note || '', der: c.der ? 'DÉCLASSÉE en ' + elArrLabel(c.der) : '', load: ld.txt, loadSt: ld.st, info: c.arr ? 'Arrivée ' + (c.der ? elArrLabel(c.der) + ' (déclassée)' : elArrTxt(c)) : '',
+        svcUsed: (function () { var o = elSvcOpts(c.svcOpts), sv = function (l, w, rep) { return { p: l, brk: brkOfL(l), lines: [{ t: w, ids: '' }], rep: rep }; }; return c.svc.map(function (v) { var l = (v.si != null && o[v.si]) || v.label || 'Prise'; return sv(l, v.what || '—', false); }).concat(EL.cabs.filter(function (k) { return k.rep && k.rep.cab === c.id; }).map(function (k) { return sv(o[k.rep.si] || k.rep.label, elCabName(k) + (k.der ? ' (déclassée ' + elArrLabel(k.der) + ')' : ''), true); })).concat(allM.filter(function (m) { return m.isPc && m.cabId === c.id; }).map(function (m) { return pcRow(m, true); })); })(), pos: c.pos || '', alim: c.alim || '', phases: elCabPh(c), note: (elDb(c) || {}).note || '', der: c.der ? 'DÉCLASSÉE en ' + elArrLabel(c.der) : '', load: ld.txt, loadSt: ld.st, info: c.arr ? 'Arrivée ' + (c.der ? elArrLabel(c.der) + ' (déclassée)' : elArrTxt(c)) : '',
         multis: multis.filter(function (m) { return m.cabId === c.id; }).sort(function (a, b) { return (a.isPc - b.isPc) || a.out.localeCompare(b.out, 'fr', { numeric: true }); }).map(function (m) { return { out: m.out, name: m.name, kind: m.kind, range: m.range, totW: m.totW }; }) }; });
-      var orphans = multis.filter(function (m) { return !m.cabId; }).map(function (m) { return m.name; });
+      var orphans = allM.filter(function (m) { return !m.cabId; }).map(function (m) { return m.name; });
       var nMach = EL.multis.reduce(function (a, m) { return a + m.prises.slice(0, m.np).reduce(function (b, p) { return b + (p.lep || p.unused ? 0 : p.items.reduce(function (c2, it) { return c2 + (parseInt(it.q, 10) || 0); }, 0)); }, 0); }, 0);
       return { mode: mode, evName: (EL.event && EL.event.name) || 'Récap électrique', evLine: '', date: pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + d.getFullYear() + ' à ' + pad(d.getHours()) + 'h' + pad(d.getMinutes()),
-        summary: EL.multis.length + ' multi' + (EL.multis.length > 1 ? 's' : '') + ' · ' + EL.cabs.length + ' armoire' + (EL.cabs.length > 1 ? 's' : '') + ' · ' + nMach + ' machine' + (nMach > 1 ? 's' : ''),
-        multis: multis, cabs: cabs, orphans: orphans, warns: elWarns.slice() };
+        summary: multis.length + ' multi' + (multis.length > 1 ? 's' : '') + (pcs.length ? ' · ' + pcs.length + ' PC16' : '') + ' · ' + EL.cabs.length + ' armoire' + (EL.cabs.length > 1 ? 's' : '') + ' · ' + nMach + ' machine' + (nMach > 1 ? 's' : ''),
+        multis: multis, pcs: pcs, cabs: cabs, orphans: orphans, warns: elWarns.slice(), cabSel: sel || null };
     };
     var elPickF = null;
     if (s.elPick) { var pq0 = elNorm(s.elPickQ || ''); elPickF = FX_ORDER.filter(function (k) { var f = FX[k]; return f && f.p && (!pq0 || elNorm(f.brand + ' ' + f.name).indexOf(pq0) >= 0); }).slice(0, 60); }
+    var elDoExp = function (mode, sel) { var api = window.__ntoolExport; if (!api) { self.setState({ elMsg: 'Export disponible dans la version téléphone de NTOOL.' }); return; } self.setState({ elMsg: 'Préparation du PDF…' }); api('elec-pdf', elPayload(mode, sel)).then(function (m) { self.setState({ elMsg: m || '', elExp: false, elExpStep: null }); }, function (e) { self.setState({ elMsg: (e && e.message) || 'Export impossible.' }); }); };
     var el = {
       evName: (EL.event && EL.event.name) || '', setEv: function (e) { var v = e.target.value; elUpd(function (n2) { n2.event = { name: v }; }); },
       evSaved: EL.evId ? 'Événement enregistré · réappuie sur Enregistrer après tes modifs' : 'Pas encore enregistré dans tes événements',
@@ -3689,7 +3722,7 @@ class Component extends DCLogic {
           open: function () { var dirty = EL.multis.length || EL.cabs.length; if (dirty && !cur && s.elConfirm !== 'o' + x.id) { self.setState({ elConfirm: 'o' + x.id }); return; } setEl(elFix(JSON.parse(JSON.stringify(x.data))), { elEvOpen: false, elOpen: null, elCabOpen: null, elMsg: 'Événement « ' + x.name + ' » ouvert.' }); },
           delLabel: s.elConfirm === 'x' + x.id ? 'Sûr ?' : '×',
           del: function () { if (s.elConfirm !== 'x' + x.id) { self.setState({ elConfirm: 'x' + x.id }); return; } elListStore(ELEV_KEY, elListLoad(ELEV_KEY).filter(function (y) { return y.id !== x.id; })); if (cur) { var n2 = JSON.parse(JSON.stringify(EL)); n2.evId = null; setEl(n2); } else self.setState({ elConfirm: null }); } }; }),
-      tabs: [['multi', 'Multis (' + EL.multis.length + ')'], ['cab', 'Armoires (' + EL.cabs.length + ')']].map(function (x) { var on = elTab === x[0]; return { label: x[1], on: on, style: on ? 'background: #7CC4FF; color: #0D0E10' : 'background: transparent; color: #9AA1AC', pick: function () { self.setState({ elTab: x[0], elConfirm: null }); } }; }),
+      tabs: [['multi', 'Multis (' + (EL.multis.length - elNPc) + ')' + (elNPc ? ' · PC16 (' + elNPc + ')' : '')], ['cab', 'Armoires (' + EL.cabs.length + ')']].map(function (x) { var on = elTab === x[0]; return { label: x[1], on: on, style: on ? 'background: #7CC4FF; color: #0D0E10' : 'background: transparent; color: #9AA1AC', pick: function () { self.setState({ elTab: x[0], elConfirm: null }); } }; }),
       isMulti: elTab === 'multi', isCab: elTab === 'cab', multis: elMultis, cabs: elCabs, noMulti: !EL.multis.length, noCab: !EL.cabs.length,
       addPc: function () { var nid = elUid(); elUpd(function (n2) { var k = n2.multis.filter(function (x) { return x.kind === 'pc16'; }).length + 1; n2.multis.push({ id: nid, name: 'PC16 ' + k, base: 'PC16 ' + k, lxp: 'LX', lxn: '', kind: 'pc16', np: 1, cab: '', out: 0, svc: null, prises: [elPrise()] }); }, { elOpen: nid, elConfirm: null }); },
       addMulti: function () { var nid = elUid(); elUpd(function (n2) { var ps = []; for (var i = 0; i < 8; i++) ps.push(elPrise()); n2.multis.push({ id: nid, name: 'Multi ' + (n2.multis.length + 1), base: 'Multi ' + (n2.multis.length + 1), lxp: 'LX', lxn: '', kind: 'h8', np: 8, cab: '', out: 0, prises: ps }); }, { elOpen: nid }); },
@@ -3708,9 +3741,15 @@ class Component extends DCLogic {
           mine: x.mine, del: function () { elListStore(ELCDB_KEY, elListLoad(ELCDB_KEY).filter(function (y) { return y.id !== x.t.id; })); self.setState({ elMsg: 'Armoire retirée de ta base.' }); } }; }),
       noTpl: !CAB_DB.length && !elCdb.length,
       hasWarn: elWarns.length > 0, warn: 'Attention :\n' + elWarns.join('\n'),
-      exportPdf: function () { self.setState({ elExp: true, elMsg: '' }); }, expOpen: !!s.elExp && s.screen === 'elr', closeExp: function () { self.setState({ elExp: false }); }, lepBadge: LEP_BADGE,
+      exportPdf: function () { self.setState({ elExp: true, elMsg: '' }); }, expOpen: !!s.elExp && s.screen === 'elr', closeExp: function () { self.setState({ elExp: false, elExpStep: null }); }, lepBadge: LEP_BADGE,
       expOpts: [['multis', 'Récap des multis', 'Chaque boîtier multipaire : prises, disjoncteurs, machines, ID et charge.'], ['cabs', 'Branchements armoires', 'Chaque armoire avec ses multis branchés : sortie, nom du multi et plage de disjoncteurs.'], ['bycab', 'Feuilles par armoire', 'Une feuille par armoire (nom, source, position, arrivée, branchements et détail des multis), à poser sur chaque armoire.'], ['all', 'Récap complet', 'Les deux parties dans un seul PDF.']].map(function (o) { return { title: o[1], sub: o[2], style: o[0] === 'all' ? 'border-color: #7CC4FF' : '',
-        go: function () { var api = window.__ntoolExport; if (!api) { self.setState({ elMsg: 'Export disponible dans la version téléphone de NTOOL.' }); return; } self.setState({ elMsg: 'Préparation du PDF…' }); api('elec-pdf', elPayload(o[0])).then(function (m) { self.setState({ elMsg: m || '', elExp: false }); }, function (e) { self.setState({ elMsg: (e && e.message) || 'Export impossible.' }); }); } }; }),
+        go: function () { if (o[0] === 'bycab' && EL.cabs.length > 1) { self.setState({ elExpStep: 'cabs', elExpSel: EL.cabs.map(function (c) { return c.id; }), elMsg: '' }); return; } elDoExp(o[0]); } }; }),
+      expMain: s.elExpStep !== 'cabs', expCabs: s.elExpStep === 'cabs',
+      expCabList: EL.cabs.map(function (c) { var sel = s.elExpSel || [], on = sel.indexOf(c.id) >= 0; return { label: elCabName(c), mark: on ? '☑' : '☐', style: on ? 'border-color: #7CC4FF; background: #7CC4FF14' : 'opacity: 0.7', toggle: function () { self.setState({ elExpSel: on ? sel.filter(function (x) { return x !== c.id; }) : sel.concat([c.id]) }); } }; }),
+      expAllLabel: (s.elExpSel || []).length === EL.cabs.length ? 'Tout décocher' : 'Tout cocher', expToggleAll: function () { self.setState({ elExpSel: (s.elExpSel || []).length === EL.cabs.length ? [] : EL.cabs.map(function (c) { return c.id; }) }); },
+      expBack: function () { self.setState({ elExpStep: null, elMsg: '' }); }, expGoLabel: 'Exporter ' + (s.elExpSel || []).length + ' feuille' + ((s.elExpSel || []).length > 1 ? 's' : ''),
+      expGoCabs: function () { var sel = s.elExpSel || []; if (!sel.length) { self.setState({ elMsg: 'Coche au moins une armoire.' }); return; } elDoExp('bycab', sel.length === EL.cabs.length ? null : sel); },
+      etqOpen: !!s.elEtq && s.screen === 'elr', openEtq: function () { self.setState({ elEtq: true }); }, closeEtq: function () { self.setState({ elEtq: false }); },
       msg: s.elMsg || '', hasMsg: !!s.elMsg,
       resetLabel: s.elConfirm === 'reset' ? 'Confirmer : vider le récap' : 'Vider le récap', resetColor: s.elConfirm === 'reset' ? '#FF8A8E' : '#9AA1AC', resetBorder: s.elConfirm === 'reset' ? '#FF5A5F' : '#2C3038',
       reset: function () { if (s.elConfirm !== 'reset') { self.setState({ elConfirm: 'reset' }); return; } setEl(elBlank(), { elOpen: null, elCabOpen: null, elMsg: 'Récap vidé. Les événements enregistrés sont conservés.' }); },
