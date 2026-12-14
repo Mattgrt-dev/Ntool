@@ -1149,15 +1149,15 @@ input{font-family:'JetBrains Mono',monospace}
       <span style="display: flex; align-items: center; gap: 8px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; color: #EEF0F3"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 4.6L18.5 9l-4.6 1.9L12 15.5l-1.9-4.6L5.5 9l4.6-1.4z"></path><path d="M19 15l.8 1.9 1.9.8-1.9.8L19 20.4l-.8-1.9-1.9-.8 1.9-.8z"></path></svg>Nouveautés</span>
       <button type="button" onClick="{{closeLog}}" style="height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-weight: 600; font-size: 14px">Fermer</button>
     </div>
-    <div style="overflow-y: auto; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 16px; min-height: 0">
+    <div style="overflow-y: auto; padding: 0 18px 24px; display: flex; flex-direction: column; gap: 14px; min-height: 0">
       <sc-for list="{{logList}}" as="lg" hint-placeholder-count="2">
-        <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 6px">
           <span style="font-size: 12px; font-weight: 700; letter-spacing: 1px; color: #7CC4FF">{{lg.date}}</span>
           <sc-for list="{{lg.items}}" as="it" hint-placeholder-count="3">
-            <div style="border: 1px solid #2C3038; border-radius: 12px; background: #0D0E10; padding: 10px 12px; display: flex; flex-direction: column; gap: 3px">
-              <span style="font-size: 14px; font-weight: 700; color: #EEF0F3">{{it.t}}</span>
-              <span style="font-size: 13px; line-height: 1.4; color: #9AA1AC">{{it.d}}</span>
-            </div>
+            <button type="button" onClick="{{it.toggle}}" style="border: 1px solid #2C3038; border-radius: 10px; background: #0D0E10; color: #EEF0F3; padding: 8px 12px; display: flex; flex-direction: column; gap: 3px; text-align: left">
+              <span style="display: flex; align-items: center; gap: 8px; width: 100%"><span style="flex-grow: 1; font-size: 14px; font-weight: 700">{{it.t}}</span><span style="color: #7CC4FF; font-size: 11px; {{it.arrow}}">▼</span></span>
+              <sc-if value="{{it.open}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; line-height: 1.4; color: #9AA1AC">{{it.d}}</span></sc-if>
+            </button>
           </sc-for>
         </div>
       </sc-for>
@@ -2180,57 +2180,35 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '14/12/2026', items: [
-    { t: 'Récap électrique · PDF', d: 'Liste des anomalies déplacée sur une page à part, à la fin du récap' },
-    { t: 'Récap électrique · Feuilles par armoire', d: 'Bandeau SFX (rouge) ou SFX - PYRO (zébré rouge et jaune) à droite du titre de l’armoire' },
-    { t: 'Récap électrique · SFX / Pyro auto', d: 'Une prise passe automatiquement en PYRO avec une machine à flamme, en SFX avec une machine à étincelles, à CO2 ou à confettis (pas pour la fumée ni le brouillard)' },
-    { t: 'Patch rapide', d: 'Marques de machines à effets placées en fin de liste' },
-    { t: 'Bibliothèque', d: '9 machines à effets : EXPLO X2 Wave Flamer, MagicFX Eco2jet, Flameblazer, Flameblazer 5-way, Sparxtar II et Stadium Shot II, DJPower Spark V1, Magmatic Magma Prime, Chauvet Vesuvio II' },
-    { t: 'Récap électrique · SFX / Pyro auto', d: 'Une armoire passe automatiquement en SFX ou PYRO dès qu’une prise de multi ou une PC16 branchée dessus l’est (badges, PDF et étiquettes)' },
-    { t: 'Récap électrique · Accueil', d: 'Armoire en ACCUEIL : nom de la société accueillie demandé, affiché « ACCUEIL - société » dans l’app, les PDF et les étiquettes' },
-    { t: 'Étiquettes', d: 'Identification armoire : bandeau SFX bien visible, et bandeau zébré noir et blanc « SFX - PYRO » pour une armoire pyro ; multis : badges SFX / PYRO à côté du nom' },
-    { t: 'Récap électrique · SFX / Pyro', d: 'Usages cumulables ACCUEIL, SFX et PYRO sur chaque armoire, et SFX / PYRO sur chaque prise de multi (badges dans l’app, les PDF — à droite du déclassement — et les étiquettes)' },
-    { t: 'Récap électrique · Étiquettes', d: 'Nouvel outil « Créer des étiquettes » : catégorie Identification armoire (Identification disjoncteurs et Boîtiers ILM à venir), modèle Magnum - Grande Étiquette 21 × 6 cm (nom - position en grand, modèle, arrivée, identification, position, source, ce qu’elle alimente), aperçu et export PDF ou Word, 100 % noir sur blanc pour l’imprimante d’étiquettes' },
-    { t: 'Récap électrique · Export', d: 'Feuilles par armoire : choix des armoires à exporter (cases à cocher, une seule armoire = fichier à son nom) ; lignes PC16 rangées dans les prises de service (plus comptées comme multis)' },
-    { t: 'Récap électrique · PC16 de service', d: 'Bouton « + Ajouter une PC16 A de service » : une ligne seule (mêmes réglages qu’une voie de multi) branchée sur une prise PC16 de service de l’armoire, avec son disjoncteur ; « PC16 seules » dans POWER crée ces lignes' },
-    { t: 'POWER ↔ Récap électrique', d: 'Bouton « Créer un récap élec » dans POWER et « Importer le kit Power » dans le récap : les circuits du kit deviennent des multis (Socapex 6 ou Harting 8) ; POWER est en Harting 8 par défaut' },
-    { t: 'Accueil', d: 'Le nombre d’armoires de la base s’affiche à côté des projecteurs et des abaques' },
-    { t: 'Nouveautés', d: 'Liste résumée : seulement les ajouts et changements importants' }
+    { t: 'Nouvel outil · Étiquettes', d: 'Dans le récap élec : étiquettes d’identification armoire (Magnum 21 × 6 cm), aperçu, export PDF ou Word, noir et blanc.' },
+    { t: 'Récap élec · SFX / Pyro / Accueil', d: 'Usages sur armoires et prises, automatiques selon les machines (flamme, étincelles, CO2, confettis), visibles dans l’app, les PDF et les étiquettes.' },
+    { t: 'Récap élec · PC16 de service', d: 'Lignes seules branchées sur les PC16 de service des armoires.' },
+    { t: 'Récap élec · Exports PDF', d: 'Choix des armoires pour les feuilles, bandeau SFX / PYRO, anomalies en dernière page.' },
+    { t: 'POWER ↔ Récap élec', d: 'Créer un récap élec depuis le kit Power ; Harting 8 par défaut.' },
+    { t: 'Bibliothèque', d: '9 machines à effets (flammes, CO2, étincelles, confettis, fumée) et armoires AR125 Auto 3 / 4.' }
   ] },
   { date: '13/12/2026', items: [
-    { t: 'Nouvel outil · Récap électrique', d: 'Dans Autre › Électricité : multis (Socapex, Harting 6 ou 8) avec machines de la base, quantités, ID et LEP ; armoires avec arrivée, sorties, disjoncteurs, phases et charge ; événements enregistrés ; export PDF (récap des multis, branchements armoires, feuilles par armoire, récap complet)' },
-    { t: 'Récap électrique · Armoires', d: 'Base d’armoires (AR400 Auto 9, AR125 Auto 2 / 3 / 4, AR63 Auto 2, AR41 Auto, AR32 Auto 1, AR Auto 1 MK2, XR48 en Harting 8 ou Socapex), positions en étiquettes, repiquage sur une autre armoire et déclassement' },
-    { t: 'Récap électrique · Événements', d: 'Démo « Festival d’été », événement « Festival interceltique de Lorient » préparé depuis un plan de feu, et import d’un événement (.json)' },
-    { t: 'Nouvel outil · Base de données des projecteurs', d: 'Dans Autre : recherche et fiche produit (conso, courant, cos φ, poids, source, modes DMX), avec « Compléter la base » en haut' },
-    { t: 'Nouvel outil · Smoke', d: 'Charts DMX des machines Antari (F-7, Z-350, F-1, Z-II) et MDG (Me2, Me4, ATMe)' },
-    { t: 'Autre', d: 'Écran réorganisé : Base de données en haut, puis volets Réseau, Électricité et Lumière' },
-    { t: 'Bibliothèque', d: '23 projecteurs ajoutés (SGM, ARRI, GLP, Chauvet, Elation, MDG, Antari…), nouvelle source « Laser », modes DMX Ayrton (GDTF), SGM, Chauvet PXL Curve 12, Pulse Bar L, et fiches complétées (S120-C, F-7, Source Four LED Daylight, Arianne 6, Kyalami)' }
+    { t: 'Nouvel outil · Récap électrique', d: 'Multis, armoires (base, déclassement, repiquage), charges par phase, événements et exports PDF.' },
+    { t: 'Nouvel outil · Base de données des projecteurs', d: 'Recherche et fiche produit, avec « Compléter la base ».' },
+    { t: 'Nouvel outil · Smoke', d: 'Charts DMX des machines Antari et MDG.' },
+    { t: 'Interface · Autre', d: 'Écran réorganisé en volets Réseau, Électricité et Lumière.' },
+    { t: 'Bibliothèque', d: '23 projecteurs ajoutés, source Laser, modes DMX complétés.' }
   ] },
   { date: '12/12/2026', items: [
-    { t: 'AUTRE', d: 'Couleurs Astera en tête de la liste des outils' },
-    { t: 'DMX', d: 'L’outil s’ouvre directement sur l’Outil rapide' },
-    { t: 'Couleurs Astera · Whites', d: 'Boutons Warm (jusqu’à 3200 K), Neutral (3200 → 5600 K) et Cool (5600 → 10 000 K) sous la recherche' },
-    { t: 'Nouvel outil · Couleurs Astera', d: 'Dans AUTRE : correspondances Whites, LEE et Rosco (tungstène / daylight) → valeurs DMX RGB, R100 G100 B100, Hue / Sat. Recherche par section, globale ou dans le document.' },
-    { t: 'Nouveau projecteur', d: 'Showtec Sunstrip Active MKII (550 W, 6,2 kg, 4 modes DMX)' },
-    { t: 'Nouveaux projecteurs', d: 'Chauvet Color STRIKE M · ACME Pixel Line IP · Astera PixelBrick · Astera LunaBulb · Astera QuikSpot' },
-    { t: 'Modes DMX ajoutés', d: 'Astera Titan Tube et AX2-100 (143) · Hyperion Tube (143) · Helios Tube et AX2-50 (165) · QuikPunch (60) · AX5 TriplePAR et AX9 PowerPAR (30) · Elation KL Panel (9) · Protron Eclypse (17) · DTW Blinder 350 IP (9) · KL Fresnel 6 (5) · Claypaky Hy B-Eye K25 (6)' },
-    { t: 'Modes DMX mis à jour', d: 'ARRI SkyPanel S60-C : 10 modes (Mode 5 HSI passe à 7 canaux)' },
-    { t: 'Fiches confirmées constructeur', d: 'Robe LEDBeam 200 (+ source 7 × 55 W) · Claypaky Sharpy · Astera Hyperion (poids 2,9 kg)' },
-    { t: 'Corrections de fiches', d: 'AX5 TriplePAR : 45 W, désormais utilisable · Pixel Line IP : 8,3 kg (version pinces)' },
-    { t: 'DMX', d: 'Menu déroulant pour choisir le mode des projecteurs qui en ont plus de 12' },
-    { t: 'Accueil', d: 'Date de la dernière mise à jour et page Nouveautés' }
+    { t: 'Nouvel outil · Couleurs Astera', d: 'Correspondances Whites, LEE et Rosco en valeurs DMX.' },
+    { t: 'Bibliothèque', d: 'Nouveaux projecteurs (Showtec, Chauvet, ACME, Astera) et modes DMX ajoutés ou corrigés.' },
+    { t: 'Interface · DMX', d: 'S’ouvre sur l’outil rapide ; liste déroulante au-delà de 12 modes.' },
+    { t: 'Interface · Accueil', d: 'Date de mise à jour et page Nouveautés.' }
   ] },
   { date: '11/12/2026', items: [
-    { t: 'Réseau · export PDF', d: 'Plus de fichier .txt en trop sur iPhone · légende des protocoles retirée · IP, masque et protocoles alignés en colonnes' }
+    { t: 'Réseau · export PDF', d: 'Mise en page plus propre, plus de fichier en trop sur iPhone.' }
   ] },
   { date: '10/12/2026', items: [
-    { t: 'Réseau · consoles grandMA', d: 'Mode MA3 / MA2 et version du software, affichés sous le type de console dans le récap PDF' },
-    { t: 'Réseau · étiquettes', d: 'ACCUEIL (jaune) sur tous les appareils, cumulable avec MAIN / BACKUP · étiquettes visibles dans le PDF' },
-    { t: 'Réseau · zones', d: 'Zones partagées entre switchs et appareils · sous-zones réutilisables en étiquettes' },
-    { t: 'Réseau · PDF', d: 'Noms de switch sur 2 lignes si besoin' },
-    { t: 'Événement', d: 'Date unique ou période (du … au …)' }
+    { t: 'Réseau', d: 'Consoles grandMA (version), étiquettes MAIN / BACKUP / ACCUEIL, zones partagées.' },
+    { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 20h26';
+var NTOOL_BUILD = '14/12/2026 à 20h39';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4068,7 +4046,7 @@ class Component extends DCLogic {
         if (s.screen === 'power') self.setState({ kit: [] });
         else self.setState({ groups: [] });
       },
-      build: NTOOL_BUILD, logList: NTOOL_LOG, logOpen: !!s.logOpen, openLog: set({ logOpen: true }), closeLog: set({ logOpen: false }),
+      build: NTOOL_BUILD, logList: NTOOL_LOG.map(function (g, gi) { return { date: g.date, items: g.items.map(function (it, ii) { var k = gi + ':' + ii, on = s.logItem === k; return { t: it.t, d: it.d, open: on, arrow: on ? 'transform: rotate(180deg)' : '', toggle: function () { self.setState({ logItem: on ? null : k }); } }; }) }; }), logOpen: !!s.logOpen, openLog: set({ logOpen: true }), closeLog: set({ logOpen: false }),
       fixtureCount: FX_ORDER.filter(function (k) { return !FX[k].missing; }).length, trussCount: TRUSS_ORDER.length, cabCount: CAB_DB.length,
       goPower: set({ screen: 'power', pwImportArm: false }), goDmx: set({ screen: 'dmx', dmxTab: 'quick', dxImportArm: false }), goRigg: set({ screen: 'rigg' }), goAutre: set({ screen: 'autre' }), goBase: set({ screen: 'base' }),
       pw: pw, dx: dx, rg: rg,

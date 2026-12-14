@@ -21,6 +21,7 @@ Langue : l'utilisateur écrit en français, on répond en français. Textes de l
 **`NTOOL_LOG`** (écran « Nouveautés » de l'accueil) = **récap global des ajouts et changements majeurs**, pas chaque petite modif.
 Bloc par date (format `'JJ/MM/AAAA'`, en créer un en tête de liste si besoin) : `{ t: 'Bibliothèque' | 'Outils' | 'Réseau' | …, d: 'phrase courte' }`.
 Une petite retouche d'un outil déjà listé ce jour-là → compléter l'entrée existante plutôt qu'en ajouter une.
+Rester très synthétique : 4 à 6 entrées max par jour, titres courts (ajout d'outil, modif d'interface, ajout à la bibliothèque…), description d'une ligne (affichée seulement quand on touche le titre). Pas de détail de retouches.
 
 ## Fichiers
 
