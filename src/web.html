@@ -1552,7 +1552,7 @@ input{font-family:'JetBrains Mono',monospace}
       </div>
       <div style="display: flex; flex-direction: column; gap: 6px">
         <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{bd.d.modesTitle}}</span>
-        <sc-if value="{{bd.d.noModes}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 12px; color: #9AA1AC; font-size: 13px">Modes DMX pas encore renseignés.</div></sc-if>
+        <sc-if value="{{bd.d.noModes}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 12px; color: #9AA1AC; font-size: 13px">{{bd.d.noModesTxt}}</div></sc-if>
         <div style="border-radius: 12px; border: 1px solid #2C3038; overflow: hidden"><sc-for list="{{bd.d.modes}}" as="bm" hint-placeholder-count="4"><div style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; align-items: baseline; padding: 8px 12px; {{bm.style}}"><span style="font-size: 14px; color: #EEF0F3; overflow-wrap: anywhere">{{bm.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #7CC4FF; white-space: nowrap">{{bm.ch}}</span></div></sc-for></div>
       </div>
       <sc-if value="{{bd.d.hasNote}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; background: #FFB0201A; border: 1px solid #FFB02055; padding: 10px 12px; font-size: 13px; color: #FFD58A; line-height: 1.45">{{bd.d.note}}</div></sc-if>
@@ -2165,6 +2165,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '14/12/2026', items: [
+    { t: 'Bibliothèque', d: '9 machines à effets : EXPLO X2 Wave Flamer, MagicFX Eco2jet, Flameblazer, Flameblazer 5-way, Sparxtar II et Stadium Shot II, DJPower Spark V1, Magmatic Magma Prime, Chauvet Vesuvio II' },
     { t: 'Récap électrique · SFX / Pyro auto', d: 'Une armoire passe automatiquement en SFX ou PYRO dès qu’une prise de multi ou une PC16 branchée dessus l’est (badges, PDF et étiquettes)' },
     { t: 'Récap électrique · Accueil', d: 'Armoire en ACCUEIL : nom de la société accueillie demandé, affiché « ACCUEIL - société » dans l’app, les PDF et les étiquettes' },
     { t: 'Étiquettes', d: 'Identification armoire : bandeau SFX bien visible, et bandeau zébré noir et blanc « SFX - PYRO » pour une armoire pyro ; multis : badges SFX / PYRO à côté du nom' },
@@ -2210,7 +2211,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 18h54';
+var NTOOL_BUILD = '14/12/2026 à 19h23';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2303,6 +2304,15 @@ var FX = {
   magicdotneo: { brand: 'Ayrton', src: 'led', range: 'IP65', ip: true, name: 'MagicDot Neo', p: 160, pf: PF_DEFAULT, pfKnown: false, kg: 6.6, modes: [['Extended', 35], ['Extended Pixel', 215]] },
   me2wpe:     { brand: 'MDG', src: 'eff', range: 'IP55', ip: true, name: 'ME2 WPE', p: 1415, pf: PF_DEFAULT, pfKnown: false, kg: 26.3, modes: [['Standard', 3]] },
   atme:       { brand: 'MDG', src: 'eff', range: '', ip: false, name: 'ATMe', p: 715, pf: PF_DEFAULT, pfKnown: false, kg: 16.8, modes: [['Standard', 3]] },
+  x2wave:      { brand: 'EXPLO', src: 'eff', range: '', ip: false, name: 'X2 Wave Flamer', p: 300, pf: PF_DEFAULT, pfKnown: false, kg: 27, modes: [['6 canaux', 6]], check: true },
+  eco2jet:     { brand: 'MagicFX', src: 'eff', range: '', ip: false, name: 'Eco2jet', p: 3500, pf: PF_DEFAULT, pfKnown: false, kg: 30, modes: [['Standard', 2], ['Extended', 3]] },
+  flameblazer: { brand: 'MagicFX', src: 'eff', range: '', ip: false, name: 'Flameblazer', p: 395, pf: PF_DEFAULT, pfKnown: false, kg: 19, modes: [['Standard', 2]] },
+  flameblazer5:{ brand: 'MagicFX', src: 'eff', range: '', ip: false, name: 'Flameblazer 5-way', p: 395, pf: PF_DEFAULT, pfKnown: false, kg: 31, modes: [['Standard', 5]] },
+  sparxtar2:   { brand: 'MagicFX', src: 'eff', range: '', ip: false, name: 'Sparxtar II', p: 700, pf: PF_DEFAULT, pfKnown: false, kg: 10.25, modes: [['Standard', 2], ['Extended', 4]] },
+  sparkv1:     { brand: 'DJPower', src: 'eff', range: '', ip: false, name: 'Spark V1', p: 700, pf: PF_DEFAULT, pfKnown: false, kg: 10, modes: [['2 canaux', 2]], check: true },
+  magmaprime:  { brand: 'Magmatic', src: 'eff', range: '', ip: false, name: 'Magma Prime', p: 720, pf: PF_DEFAULT, pfKnown: false, kg: 10.2, modes: [['1 canal', 1], ['3 canaux', 3], ['5 canaux', 5]], check: true },
+  stadiumshot2:{ brand: 'MagicFX', src: 'eff', range: '', ip: false, name: 'Stadium Shot II', p: 20, pf: PF_DEFAULT, pfKnown: false, kg: 71, modes: [], noDmx: true },
+  vesuvio2:    { brand: 'Chauvet', src: 'eff', range: 'IP20', ip: false, name: 'Vesuvio II', p: 2880, pf: PF_DEFAULT, pfKnown: false, kg: 12.9, modes: [['15 canaux', 15]], check: true },
   /* Chauvet Color STRIKE M (fiche V2 : 696 W / 3,27 A @ 230 V) */
   colorstrikem: { brand: 'Chauvet', src: 'led', range: 'IP65', ip: true, name: 'Color STRIKE M', p: 696, pf: PF_DEFAULT, pfKnown: false, kg: 12.1, modes: [['8Ch', 8], ['11Ch', 11], ['13Ch', 13], ['24Ch', 24], ['30Ch', 30], ['47Ch', 47], ['68Ch', 68], ['74Ch', 74], ['97Ch', 97]] },
   /* ACME */
@@ -2324,6 +2334,7 @@ var LS = {
   aura: [285, '19 × 15 W', true], auraxip: [468, '7 × 60 + 12 × 4 W', true], qwash: [750, '50 × 15 W'], qprofile: [475, 'LED 475 W'], viper: [1000, 'Lampe 1000 W'],
   ledbeam200: [385, '7 × 55 W'], sunstripmk2: [500, '10 × GU10 50 W'], hybeyek25: [1480, '37 × 40 W'], mythos: [470, 'Lampe 470 W', true], sharpy: [189, 'Lampe 189 W'], stormycc: [1008, '144 × 7 W'],
   me2wpe: [null, 'Pas de source'], atme: [null, 'Pas de source'],
+  x2wave: [null, 'Flamme'], eco2jet: [null, 'Effet CO2 (1 500 W en mode éco)'], flameblazer: [null, 'Flamme'], flameblazer5: [null, 'Flamme'], sparxtar2: [null, 'Étincelles'], sparkv1: [null, 'Étincelles'], magmaprime: [null, 'Brouillard'], stadiumshot2: [null, 'Confettis'], vesuvio2: [null, 'Fumée'],
   sgmp10: [1152, '48 × 24 W RGBW'], me2: [null, 'Pas de source'], f7smaze: [null, 'Pas de source'], pxlcurve12: [540, '12 × 45 W RGBW'],
   x4bar20: [300, '20 × 15 W RGBW'], x4bar10: [150, '10 × 15 W RGBW'], fuzeprofile: [305, 'LED RGBMA 305 W'], pulsebarl: [null, '1120 × 1,5 W RGB + 400 × 5 W blanc'],
   mistral: [300, 'LED 300 W'], dominolt: [1000, 'LED 1000 W'], rivalep: [450, 'LED 450 W'], rivalew: [430, 'LED 430 W'], magicpanelfx: [875, '25 × 35 W RGBW'], magicdotneo: [120, 'LED RGBL 120 W'], arianne6: [1045, '19 × 55 W'], cobra: [260, 'Laser 260 W'], cobra2: [260, 'Laser 260 W'], ghibli: [600, 'LED 600 W'], s4ledday: [150, '60 × 2,5 W Luxeon Rebel'], kyalami: [100, 'Laser 100 W'],
@@ -2337,7 +2348,7 @@ function specOf(f) {
     pTxt: f.p ? f.p + (f.va ? ' VA' : ' W') : '? W', kgTxt: f.kg ? String(f.kg).replace('.', ',') + ' kg' : '? kg',
     lsStyle: ls ? 'color: #FFE7A0' : 'color: #6B727D' };
 }
-var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'sunstripmk2', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'fuzeprofile', 'pulsebarl', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 'pixelbrick', 'lunabulb', 'quikspot', 's60c', 's120c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'me2', 'atme', 'colorstrikem', 'pxlcurve12', 'wellfit', 'pixellineip', 'sgmq7', 'sgmp10', 'sgmq10', 'f7smaze', 'x4bar20', 'x4bar10', 'jdc1', 's4ledday', 'cobra', 'cobra2', 'ghibli', 'mistral', 'dominolt', 'rivalep', 'rivalew', 'kyalami', 'magicpanelfx', 'magicdotneo'];
+var FX_ORDER = ['ibolt', 'iesprite', 'arianne6', 'iforte', 'ledbeam150', 'ledbeam200', 'megapointe', 'pointe', 'forte', 'bmflblade', 'spiider', 'tetra2', 'ledbeam350', 'patt2013', 'sunstripmk2', 'esprite', 'proteus', 'phybrid', 'pexcal', 'picassofc', 'paladinp', 'klpanel', 'klfresnel8', 'klfresnel6', 'peclypse', 'dtw350ip', 'fuzeprofile', 'pulsebarl', 'dartz360', 'aura', 'auraxip', 'qwash', 'qprofile', 'viper', 'titan', 'helios', 'hyperion', 'ax9', 'ax5', 'ax2_50', 'ax2_100', 'quikpunch', 'pixelbrick', 'lunabulb', 'quikspot', 's60c', 's120c', 'hybeyek25', 'mythos', 'sharpy', 'stormycc', 'me2wpe', 'me2', 'atme', 'colorstrikem', 'pxlcurve12', 'wellfit', 'pixellineip', 'sgmq7', 'sgmp10', 'sgmq10', 'f7smaze', 'x2wave', 'flameblazer', 'flameblazer5', 'eco2jet', 'sparxtar2', 'sparkv1', 'magmaprime', 'vesuvio2', 'stadiumshot2', 'x4bar20', 'x4bar10', 'jdc1', 's4ledday', 'cobra', 'cobra2', 'ghibli', 'mistral', 'dominolt', 'rivalep', 'rivalew', 'kyalami', 'magicpanelfx', 'magicdotneo'];
 var SOURCES = [
   { id: '16M', label: 'PC16\nmono', short: 'PC16 mono', cal: 16, ph: 1 },
   { id: '32M', label: '32 A\nmono', short: '32 A mono', cal: 32, ph: 1 },
@@ -2885,7 +2896,7 @@ class Component extends DCLogic {
         if (s.picker === 'dmx') self.setState({ groups: s.groups.concat([{ fid: fid, mode: 0, qty: 1 }]), picker: null });
         else self.setState({ quick: Object.assign({}, s.quick, { fid: fid, mode: 0 }), picker: null });
       } };
-      if (s.picker !== 'power' && !f.modes.length) return { brand: line + ' · ' + SRC_LABEL[f.src], name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', meta: 'modes DMX manquants', style: 'opacity: 0.5', hasSpec: true, sp: specOf(f), pick: function () {} };
+      if (s.picker !== 'power' && !f.modes.length) return { brand: line + ' · ' + SRC_LABEL[f.src], name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', meta: f.noDmx ? 'pas de contrôle DMX' : 'modes DMX manquants', style: 'opacity: 0.5', hasSpec: true, sp: specOf(f), pick: function () {} };
       return {
         brand: line + ' · ' + SRC_LABEL[f.src], name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', style: '', meta: f.check ? 'à vérifier' : '', hasSpec: true, sp: specOf(f),
         pick: function () {
@@ -2903,7 +2914,7 @@ class Component extends DCLogic {
     });
 
     /* ---------- BASE (compléter) ---------- */
-    var baseItems = FX_ORDER.filter(function (k) { var f = FX[k]; return f.missing || !f.modes.length || f.check || f.kgCheck || f.manual || f.ext; });
+    var baseItems = FX_ORDER.filter(function (k) { var f = FX[k]; return f.missing || (!f.modes.length && !f.noDmx) || f.check || f.kgCheck || f.manual || f.ext; });
     var STAT = {
       missing: { t: 'Manquant', b: 'background: #FF5A5F26; color: #FF8A8E' },
       check: { t: 'À vérifier', b: 'background: #FFB02026; color: #FFC75A' },
@@ -2912,17 +2923,17 @@ class Component extends DCLogic {
       ext: { t: 'Source externe', b: 'background: #FFB02014; color: #FFC75A' },
       manual: { t: 'Saisi à la main', b: 'background: #7CC4FF26; color: #9ED3FF' }
     };
-    var rankB = function (f) { return f.missing ? 0 : (!f.modes.length ? 1 : (f.check || f.kgCheck ? 2 : (f.manual ? 4 : 3))); };
+    var rankB = function (f) { return f.missing ? 0 : (!f.modes.length && !f.noDmx ? 1 : (f.check || f.kgCheck ? 2 : (f.manual ? 4 : 3))); };
     baseItems.sort(function (x, y) { return rankB(FX[x]) - rankB(FX[y]); });
     var baseList = baseItems.map(function (fid) {
-      var f = FX[fid], st = f.missing ? 'missing' : (!f.modes.length ? 'modes' : (f.check || f.kgCheck ? 'check' : (f.manual ? 'manual' : 'ext')));
+      var f = FX[fid], st = f.missing ? 'missing' : (!f.modes.length && !f.noDmx ? 'modes' : (f.check || f.kgCheck ? 'check' : (f.manual ? 'manual' : 'ext')));
       return {
         brand: f.range ? f.brand + ' · ' + f.range : f.brand, name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', status: STAT[st].t, badge: STAT[st].b,
         meta: (f.p ? f.p + (f.va ? ' VA' : ' W') : '? W') + ' · ' + (f.kg ? String(f.kg).replace('.', ',') + ' kg' : '? kg') + ' · ' + (f.modes.length ? f.modes.map(function (m) { return m[1]; }).join('/') + ' ch' : '? ch'),
         edit: function () { self.setState({ edit: { fid: fid, va: !!f.va, brand: f.brand, name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', src: f.src, p: f.p ? String(f.p) : '', ls: f.ls && f.ls.w ? String(f.ls.w) : '', kg: f.kg ? String(f.kg).replace('.', ',') : '', pf: f.pfKnown ? String(f.pf).replace('.', ',') : '', modes: f.modes.length ? f.modes.map(function (m) { return { name: m[0], ch: String(m[1]) }; }) : [{ name: 'Mode 1', ch: '' }], err: '' } }); }
       };
     });
-    var nMissing = baseItems.filter(function (k) { return FX[k].missing || !FX[k].modes.length; }).length;
+    var nMissing = baseItems.filter(function (k) { return FX[k].missing || (!FX[k].modes.length && !FX[k].noDmx); }).length;
     var nCheck = baseItems.filter(function (k) { return !FX[k].missing && FX[k].modes.length && (FX[k].check || FX[k].kgCheck); }).length;
     var E = s.edit, ed = null;
     var setE = function (key) { return function (e) { var o = {}; o[key] = e.target.value; self.setState({ edit: Object.assign({}, self.state.edit, o) }); }; };
@@ -3955,10 +3966,10 @@ class Component extends DCLogic {
           { k: 'cos φ', v: f0.va ? '—' : bdNum(pf0), color: '#EEF0F3', ext: false, sub: f0.va ? 'puissance donnée en VA' : (f0.pfKnown ? 'constructeur' : 'par défaut'), hasSub: true },
           { k: 'Poids', v: f0.kg ? bdNum(f0.kg) + ' kg' : '—', color: '#EEF0F3', ext: false, sub: '', hasSub: false },
           { k: 'Source lumineuse', v: ls0 ? ls0.t : '—', color: '#FFE7A0', ext: !!(ls0 && ls0.e), sub: ls0 && ls0.w ? ls0.w + ' W de source' : '', hasSub: !!(ls0 && ls0.w && ls0.t.indexOf(ls0.w + ' W') < 0) },
-          { k: 'Modes DMX', v: nm ? nm + ' mode' + (nm > 1 ? 's' : '') : '—', color: '#EEF0F3', ext: false, sub: nm ? (function () { var c = f0.modes.map(function (m) { return m[1]; }); return Math.min.apply(null, c) + ' à ' + Math.max.apply(null, c) + ' canaux'; })() : '', hasSub: nm > 1 }
+          { k: 'Modes DMX', v: nm ? nm + ' mode' + (nm > 1 ? 's' : '') : (f0.noDmx ? 'Aucun' : '—'), color: '#EEF0F3', ext: false, sub: nm ? (function () { var c = f0.modes.map(function (m) { return m[1]; }); return Math.min.apply(null, c) + ' à ' + Math.max.apply(null, c) + ' canaux'; })() : '', hasSub: nm > 1 }
         ],
         _fx: 0,
-        modesTitle: 'MODES DMX' + (nm ? ' · ' + nm : ''), noModes: !nm,
+        modesTitle: 'MODES DMX' + (nm ? ' · ' + nm : ''), noModes: !nm, noModesTxt: f0.noDmx ? 'Pas de contrôle DMX (machine pilotée en direct).' : 'Modes DMX pas encore renseignés.',
         modes: (f0.modes || []).map(function (m, i) { return { name: m[0], ch: m[1] + ' ch', style: i ? 'border-top: 1px solid #2C3038' : '' }; }),
         note: f0.ext ? 'Source externe : ' + f0.ext : '', hasNote: !!f0.ext };
     }
