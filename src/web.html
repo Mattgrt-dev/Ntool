@@ -1939,15 +1939,15 @@ input{font-family:'JetBrains Mono',monospace}
       if (k === 'pyro') { c.page.drawRectangle({ x: x, y: y - 3, width: w, height: 11, color: hex('#FFD600') }); for (var sx = 0; sx < w; sx += 6) c.page.drawRectangle({ x: x + sx, y: y - 3, width: Math.min(3, w - sx), height: 11, color: hex('#E53935') }); c.page.drawRectangle({ x: x + 2, y: y - 1, width: w - 4, height: 7, color: hex('#FFFFFF') }); c.text(t, x + 4, y, 7, F.b, '#111111'); }
       else { c.page.drawRectangle({ x: x, y: y - 3, width: w, height: 11, color: hex('#E53935') }); c.text(t, x + 4, y, 7, F.b, '#FFFFFF'); }
       return w + 4; };
-    var cabTags = function (cb) { if (!cb.tags || !cb.tags.length) return; var x = M + 7;
-      cb.tags.forEach(function (k) { var t = k === 'acc' ? clean('ACCUEIL' + (cb.accName ? ' - ' + cb.accName : '')) : k.toUpperCase(), w = F.b.widthOfTextAtSize(t, 8.5) + 12, y = c.y - 13;
+    var cabTags = function (cb) { var tg = cb.tags || []; if (!tg.length && !cb.der) return; var x = M + 7;
+      if (cb.der) { var dw = F.b.widthOfTextAtSize(clean(cb.der), 8.5) + 10; c.page.drawRectangle({ x: x, y: c.y - 13, width: dw, height: 12, color: hex(RED) }); c.text(cb.der, x + 5, c.y - 10, 8.5, F.b, '#FFFFFF'); x += dw + 5; }
+      tg.forEach(function (k) { var t = k === 'acc' ? clean('ACCUEIL' + (cb.accName ? ' - ' + cb.accName : '')) : k.toUpperCase(), w = F.b.widthOfTextAtSize(t, 8.5) + 12, y = c.y - 13;
         if (k === 'pyro') { c.page.drawRectangle({ x: x, y: y, width: w, height: 12, color: hex('#FFD600') }); for (var sx = 0; sx < w; sx += 7) c.page.drawRectangle({ x: x + sx, y: y, width: Math.min(3.5, w - sx), height: 12, color: hex('#E53935') }); c.page.drawRectangle({ x: x + 3, y: y + 2, width: w - 6, height: 8, color: hex('#FFFFFF') }); c.text(t, x + 6, y + 3, 8.5, F.b, '#111111'); }
         else { c.page.drawRectangle({ x: x, y: y, width: w, height: 12, color: hex(k === 'acc' ? '#E4FF1A' : '#E53935'), borderColor: hex(k === 'acc' ? '#9AAA00' : '#E53935'), borderWidth: 0.6 }); c.text(t, x + 6, y + 3, 8.5, F.b, k === 'acc' ? '#111111' : '#FFFFFF'); }
         x += w + 5; });
       c.y -= 17; };
     var cabLines = function (cb) {
       cabTags(cb);
-      if (cb.der) { var dw = F.b.widthOfTextAtSize(clean(cb.der), 8.5) + 10; c.page.drawRectangle({ x: M + 7, y: c.y - 12, width: dw, height: 12, color: hex(RED) }); c.text(cb.der, M + 12, c.y - 9, 8.5, F.b, '#FFFFFF'); c.y -= 16; }
       if (cb.note) { c.text('! ' + cb.note, M + 7, c.y - 6, 8, F.b, ORA, W - 2 * M - 7); c.y -= 12; }
       if (cb.phases) { c.text(cb.phases, M + 7, c.y - 6, 8.5, F.b, INK, W - 2 * M - 7); c.y -= 13; }
       if (cb.load) { c.text(cb.load, M + 7, c.y - 6, 8.5, F.b, cb.loadSt === 'bad' ? RED : (cb.loadSt === 'warn' ? ORA : GRN), W - 2 * M - 7); c.y -= 13; }
@@ -2168,7 +2168,7 @@ var NTOOL_LOG = [
     { t: 'Récap électrique · SFX / Pyro auto', d: 'Une armoire passe automatiquement en SFX ou PYRO dès qu’une prise de multi ou une PC16 branchée dessus l’est (badges, PDF et étiquettes)' },
     { t: 'Récap électrique · Accueil', d: 'Armoire en ACCUEIL : nom de la société accueillie demandé, affiché « ACCUEIL - société » dans l’app, les PDF et les étiquettes' },
     { t: 'Étiquettes', d: 'Identification armoire : bandeau SFX bien visible, et bandeau zébré noir et blanc « SFX - PYRO » pour une armoire pyro ; multis : badges SFX / PYRO à côté du nom' },
-    { t: 'Récap électrique · SFX / Pyro', d: 'Usages cumulables ACCUEIL, SFX et PYRO sur chaque armoire, et SFX / PYRO sur chaque prise de multi (badges dans l’app, les PDF et les étiquettes)' },
+    { t: 'Récap électrique · SFX / Pyro', d: 'Usages cumulables ACCUEIL, SFX et PYRO sur chaque armoire, et SFX / PYRO sur chaque prise de multi (badges dans l’app, les PDF — à droite du déclassement — et les étiquettes)' },
     { t: 'Récap électrique · Étiquettes', d: 'Nouvel outil « Créer des étiquettes » : catégorie Identification armoire, modèle Magnum - Grande Étiquette 21 × 6 cm (nom - position en grand, modèle, arrivée, identification, position, source, ce qu’elle alimente), aperçu et export PDF ou Word, 100 % noir sur blanc pour l’imprimante d’étiquettes' },
     { t: 'Récap électrique · Export', d: 'Feuilles par armoire : choix des armoires à exporter (cases à cocher, une seule armoire = fichier à son nom) ; lignes PC16 rangées dans les prises de service (plus comptées comme multis)' },
     { t: 'Récap électrique · PC16 de service', d: 'Bouton « + Ajouter une PC16 A de service » : une ligne seule (mêmes réglages qu’une voie de multi) branchée sur une prise PC16 de service de l’armoire, avec son disjoncteur ; « PC16 seules » dans POWER crée ces lignes' },
@@ -2210,7 +2210,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 18h09';
+var NTOOL_BUILD = '14/12/2026 à 18h13';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
