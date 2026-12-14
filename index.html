@@ -2036,7 +2036,7 @@ var NTOOL_LOG = [
   { date: '14/12/2026', items: [
     { t: 'Récap électrique · Export', d: 'Feuilles par armoire : choix des armoires à exporter (cases à cocher, une seule armoire = fichier à son nom) ; lignes PC16 rangées dans les prises de service (plus comptées comme multis) ; bouton « Créer des étiquettes » (outil à venir)' },
     { t: 'Récap électrique · PC16 de service', d: 'Bouton « + Ajouter une PC16 A de service » : une ligne seule (mêmes réglages qu’une voie de multi) branchée sur une prise PC16 de service de l’armoire, avec son disjoncteur ; « PC16 seules » dans POWER crée ces lignes' },
-    { t: 'POWER ↔ Récap électrique', d: 'Bouton « Créer un récap élec » dans POWER et « Importer le kit Power » dans le récap : les circuits du kit deviennent des multis (Socapex 6 ou Harting 8)' },
+    { t: 'POWER ↔ Récap électrique', d: 'Bouton « Créer un récap élec » dans POWER et « Importer le kit Power » dans le récap : les circuits du kit deviennent des multis (Socapex 6 ou Harting 8) ; POWER est en Harting 8 par défaut' },
     { t: 'Accueil', d: 'Le nombre d’armoires de la base s’affiche à côté des projecteurs et des abaques' },
     { t: 'Nouveautés', d: 'Liste résumée : seulement les ajouts et changements importants' }
   ] },
@@ -2074,7 +2074,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 14h09';
+var NTOOL_BUILD = '14/12/2026 à 14h39';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2209,7 +2209,7 @@ var SOURCES = [
   { id: '63T', label: '63 A\ntétra', short: '63 A tétra', cal: 63, ph: 3 },
   { id: '125T', label: '125 A\ntétra', short: '125 A tétra', cal: 125, ph: 3 }
 ];
-var MULTIS = [ { id: 'none', label: 'PC16 seules', ways: 0, tag: 'Ligne' }, { id: 'soca', label: 'Socapex 6', ways: 6, tag: 'Soca' }, { id: 'm8', label: 'Multi 8', ways: 8, tag: 'Multi' } ];
+var MULTIS = [ { id: 'none', label: 'PC16 seules', ways: 0, tag: 'Ligne' }, { id: 'soca', label: 'Socapex 6', ways: 6, tag: 'Soca' }, { id: 'm8', label: 'Harting 8', ways: 8, tag: 'H8' } ];
 
 /* ---------- ABAQUES ASD ---------- */
 /* ligne : [portée m, Q, P1, P2, P3, P4, flèche mm, poids propre kg] ; null = N.A ou absent */
@@ -2456,7 +2456,7 @@ class Component extends DCLogic {
     this.state = {
       screen: 'home', picker: null, pickBrand: 'all', pickSrc: 'all', pickQuery: '', edit: null, rev: 0,
       kit: initialPower().kit, pwImportArm: false, dxImportArm: false,
-      source: '32T', multi: 'soca', sameType: true, balancePh: true, marge: 80,
+      source: '32T', multi: 'm8', sameType: true, balancePh: true, marge: 80,
       dmxTab: 'quick',
       groups: [{ fid: 'iforte', mode: 0, qty: 4 }, { fid: 'esprite', mode: 0, qty: 6 }, { fid: 'aura', mode: 1, qty: 8 }],
       round: true,
