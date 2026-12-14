@@ -1489,7 +1489,7 @@ input{font-family:'JetBrains Mono',monospace}
             <span style="font-size: 1.25cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.head}}</span>
             <span style="font-size: 5cqw; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.name}}</span>
             <span style="font-size: 1.75cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.modelLine}}</span>
-            <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for><sc-if value="{{lb.hasFx}}" hint-placeholder-val="{{ false }}"><span style="flex-grow: 1; min-height: 5cqw; display: flex; align-items: center; justify-content: center; {{lb.fxStyle}}"><span style="font-weight: 800; font-size: 2.4cqw; letter-spacing: 0.2cqw; padding: 0 1cqw; {{lb.fxTxt}}">{{lb.fx}}</span></span></sc-if></div>
+            <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for></div><sc-if value="{{lb.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 4.6cqw; display: flex; align-items: center; justify-content: center; {{lb.fxStyle}}"><span style="font-weight: 800; font-size: 2.4cqw; letter-spacing: 0.2cqw; padding: 0 1cqw; {{lb.fxTxt}}">{{lb.fx}}</span></span></sc-if>
             <div style="margin-top: auto; border: 0.25cqw solid #000000; padding: 0.6cqw 0.9cqw; min-width: 0"><div style="font-size: 1cqw; font-weight: 700; color: #000000">IDENTIFICATION</div><div style="font-size: 2.1cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.full}}</div></div>
           </div>
           <div style="border-left: 0.35cqw solid #000000; padding: 1.1cqw 1.5cqw; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
@@ -1637,7 +1637,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période (du … au …)' }
   ] }
 ];
-var NTOOL_BUILD = '14/12/2026 à 17h14';
+var NTOOL_BUILD = '14/12/2026 à 17h52';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
