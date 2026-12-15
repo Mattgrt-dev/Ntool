@@ -2349,7 +2349,8 @@ var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog +
 var NTOOL_LOG = [
   { date: '15/12/2026', items: [
     { t: 'Étiquettes · Disjoncteurs', d: 'Identification disjoncteurs : XR48 (bandes multi, service mono et tri) et AR41 / Auto 1, avec repère multi-voie en grand, ID en grand, voies LIBRE et bande PYRO / SFX.' },
-    { t: 'Étiquettes', d: 'Format Magnum - Moyenne Étiquette (10,5 × 4 cm) préparé pour les prochaines catégories.' }
+    { t: 'Étiquettes', d: 'Format Magnum - Moyenne Étiquette (10,5 × 4 cm) préparé pour les prochaines catégories.' },
+    { t: 'Base d’armoires', d: 'AR125 Auto 2 : prises de service 63 A (Q19) et 32 A (Q20).' }
   ] },
   { date: '14/12/2026', items: [
     { t: 'Nouvel outil · Étiquettes', d: 'Dans le récap élec : étiquettes d’identification armoire (Magnum 21 × 6 cm), aperçu, export PDF ou Word, noir et blanc.' },
@@ -2380,7 +2381,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '15/12/2026 à 21h33';
+var NTOOL_BUILD = '15/12/2026 à 21h36';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2639,7 +2640,7 @@ var CAB_DB = [
   { id: 'ar400a9', name: 'AR400 Auto 9', arr: '400', conn: 'Powerlock', outKind: 'h8', nOut: 9, q0: 1, svc: ['125 A', '32 A tétra', '32 A mono'].concat(elRep('PC16 · diff. séparé', 3)) },
   { id: 'ar125a4', name: 'AR125 Auto 4', arr: '125', conn: 'P17', outKind: 'h8', nOut: 4, q0: 1, svc: ['PC16 · Q33', 'PC16 · Q33', 'PC16 · Q34', 'PC16 · Q34'] },
   { id: 'ar125a3', name: 'AR125 Auto 3', arr: '125', conn: 'P17', outKind: 'h8', nOut: 3, q0: 1, svc: ['32 A mono · Q25', '32 A mono · Q26'] },
-  { id: 'ar125a2', name: 'AR125 Auto 2', arr: '125', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, svc: ['63 A', 'PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '32 A tétra'] },
+  { id: 'ar125a2', name: 'AR125 Auto 2', arr: '125', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, svc: ['63 A · Q19', 'PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '32 A tétra · Q20'] },
   { id: 'ar63a2', name: 'AR63 Auto 2', arr: '63', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, svc: ['PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '63 A tétra · repiquage'] },
   { id: 'ar32a1', name: 'AR32 Auto 1', arr: '32', conn: 'P17', outKind: 'h8', nOut: 1, q0: 1, pre: 'I', note: 'Interrupteurs à la place des disjoncteurs (I1 à I8) : pas de protection par prise', svc: elRep('PC16', 2) },
   { id: 'ar41a', name: 'AR41 Auto', arr: '32', conn: 'P17', outKind: 'h8', nOut: 1, q0: 12, svc: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (q) { return 'PC16 · Q' + q; }).concat(['32 A tétra · repiquage']) },
