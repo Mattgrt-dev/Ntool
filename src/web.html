@@ -2336,7 +2336,7 @@ var NTOOL_LOG = [
   { date: '15/12/2026', items: [
     { t: 'Étiquettes · Disjoncteurs', d: 'Identification disjoncteurs : XR48 (bandes multi, service mono et tri) et AR41 / Auto 1, avec repère multi-voie en grand, ID en grand (+ modèle si une seule ID), voies LIBRE et bande PYRO / SFX.' },
     { t: 'Étiquettes', d: 'Format Magnum - Moyenne Étiquette (10,5 × 4 cm) préparé pour les prochaines catégories.' },
-    { t: 'Base d’armoires', d: 'AR125 Auto 2 : prises de service 63 A (Q19) et 32 A (Q20).' }
+    { t: 'Base d’armoires', d: 'AR125 Auto 2 : prises de service 63 A (Q19) et 32 A (Q20). AR63 Auto 2 : phases des disjoncteurs.' }
   ] },
   { date: '14/12/2026', items: [
     { t: 'Nouvel outil · Étiquettes', d: 'Dans le récap élec : étiquettes d’identification armoire (Magnum 21 × 6 cm), aperçu, export PDF ou Word, noir et blanc.' },
@@ -2367,7 +2367,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '15/12/2026 à 21h38';
+var NTOOL_BUILD = '15/12/2026 à 21h40';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2627,7 +2627,7 @@ var CAB_DB = [
   { id: 'ar125a4', name: 'AR125 Auto 4', arr: '125', conn: 'P17', outKind: 'h8', nOut: 4, q0: 1, svc: ['PC16 · Q33', 'PC16 · Q33', 'PC16 · Q34', 'PC16 · Q34'] },
   { id: 'ar125a3', name: 'AR125 Auto 3', arr: '125', conn: 'P17', outKind: 'h8', nOut: 3, q0: 1, svc: ['32 A mono · Q25', '32 A mono · Q26'] },
   { id: 'ar125a2', name: 'AR125 Auto 2', arr: '125', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, svc: ['63 A · Q19', 'PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '32 A tétra · Q20'] },
-  { id: 'ar63a2', name: 'AR63 Auto 2', arr: '63', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, svc: ['PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '63 A tétra · repiquage'] },
+  { id: 'ar63a2', name: 'AR63 Auto 2', arr: '63', conn: 'P17', outKind: 'h8', nOut: 2, q0: 1, ph3: true /* Q1 L1, Q2 L2, Q3 L3, Q4 L1… à la suite */, svc: ['PC16 · Q17', 'PC16 · Q17', 'PC16 · Q18', 'PC16 · Q18', '63 A tétra · repiquage'] },
   { id: 'ar32a1', name: 'AR32 Auto 1', arr: '32', conn: 'P17', outKind: 'h8', nOut: 1, q0: 1, pre: 'I', note: 'Interrupteurs à la place des disjoncteurs (I1 à I8) : pas de protection par prise', svc: elRep('PC16', 2) },
   { id: 'ar41a', name: 'AR41 Auto', arr: '32', conn: 'P17', outKind: 'h8', nOut: 1, q0: 12, svc: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(function (q) { return 'PC16 · Q' + q; }).concat(['32 A tétra · repiquage']) },
   { id: 'ar1mk2', name: 'AR Auto 1 MK2', arr: '32', conn: 'P17', outKind: 'h8', nOut: 1, q0: 5, svc: elRep('PC16', 4) },
@@ -2701,11 +2701,11 @@ function elRepOuts(c) { var l = c.svcOpts && c.svcOpts.length ? c.svcOpts : (c.s
   return l.map(function (x, i) { var m = /(\d+)\s*A\b/i.exec(x); return { si: i, label: u[i], A: m ? +m[1] : 0, ok: !!m && !/PC\s*16/i.test(x) && !/mono/i.test(x) }; }).filter(function (o) { return o.ok; }); }
 /* sortie multipaire k d'une armoire = disjoncteurs Q(8k-7) à Q(8k) */
 function elAutoBrk(out, pi, per) { per = per || 8; return out ? 'Q' + (per * (out - 1) + pi + 1) : ''; }
-function elGenOuts(n, per, q0, pre) { var o = []; for (var k = 0; k < n; k++) { var a = []; for (var i = 0; i < per; i++) a.push({ q: (pre || 'Q') + (q0 + per * k + i), ph: 0 }); o.push(a); } return o; }
+function elGenOuts(n, per, q0, pre, ph3) { var o = []; for (var k = 0; k < n; k++) { var a = []; for (var i = 0; i < per; i++) a.push({ q: (pre || 'Q') + (q0 + per * k + i), ph: ph3 ? elPh3(q0 + per * k + i) : 0 }); o.push(a); } return o; }
 function elDb(c) { return c && c.db ? CAB_DB.filter(function (t) { return t.id === c.db; })[0] || null : null; }
 function elDbCfg(t, k) { return t && t.cfgs ? (t.cfgs.filter(function (x) { return x.k === k; })[0] || t.cfgs[0]) : null; }
 /* disjoncteurs de chaque sortie multipaire : [[{ q, ph }…] | null] */
-function elOuts(c) { if (!c) return []; var t = elDb(c), g = elDbCfg(t, c.cfg); if (g) return g.outs; return elGenOuts(c.nOut || 0, elCabPer(c), (t && t.q0) || 1, (t && t.pre) || 'Q'); }
+function elOuts(c) { if (!c) return []; var t = elDb(c), g = elDbCfg(t, c.cfg); if (g) return g.outs; return elGenOuts(c.nOut || 0, elCabPer(c), (t && t.q0) || 1, (t && t.pre) || 'Q', t && t.ph3); }
 function elCabSync(c) { var t = elDb(c); if (!t) { c.db = ''; return c; } var g = elDbCfg(t, c.cfg); c.cfg = g ? g.k : ''; c.arr = t.arr; c.conn = t.conn || ''; c.outKind = g ? g.outKind : t.outKind; c.nOut = g ? g.outs.length : t.nOut; c.svcOpts = (t.svc || []).slice(); return c; }
 /* prises de service de l'armoire, numérotées quand deux ont le même libellé */
 function elSvcOpts(l) { l = l || []; var n = {}, k = {}; l.forEach(function (x) { n[x] = (n[x] || 0) + 1; }); return l.map(function (x) { k[x] = (k[x] || 0) + 1; return n[x] > 1 ? x + ' (' + k[x] + ')' : x; }); }
