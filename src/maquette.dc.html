@@ -890,6 +890,7 @@ input{font-family:'JetBrains Mono',monospace}
   <section style="display: flex; flex-direction: column; gap: 10px">
     <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">UNITÉ</span><div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dp.uChips}}" as="dpu" hint-placeholder-count="3"><button type="button" onClick="{{dpu.pick}}" aria-pressed="{{dpu.on}}" style="min-height: 40px; border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; {{dpu.style}}">{{dpu.label}}</button></sc-for></div></div>
     <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">COS φ</span><div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dp.pfChips}}" as="dpf" hint-placeholder-count="4"><button type="button" onClick="{{dpf.pick}}" aria-pressed="{{dpf.on}}" style="min-height: 40px; border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; padding: 6px 2px; {{dpf.style}}">{{dpf.label}}</button></sc-for><input type="text" inputmode="decimal" aria-label="Cos φ manuel" placeholder="autre" value="{{dp.pfTxt}}" onChange="{{dp.setPf}}" style="min-width: 0; width: 100%; height: 40px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; box-sizing: border-box; color: #EEF0F3; {{dp.pfInS}}"></div><sc-if value="{{dp.pfBad}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #FF6B6B">Cos φ entre 0,1 et 1</span></sc-if></div>
+    <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">TENSION PHASE-NEUTRE (V)</span><div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px"><sc-for list="{{dp.vChips}}" as="dpv" hint-placeholder-count="3"><button type="button" onClick="{{dpv.pick}}" aria-pressed="{{dpv.on}}" style="min-height: 40px; border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; {{dpv.style}}">{{dpv.label}}</button></sc-for><input type="text" inputmode="numeric" aria-label="Tension manuelle en volts" placeholder="autre" value="{{dp.vTxt}}" onChange="{{dp.setV}}" style="min-width: 0; width: 100%; height: 40px; border-radius: 10px; font-size: 13px; font-weight: 700; text-align: center; box-sizing: border-box; color: #EEF0F3; {{dp.vInS}}"></div><sc-if value="{{dp.vBad}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; color: #FF6B6B">Tension entre 100 et 500 V</span></sc-if></div>
   </section>
   <section style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
     <sc-for list="{{dp.ins}}" as="dpi" hint-placeholder-count="3"><div style="display: flex; flex-direction: column; gap: 6px; min-width: 0"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; text-align: center">{{dpi.ph}}</span><input type="text" inputmode="decimal" aria-label="{{dpi.aria}}" placeholder="0" value="{{dpi.v}}" onChange="{{dpi.set}}" style="min-width: 0; width: 100%; height: 52px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; font-weight: 700; text-align: center; box-sizing: border-box"><span style="font-size: 12px; color: #6B727D; text-align: center">{{dp.unit}}</span></div></sc-for>
@@ -911,7 +912,7 @@ input{font-family:'JetBrains Mono',monospace}
   </section>
   <sc-if value="{{dp.tip}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.4">{{dp.tip}}</div></sc-if>
   </sc-if>
-  <div style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Déséquilibre = plus grand écart d’une phase à la moyenne ÷ moyenne. Repères : moins de 10 % équilibré, 10 à 20 % à surveiller, plus de 20 % à rééquilibrer. Conversion W ↔ A en 230 V phase-neutre avec le cos φ choisi. Courant de neutre calculé pour des charges de même cos φ : avec beaucoup de LED / alimentations à découpage, les harmoniques peuvent l’augmenter.</div>
+  <div style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Déséquilibre = plus grand écart d’une phase à la moyenne ÷ moyenne. Repères : moins de 10 % équilibré, 10 à 20 % à surveiller, plus de 20 % à rééquilibrer. Conversion W ↔ A avec la tension phase-neutre et le cos φ choisis. Courant de neutre calculé pour des charges de même cos φ : avec beaucoup de LED / alimentations à découpage, les harmoniques peuvent l’augmenter.</div>
 </div>
 </sc-if>
 <sc-if value="{{isOhm}}" hint-placeholder-val="{{ false }}">
@@ -1702,7 +1703,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '17/12/2026', items: [
-    { t: 'Déphasage', d: 'Nouvel outil (Autre › Électricité) : déséquilibre L1 / L2 / L3 en W, A ou kW, cos φ au choix ou saisi, courant de neutre et conseil de rééquilibrage.' }
+    { t: 'Déphasage', d: 'Nouvel outil (Autre › Électricité) : déséquilibre L1 / L2 / L3 en W, A ou kW, tension et cos φ au choix ou saisis, courant de neutre et conseil de rééquilibrage.' }
   ] },
   { date: '16/12/2026', items: [
     { t: 'Univers hexa ↔ décimal', d: 'Nouvel outil (Autre › Réseau) : conversion d’univers DMX dans les deux sens, avec Art-Net Net : Sub : Univ.' }
@@ -1741,7 +1742,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '17/12/2026 à 12h51';
+var NTOOL_BUILD = '17/12/2026 à 13h04';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2159,7 +2160,7 @@ class Component extends DCLogic {
       smk: { brand: 'all', id: 'f7', mode: 0, addr: '' },
       bdd: { brand: 'all', src: 'all', q: '', sel: null },
       elec: elLoad(), elTab: 'multi', elOpen: null, elCabOpen: null, elConfirm: null, elMsg: '', elPick: null, elPickQ: '', elCalEdit: null, elExp: false, elEvOpen: false, elCabPick: false,
-      dph: { u: 'W', pf: 0.85, pfTxt: '', t: ['', '', ''] },
+      dph: { u: 'W', pf: 0.85, pfTxt: '', v: 230, vTxt: '', t: ['', '', ''] },
       ohm: { mode: 'PU', sys: 'mono', pf: 1, v: { U: 230, I: 10, R: 23, P: 1000 }, t: { U: '230', I: '10', R: '23', P: '1000' } },
       net: netLoad(), evs: evLoad(), evSheet: false, evArm: null, evMsg: '', evEdit: false, patchPrint: false, netZone: 'all', netView: 'zone', netType: 'all', netEdit: null, swEdit: null, netPrint: false, printMsg: '', netSaved: null, netConfirm: false
     };
@@ -2994,14 +2995,14 @@ class Component extends DCLogic {
     /* ---------- UNIVERS & ADRESSES ---------- */
     var UV = s.uv, setUv = updKey('uv');
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
-    var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT;
+    var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT, dpV = DP.v || 230;
     var dpNum = function (t) { var v = parseFloat(String(t || '').replace(',', '.')); return isNaN(v) || v < 0 ? 0 : v; };
-    var dpI = DP.t.map(function (t) { var v = dpNum(t); return DP.u === 'A' ? v : (DP.u === 'kW' ? v * 1000 : v) / (230 * dpPf); });
+    var dpI = DP.t.map(function (t) { var v = dpNum(t); return DP.u === 'A' ? v : (DP.u === 'kW' ? v * 1000 : v) / (dpV * dpPf); });
     var dpFmt = function (v, d) { return (Math.round(v * Math.pow(10, d)) / Math.pow(10, d)).toString().replace('.', ','); };
     var dpMax = Math.max.apply(null, dpI), dpMin = Math.min.apply(null, dpI), dpAvg = (dpI[0] + dpI[1] + dpI[2]) / 3;
     var dpPct = dpAvg > 0 ? Math.max(dpMax - dpAvg, dpAvg - dpMin) / dpAvg * 100 : 0;
     var dpIN = Math.sqrt(Math.max(0, dpI[0] * dpI[0] + dpI[1] * dpI[1] + dpI[2] * dpI[2] - dpI[0] * dpI[1] - dpI[1] * dpI[2] - dpI[2] * dpI[0]));
-    var dpKw = function (i) { return i * 230 * dpPf / 1000; };
+    var dpKw = function (i) { return i * dpV * dpPf / 1000; };
     var dpLvl = dpPct < 10 ? 0 : (dpPct <= 20 ? 1 : 2), dpCol = ['#3DDC84', '#FFB020', '#FF6B6B'][dpLvl];
     var dpHi = dpI.indexOf(dpMax), dpLo = dpI.indexOf(dpMin), dpMove = Math.min(dpMax - dpAvg, dpAvg - dpMin);
     var dp = {
@@ -3009,6 +3010,12 @@ class Component extends DCLogic {
       pfChips: [0.85, 0.9, 0.95, 1].map(function (x) { var on = !DP.pfTxt && Math.abs(dpPf - x) < 1e-6; return { label: String(x).replace('.', ','), on: on, style: chipStyle(on), pick: function () { setDp({ pf: x, pfTxt: '' }); } }; }),
       /* cos φ saisi à la main (0,1 à 1) : remplace les boutons tant qu'il est rempli */
       pfTxt: DP.pfTxt || '',
+      /* tension phase-neutre : 230 / 220 / 240 ou saisie (100 à 500 V) */
+      vChips: [230, 220, 240].map(function (x) { var on = !DP.vTxt && dpV === x; return { label: String(x), on: on, style: chipStyle(on), pick: function () { setDp({ v: x, vTxt: '' }); } }; }),
+      vTxt: DP.vTxt || '',
+      setV: function (e) { var t = String(e.target.value).replace(/[^0-9]/g, '').slice(0, 3), v = parseInt(t, 10); setDp(v >= 100 && v <= 500 ? { vTxt: t, v: v } : (t ? { vTxt: t } : { vTxt: '', v: 230 })); },
+      vBad: !!DP.vTxt && !(parseInt(DP.vTxt, 10) >= 100 && parseInt(DP.vTxt, 10) <= 500),
+      vInS: DP.vTxt ? 'border: 1px solid #7CC4FF; background: #7CC4FF22' : 'border: 1px solid #2C3038; background: #20232A',
       setPf: function (e) { var t = String(e.target.value).replace(/[^0-9.,]/g, '').slice(0, 5), v = parseFloat(t.replace(',', '.')); setDp(v >= 0.1 && v <= 1 ? { pfTxt: t, pf: v } : (t ? { pfTxt: t } : { pfTxt: '', pf: PF_DEFAULT })); },
       pfBad: !!DP.pfTxt && !(parseFloat(String(DP.pfTxt).replace(',', '.')) >= 0.1 && parseFloat(String(DP.pfTxt).replace(',', '.')) <= 1),
       pfInS: DP.pfTxt ? 'border: 1px solid #7CC4FF; background: #7CC4FF22' : 'border: 1px solid #2C3038; background: #20232A',
