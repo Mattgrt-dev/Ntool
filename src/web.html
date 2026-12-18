@@ -571,6 +571,7 @@ input{font-family:'JetBrains Mono',monospace}
         <sc-if value="{{z.open}}" hint-placeholder-val="{{ false }}">
         <div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px">
           <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de la zone / du pont<input type="text" value="{{z.name}}" onChange="{{z.rename}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 12px; font-size: 15px; font-family: inherit; box-sizing: border-box; min-width: 0"></label>
+          <sc-if value="{{z.hasRecap}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 10px; background: #20232A; border: 1px solid #2C3038; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 11.5px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">RÉCAP DE LA ZONE</span><sc-for list="{{z.recap}}" as="rc" hint-placeholder-count="3"><div style="display: flex; justify-content: space-between; gap: 10px; font-size: 14px"><span style="min-width: 0">{{rc.model}}</span><b style="font-family: 'JetBrains Mono', monospace; color: #7CC4FF">× {{rc.n}}</b></div></sc-for></div></sc-if>
           <sc-for list="{{z.fx}}" as="f" hint-placeholder-count="2">
             <div style="display: flex; flex-direction: column; gap: 6px">
               <button type="button" onClick="{{f.edit}}" aria-label="{{f.aria}}" style="align-self: stretch; padding: 0; border: none; background: #FFFFFF; color: #000000; border-radius: 6px; display: grid; grid-template-columns: 34% 1fr; grid-template-rows: auto 1fr; overflow: hidden; font-family: Arial, Helvetica, sans-serif; text-align: left; min-height: 112px; {{f.ring}}">
@@ -603,12 +604,28 @@ input{font-family:'JetBrains Mono',monospace}
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">PARAMÈTRES D’EXPORT</span>
-    <div style="border-radius: 12px; background: #17191D; border: 1px solid #2C3038; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #9AA1AC">Format de la petite étiquette et export (PDF / Word) à définir. Ils seront enregistrés dans l’événement.</div>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">EXPORT DES ÉTIQUETTES</span>
+    <div style="border-radius: 12px; background: #17191D; border: 1px solid #2C3038; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #9AA1AC">Format : <b style="color: #EEF0F3">Magnum - Moyenne Étiquette · 10,5 × 4 cm</b> · noir et blanc, une étiquette par page.</div>
+    <button type="button" onClick="{{ep.openExp}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0">Exporter les étiquettes (PDF ou Word)</button>
   </section>
   <button type="button" onClick="{{ep.delEv}}" style="height: 42px; border-radius: 12px; border: 1px solid #FF6B6B66; background: none; color: #FF8A8E; font-size: 14px; font-weight: 600; flex-shrink: 0">{{ep.delLabel}}</button>
   </sc-if>
 </div>
+<sc-if value="{{ep.expOpen}}" hint-placeholder-val="{{ false }}">
+<div style="position: absolute; inset: 0; background: #000000B3; display: flex; flex-direction: column; justify-content: flex-end; z-index: 5">
+  <div style="background: #17191D; border-radius: 22px 22px 0 0; padding: 16px 16px 28px; display: flex; flex-direction: column; gap: 10px; max-height: 88%; box-sizing: border-box">
+    <div style="display: flex; align-items: center; justify-content: space-between"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px">Exporter les étiquettes</span><button type="button" onClick="{{ep.closeExp}}" aria-label="Fermer" style="width: 44px; height: 44px; border-radius: 12px; border: none; background: #20232A; color: #EEF0F3; font-size: 20px">×</button></div>
+    <span style="font-size: 13px; color: #9AA1AC">Magnum - Moyenne Étiquette · 10,5 × 4 cm · zones à exporter :</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{ep.selAll}}" style="height: 38px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-size: 13.5px; font-weight: 600">Tout sélectionner</button><button type="button" onClick="{{ep.selNone}}" style="height: 38px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #7CC4FF; font-size: 13.5px; font-weight: 600">Tout désélectionner</button></div>
+    <div style="display: flex; flex-direction: column; gap: 6px; overflow-y: auto; min-height: 0">
+      <sc-for list="{{ep.expZones}}" as="xz" hint-placeholder-count="4"><button type="button" onClick="{{xz.toggle}}" aria-pressed="{{xz.on}}" style="min-height: 46px; flex-shrink: 0; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 6px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14.5px; font-weight: 600; {{xz.style}}"><span style="font-size: 20px; color: #7CC4FF">{{xz.mark}}</span><span style="flex-grow: 1; min-width: 0">{{xz.name}}</span><span style="font-size: 12.5px; color: #9AA1AC; font-weight: 500">{{xz.count}}</span></button></sc-for>
+    </div>
+    <span style="font-size: 13px; color: #EEF0F3; text-align: center">{{ep.expCount}}</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; {{ep.expBtnS}}"><button type="button" onClick="{{ep.expPdf}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700">Exporter en PDF</button><button type="button" onClick="{{ep.expDocx}}" style="height: 50px; border-radius: 12px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700">Exporter en Word</button></div>
+    <sc-if value="{{ep.expMsg}}" hint-placeholder-val="{{ false }}"><div style="font-size: 13px; color: #9AA1AC; text-align: center">{{ep.expMsg}}</div></sc-if>
+  </div>
+</div>
+</sc-if>
 </sc-if>
 <sc-if value="{{isHex}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 16px">
@@ -2555,12 +2572,58 @@ input{font-family:'JetBrains Mono',monospace}
     }
   }
 
+  /* ===== Étiquettes projecteurs : Magnum - Moyenne Étiquette (105 × 40 mm), noir et blanc ===== */
+  async function etqpPdf(p) {
+    var doc = await PDFLib.PDFDocument.create(), R0 = await doc.embedFont(PDFLib.StandardFonts.Helvetica), B0 = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold), bk = hex('#000000'), wh = hex('#FFFFFF');
+    p.labels.forEach(function (l) {
+      var W = 105 * MM, H = 40 * MM, pg = doc.addPage([W, H]);
+      var fit = function (t, maxW, size, min, font) { t = clean(t); while (size > min && font.widthOfTextAtSize(t, size) > maxW) size -= 0.5; while (t.length > 1 && font.widthOfTextAtSize(t, size) > maxW) t = t.slice(0, -2) + '…'; return { t: t, s: size }; };
+      var tx = function (t, xmm, ymmTop, size, font, color, maxWmm, min, center) { var f = fit(t, maxWmm * MM, size, min || size, font), w = font.widthOfTextAtSize(f.t, f.s); pg.drawText(f.t, { x: center ? xmm * MM + (maxWmm * MM - w) / 2 : xmm * MM, y: H - ymmTop * MM - f.s * 0.72, size: f.s, font: font, color: color }); return f.s; };
+      /* pont / zone encadré en haut */
+      pg.drawRectangle({ x: 2 * MM, y: H - 9 * MM, width: 101 * MM, height: 7 * MM, borderColor: bk, borderWidth: 1.4 });
+      tx(String(l.zone || '').toUpperCase(), 3, 3.2, 12, B0, bk, 99, 7, true);
+      /* ID en grand sur pavé noir */
+      pg.drawRectangle({ x: 2 * MM, y: 2 * MM, width: 36 * MM, height: 27 * MM, color: bk });
+      tx('ID', 2, 11.2, 6.5, B0, wh, 36, 6.5, true);
+      tx(l.id || '—', 3, 16.5, 40, B0, wh, 34, 14, true);
+      /* infos machine */
+      tx(l.model || '—', 41, 11, 14, B0, bk, 62, 8);
+      if (l.mode) tx(l.mode, 41, 17.3, 9, R0, bk, 62, 6);
+      tx('DMX : ' + (l.dmx || '—'), 41, 22.5, 14, B0, bk, 62, 9);
+      tx('Power : ' + (l.power || '—'), 41, 30, 14, B0, bk, 62, 9);
+    });
+    return await doc.save();
+  }
+  function etqpDocx(p) {
+    var esc = function (t) { return String(t == null ? '' : t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); };
+    var run = function (t, sz, o) { o = o || {}; return '<w:r><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/>' + (o.b ? '<w:b/>' : '') + '<w:color w:val="' + (o.c || '000000') + '"/><w:sz w:val="' + Math.round(sz * 2) + '"/></w:rPr><w:t xml:space="preserve">' + esc(t) + '</w:t></w:r>'; };
+    var par = function (runs, o) { o = o || {}; return '<w:p><w:pPr><w:spacing w:before="' + (o.before || 0) + '" w:after="0" w:line="240" w:lineRule="auto"/><w:jc w:val="' + (o.jc || 'left') + '"/></w:pPr>' + runs + '</w:p>'; };
+    var TW = 56.7, mg = 57, B = function (s2, w) { return '<w:' + s2 + ' w:val="single" w:sz="' + (w || 8) + '" w:space="0" w:color="000000"/>'; };
+    var sect = '<w:sectPr><w:pgSz w:w="' + Math.round(105 * TW) + '" w:h="' + Math.round(40 * TW) + '" w:orient="landscape"/><w:pgMar w:top="' + mg + '" w:right="' + mg + '" w:bottom="' + mg + '" w:left="' + mg + '" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
+    var tw = Math.round(105 * TW) - 2 * mg, c1 = Math.round(36 * TW), c2 = tw - c1;
+    var body = p.labels.map(function (l, li) {
+      var idS = String(l.id || '').length > 4 ? 22 : 32;
+      var tbl = '<w:tbl><w:tblPr><w:tblW w:w="' + tw + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + B('top', 0).replace('single', 'nil') + '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="' + c1 + '"/><w:gridCol w:w="' + c2 + '"/></w:tblGrid>' +
+        '<w:tr><w:trPr><w:trHeight w:val="400" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="' + tw + '" w:type="dxa"/><w:gridSpan w:val="2"/><w:tcBorders>' + B('top', 16) + B('left', 16) + B('bottom', 16) + B('right', 16) + '</w:tcBorders><w:vAlign w:val="center"/></w:tcPr>' + par(run(String(l.zone || '').toUpperCase(), 12, { b: true }), { jc: 'center' }) + '</w:tc></w:tr>' +
+        '<w:tr><w:trPr><w:trHeight w:val="' + (Math.round(40 * TW) - 2 * mg - 520) + '" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
+        '<w:tc><w:tcPr><w:tcW w:w="' + c1 + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:vAlign w:val="center"/></w:tcPr>' + par(run('ID', 7, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + par(run(l.id || '—', idS, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + '</w:tc>' +
+        '<w:tc><w:tcPr><w:tcW w:w="' + c2 + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + par(run(l.model || '—', 13, { b: true })) + (l.mode ? par(run(l.mode, 8.5)) : '') + par(run('DMX : ' + (l.dmx || '—'), 13, { b: true }), { before: 40 }) + par(run('Power : ' + (l.power || '—'), 13, { b: true })) + '</w:tc></w:tr></w:tbl>';
+      return tbl + (li < p.labels.length - 1 ? '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>' + sect + '<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>' : '');
+    }).join('');
+    var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>' + sect + '</w:body></w:document>';
+    return zipStore([['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
+      ['_rels/.rels', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>'],
+      ['word/document.xml', docXml]]);
+  }
   window.__ntoolExport = async function (kind, p) {
     if (kind === 'patch-csv') return save('Patch-' + slug(p.evName) + '.csv', patchCsv(p));
     var etqName = function () { return (p.labels.length === 1 ? slug(p.labels[0].full) + '_' : '') + slug(p.evName) + '_etiquettes_armoires' + (p.fmt === 'mid' ? '_moyennes' : ''); };
+    var epName = function () { return slug(p.evName) + '_etiquettes_projecteurs'; };
+    if (kind === 'etqp-docx') return save(epName() + '.docx', etqpDocx(p));
     if (kind === 'etqd-docx') return save(slug(p.evName) + '_etiquettes_disjoncteurs.docx', etqDisjDocx(p));
     if (kind === 'etq-docx') return save(etqName() + '.docx', etqDocx(p));
     if (typeof PDFLib === 'undefined') throw new Error('Le module PDF ne s’est pas chargé (réseau ?).');
+    if (kind === 'etqp-pdf') return save(epName() + '.pdf', new Blob([await etqpPdf(p)], { type: 'application/pdf' }));
     if (kind === 'etqd-pdf') return save(slug(p.evName) + '_etiquettes_disjoncteurs.pdf', new Blob([await etqDisjPdf(p)], { type: 'application/pdf' }));
     if (kind === 'etq-pdf') return save(etqName() + '.pdf', new Blob([await etqPdf(p)], { type: 'application/pdf' }));
     if (kind === 'elec-pdf' && p.mode === 'bycab') { var one = p.cabSel ? p.cabs.filter(function (cb) { return p.cabSel.indexOf(cb.id) >= 0; }) : p.cabs;
@@ -2585,7 +2648,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '18/12/2026', items: [
-    { t: 'Étiquettes projecteurs', d: 'Nouvel outil (Autre › Lumière) : étiquettes par événement et par zone, import d’un plan complet ou d’une page. Démo : FIL 2026 (248 machines, 10 zones).' }
+    { t: 'Étiquettes projecteurs', d: 'Nouvel outil (Autre › Lumière) : étiquettes par événement et par zone, import d’un plan complet ou d’une page. Démo : FIL 2026 (248 machines, 10 zones). Récap par zone, export PDF / Word en Magnum moyenne 10,5 × 4 cm.' }
   ] },
   { date: '17/12/2026', items: [
     { t: 'DMX rapide', d: 'Liste d’adresses : une couleur par univers. Adresse de départ effaçable pour taper la sienne.' },
@@ -2628,7 +2691,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '18/12/2026 à 22h51';
+var NTOOL_BUILD = '18/12/2026 à 23h13';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3919,6 +3982,10 @@ class Component extends DCLogic {
         setEpu({ busy: false, err: !r.ai, zone: first, msg: r.zones.length + ' zone' + (r.zones.length > 1 ? 's' : '') + ' créée' + (r.zones.length > 1 ? 's' : '') + ', ' + n + ' étiquette' + (n > 1 ? 's' : '') + '.' + (r.ai ? '\nVérifie chaque étiquette : touche-la pour la corriger.' : '') + (r.note ? '\n' + r.note : '') });
       }, function (err) { setEpu({ busy: false, err: true, msg: (err && err.message) || 'Lecture impossible.' }); });
     }; };
+    var epExpLabels = []; if (epEv) epEv.zones.forEach(function (z) { if ((EPU.expSel || []).indexOf(z.id) >= 0) z.fx.forEach(function (f) { epExpLabels.push({ zone: z.name, id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }); }); });
+    var epExpN = epExpLabels.length;
+    var epExport = function (kind) { if (!epExpN) return; var api = window.__ntoolExport; if (!api) { setEpu({ expMsg: 'Export disponible dans la version téléphone de NTOOL.' }); return; }
+      setEpu({ expMsg: 'Préparation des étiquettes…' }); api(kind, { evName: epEv.name, labels: epExpLabels }).then(function (m) { setEpu({ expMsg: m || '' }); }, function (e) { setEpu({ expMsg: (e && e.message) || 'Export impossible.' }); }); };
     var ep = {
       isList: !epEv && !F0, isEv: !!epEv && !F0, showForm: !!F0,
       hasEvs: EPD.events.length > 0,
@@ -3953,6 +4020,9 @@ class Component extends DCLogic {
         return {
           name: z.name, upper: String(z.name || '').toUpperCase(), open: open, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
           sub: z.fx.length + ' étiquette' + (z.fx.length > 1 ? 's' : '') + (z.src ? ' · ' + z.src : ''),
+          /* récap de la zone : quantité par type de machine */
+          recap: (function () { var c = {}, o = []; z.fx.forEach(function (f) { var m = String(f.model || '').trim() || 'Machine sans nom'; if (!c[m]) { c[m] = 0; o.push(m); } c[m]++; }); return o.map(function (m) { return { model: m, n: c[m] }; }); })(),
+          hasRecap: z.fx.length > 0,
           toggle: function () { setEpu({ zone: open ? null : z.id, edit: null, zDel: null }); },
           rename: function (e) { var v = e.target.value; epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones.forEach(function (zz) { if (zz.id === z.id) zz.name = v; }); }); },
           addFx: function () { epFx(z.id, 0, function (zz) { zz.fx.push({ id: '', model: '', mode: '', dmx: '', power: '' }); setEpu({ edit: { z: z.id, i: zz.fx.length - 1 } }); }); },
@@ -3972,6 +4042,18 @@ class Component extends DCLogic {
           })
         };
       }) : [],
+      /* export : popup de sélection des zones (toutes cochées à l'ouverture) */
+      expOpen: !!(epEv && EPU.exp),
+      openExp: function () { setEpu({ exp: true, expSel: epEv.zones.map(function (z) { return z.id; }), expMsg: '' }); },
+      closeExp: function () { setEpu({ exp: false, expMsg: '' }); },
+      selAll: function () { setEpu({ expSel: epEv.zones.map(function (z) { return z.id; }) }); },
+      selNone: function () { setEpu({ expSel: [] }); },
+      expZones: epEv ? epEv.zones.map(function (z) { var on = (EPU.expSel || []).indexOf(z.id) >= 0; return { name: z.name, count: z.fx.length + ' étiq.', on: on, mark: on ? '☑' : '☐', style: on ? 'border-color: #7CC4FF; background: #7CC4FF14' : '',
+        toggle: function () { var a = (self.state.epUi.expSel || []).slice(), k = a.indexOf(z.id); if (k >= 0) a.splice(k, 1); else a.push(z.id); setEpu({ expSel: a }); } }; }) : [],
+      expCount: epExpN + ' étiquette' + (epExpN > 1 ? 's' : '') + ' sélectionnée' + (epExpN > 1 ? 's' : ''),
+      expBtnS: epExpN ? '' : 'opacity: 0.4; pointer-events: none',
+      expMsg: EPU.expMsg || '',
+      expPdf: function () { epExport('etqp-pdf'); }, expDocx: function () { epExport('etqp-docx'); },
       addZone: function () { var id = 'z' + Date.now().toString(36); epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones.push({ id: id, name: 'Zone ' + (ev.zones.length + 1), src: '', fx: [] }); }); setEpu({ zone: id }); }
     };
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
