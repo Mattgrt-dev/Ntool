@@ -549,12 +549,12 @@ input{font-family:'JetBrains Mono',monospace}
       <input type="file" accept="application/pdf" onChange="{{ep.importAll}}" aria-label="Importer un plan complet en PDF" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
     </label>
     <div style="display: flex; gap: 8px; align-items: stretch">
-      <label style="position: relative; flex-grow: 1; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; {{ep.busyS}}">
+      <label style="position: relative; flex-grow: 1; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; {{ep.oneS}}">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 14h6M13 11v6"></path></svg>
-        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Importer une page</span><span style="font-size: 13px; color: #9AA1AC">PDF ou image (PNG, JPG) · une zone</span></span>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Importer une page</span><span style="font-size: 13px; color: #9AA1AC">{{ep.oneSub}}</span></span>
         <input type="file" accept="application/pdf,image/*" onChange="{{ep.importOne}}" aria-label="Importer une page de plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
       </label>
-      <label style="width: 74px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #9AA1AC; text-align: center">Page du PDF<input type="text" inputmode="numeric" value="{{ep.pageNo}}" onChange="{{ep.setPageNo}}" aria-label="Numéro de page à importer" style="flex-grow: 1; min-height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%; min-width: 0"></label>
+      <label style="width: 74px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #9AA1AC; text-align: center">Page du PDF<input type="text" inputmode="numeric" value="{{ep.pageNo}}" onChange="{{ep.setPageNo}}" aria-label="Numéro de page à importer" placeholder="n°" style="flex-grow: 1; min-height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%; min-width: 0"></label>
     </div>
     <sc-if value="{{ep.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; white-space: pre-line; {{ep.msgS}}">{{ep.msg}}</div></sc-if>
   </section>
@@ -2612,7 +2612,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '18/12/2026 à 22h24';
+var NTOOL_BUILD = '18/12/2026 à 22h31';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3886,7 +3886,8 @@ class Component extends DCLogic {
       if (!file || EPU.busy) return;
       var api = window.__ntoolPlan;
       if (!api) { setEpu({ msg: 'Import disponible dans la version téléphone de NTOOL.', err: true }); return; }
-      var pg = Math.max(1, parseInt(EPU.pageNo || '1', 10) || 1), evId = EPU.cur;
+      var pg = parseInt(EPU.pageNo, 10), evId = EPU.cur;
+      if (!all && !(pg >= 1)) return;
       setEpu({ busy: true, err: false, msg: 'Lecture de « ' + file.name + ' »…' });
       api(file, { all: all, page: pg, progress: function (i, n) { setEpu({ msg: 'Lecture de « ' + file.name + ' » : page ' + i + ' / ' + n + '…' }); } }).then(function (r) {
         var first = null;
@@ -3917,7 +3918,10 @@ class Component extends DCLogic {
       delEv: function () { if (!self.state.epUi.delAsk) { setEpu({ delAsk: true }); return; } var id = EPU.cur; epPut(function (d) { d.events = d.events.filter(function (e) { return e.id !== id; }); }); setEpu({ cur: null, delAsk: false, msg: '' }); },
       ev: epEv ? { name: epEv.name, sub: epSub(epEv), count: epCount(epEv) } : {},
       importAll: epImport(true), importOne: epImport(false),
-      pageNo: EPU.pageNo || '1', setPageNo: function (e) { setEpu({ pageNo: String(e.target.value).replace(/[^0-9]/g, '').slice(0, 3) }); },
+      /* page à importer : champ vide par défaut ; sans numéro, « Importer une page » est grisé */
+      pageNo: EPU.pageNo || '', oneS: EPU.busy || !(parseInt(EPU.pageNo, 10) >= 1) ? 'opacity: 0.4; pointer-events: none' : '',
+      oneSub: parseInt(EPU.pageNo, 10) >= 1 ? 'Page ' + parseInt(EPU.pageNo, 10) + ' d’un PDF, ou une image · une zone' : 'Indique le n° de page →',
+      setPageNo: function (e) { setEpu({ pageNo: String(e.target.value).replace(/[^0-9]/g, '').slice(0, 3) }); },
       busyS: EPU.busy ? 'opacity: 0.5; pointer-events: none' : '',
       msg: EPU.msg || '', msgS: EPU.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #3DDC8414; border: 1px solid #3DDC8455; color: #B8F0CF',
       noZone: !!epEv && !epEv.zones.length,
