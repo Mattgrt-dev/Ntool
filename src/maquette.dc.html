@@ -235,10 +235,11 @@ input{font-family:'JetBrains Mono',monospace}
         <div style="display: flex; align-items: center; gap: 6px"><button type="button" onClick="{{dx.q.minus}}" aria-label="Moins" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 22px">−</button><span style="flex-grow: 1; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px">{{dx.q.qty}}</span><button type="button" onClick="{{dx.q.plus}}" aria-label="Plus" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 22px">+</button></div>
       </div>
       <label style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; color: #9AA1AC">Adresse de départ</span>
-        <input type="number" inputmode="numeric" min="1" max="512" value="{{dx.q.start}}" onChange="{{setQuickStart}}" style="height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%">
+        <input type="text" inputmode="numeric" placeholder="1 à 512" aria-label="Adresse de départ" value="{{dx.q.start}}" onChange="{{setQuickStart}}" style="height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%">
       </label>
     </div>
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ADRESSES · {{dx.q.foot}} CANAUX PAR MACHINE</div>
+    <sc-if value="{{dx.q.noStart}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px dashed #3A3F48; padding: 16px; text-align: center; font-size: 14px; color: #9AA1AC">{{dx.q.startMsg}}</div></sc-if>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
       <sc-for list="{{dx.q.rows}}" as="r" hint-placeholder-count="6">
         <div style="border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px; {{r.card}}">
@@ -1703,7 +1704,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '17/12/2026', items: [
-    { t: 'DMX rapide', d: 'Liste d’adresses : une couleur par univers.' },
+    { t: 'DMX rapide', d: 'Liste d’adresses : une couleur par univers. Adresse de départ effaçable pour taper la sienne.' },
     { t: 'Déphasage', d: 'Nouvel outil (Autre › Électricité) : déséquilibre L1 / L2 / L3 en W, A ou kW, tension et cos φ au choix ou saisis, courant de neutre et conseil de rééquilibrage.' }
   ] },
   { date: '16/12/2026', items: [
@@ -1743,7 +1744,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '17/12/2026 à 13h33';
+var NTOOL_BUILD = '18/12/2026 à 07h47';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2331,8 +2332,10 @@ class Component extends DCLogic {
       }
     });
     var usedCh = rows.reduce(function (t, r) { return t + r.ch; }, 0);
-    var q = s.quick, qf = FX[q.fid], qch = qf.modes[q.mode][1], qrows = [], qu = 1, qa = q.start;
-    for (var n2 = 0; n2 < q.qty; n2++) {
+    var q = s.quick, qf = FX[q.fid], qch = qf.modes[q.mode][1], qrows = [], qu = 1;
+    /* adresse de départ : la case peut être vidée pour taper directement la sienne (1 par défaut) */
+    var qsTxt = q.startTxt != null ? String(q.startTxt) : String(q.start || 1), qs = parseInt(qsTxt, 10), qOk = qs >= 1 && qs <= 512, qa = qOk ? qs : 1;
+    for (var n2 = 0; qOk && n2 < q.qty; n2++) {
       if (qa + qch - 1 > 512) { qu++; qa = 1; }
       var uc = ['#7CC4FF', '#FFB020', '#3DDC84', '#C792EA', '#FF6B9A'][(qu - 1) % 5]; /* une couleur par univers */
       qrows.push({ n: n2 + 1, u: qu, a: qa, card: 'border: 1px solid ' + uc + '66; background: ' + uc + '14', col: 'color: ' + uc });
@@ -2363,10 +2366,10 @@ class Component extends DCLogic {
         };
       }),
       q: {
-        brand: qf.range ? qf.brand + ' · ' + qf.range : qf.brand, name: qf.name, ext: !!qf.ext, qty: q.qty, start: q.start, foot: qch, rows: qrows,
+        brand: qf.range ? qf.brand + ' · ' + qf.range : qf.brand, name: qf.name, ext: !!qf.ext, qty: q.qty, start: qsTxt, noStart: !qOk, startMsg: qsTxt ? 'Adresse de départ entre 1 et 512.' : 'Insérer une adresse de départ.', foot: qch, rows: qrows,
         plus: setQ({ qty: q.qty + 1 }), minus: setQ({ qty: Math.max(1, q.qty - 1) }),
         modes: qf.modes.map(function (m, mi) { var on = mi === q.mode; return { label: m[0] + ' · ' + m[1] + ' ch', on: on, style: chipStyle(on), pick: setQ({ mode: mi }) }; }),
-        summary: q.qty + ' × ' + qch + ' = ' + (q.qty * qch) + ' canaux · prochaine adresse libre : ' + (qa > 512 ? 'U' + (qu + 1) + ' · 1' : 'U' + qu + ' · ' + qa)
+        summary: !qOk ? '' : q.qty + ' × ' + qch + ' = ' + (q.qty * qch) + ' canaux · prochaine adresse libre : ' + (qa > 512 ? 'U' + (qu + 1) + ' · 1' : 'U' + qu + ' · ' + qa)
       }
     };
 
@@ -3728,7 +3731,7 @@ class Component extends DCLogic {
         f.missing = false; f.check = false; f.kgCheck = false; f.manual = true; f.ext = '';
         self.setState({ edit: null, rev: self.state.rev + 1 });
       },
-      setQuickStart: function (e) { var v = Math.max(1, Math.min(512, parseInt(e.target.value, 10) || 1)); self.setState({ quick: Object.assign({}, s.quick, { start: v }) }); },
+      setQuickStart: function (e) { var t = String(e.target.value).replace(/[^0-9]/g, '').slice(0, 3), v = parseInt(t, 10); self.setState({ quick: Object.assign({}, self.state.quick, { startTxt: t }, v >= 1 && v <= 512 ? { start: v } : {}) }); },
       setLoad: function (e) { var v = Math.max(0, parseInt(e.target.value, 10) || 0); self.setState({ rigg: Object.assign({}, s.rigg, { load: v }) }); },
       spanMinus: function () { self.setState({ rigg: Object.assign({}, s.rigg, { span: Math.max(1, s.rigg.span - 0.5) }) }); },
       spanPlus: function () { self.setState({ rigg: Object.assign({}, s.rigg, { span: Math.min(maxSpan, s.rigg.span + 0.5) }) }); },
