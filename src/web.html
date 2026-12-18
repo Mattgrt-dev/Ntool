@@ -481,7 +481,7 @@ input{font-family:'JetBrains Mono',monospace}
   </button>
     <button type="button" onClick="{{goEtqp}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"></path><circle cx="7.5" cy="7.5" r="1.5"></circle></svg>
-    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Étiquettes projecteurs</span><span style="font-size: 13px; color: #9AA1AC">ID, adresse, multi-voie · d’après le plan de feu</span></span>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Étiquettes projecteurs</span><span style="font-size: 13px; color: #9AA1AC">Par événement · import du plan de feu</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
   </div>
@@ -491,8 +491,34 @@ input{font-family:'JetBrains Mono',monospace}
 
 
 <sc-if value="{{isEtqp}}" hint-placeholder-val="{{ false }}">
-<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 16px">
-  <div style="border-radius: 12px; border: 1px solid #FFB02066; background: #FFB02014; color: #FFD27A; padding: 10px 12px; font-size: 14px; line-height: 1.4"><b>Outil en préparation.</b> Les étiquettes seront créées à partir des plans de feu, une par machine, pour l’identifier sur place.</div>
+<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+  <sc-if value="{{ep.showForm}}" hint-placeholder-val="{{ false }}">
+  <section style="border-radius: 14px; background: #17191D; border: 1px solid #7CC4FF; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ep.formTitle}}</span>
+    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #9AA1AC">Nom de l’événement *<input type="text" value="{{ep.f.name}}" onChange="{{ep.setF.name}}" placeholder="ex. FIL Lorient 2026" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 12px; font-size: 16px; font-family: inherit; box-sizing: border-box; min-width: 0"></label>
+    <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #9AA1AC">Lieu *<input type="text" value="{{ep.f.place}}" onChange="{{ep.setF.place}}" placeholder="ex. Espace Marine, Lorient" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 12px; font-size: 16px; font-family: inherit; box-sizing: border-box; min-width: 0"></label>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #9AA1AC; min-width: 0">Du *<input type="date" value="{{ep.f.d1}}" onChange="{{ep.setF.d1}}" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 10px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%"></label>
+      <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12.5px; color: #9AA1AC; min-width: 0">Au (si plusieurs jours)<input type="date" value="{{ep.f.d2}}" onChange="{{ep.setF.d2}}" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 10px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%"></label>
+    </div>
+    <sc-if value="{{ep.formErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #FF6B6B">{{ep.formErr}}</span></sc-if>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{ep.formCancel}}" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 15px; font-weight: 600">Annuler</button>
+      <button type="button" onClick="{{ep.formOk}}" style="height: 44px; border-radius: 10px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700">{{ep.formOkLabel}}</button>
+    </div>
+  </section>
+  </sc-if>
+
+  <sc-if value="{{ep.isList}}" hint-placeholder-val="{{ true }}">
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.4; color: #C5CAD2">Les étiquettes sont rangées par <b>événement</b> : crée-le (nom, lieu, dates) puis importe le plan de feu. Tu peux revenir dessus à tout moment pour ajouter ou corriger.</div>
+  <button type="button" onClick="{{ep.newEv}}" style="height: 48px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0">+ Créer un événement</button>
+  <sc-if value="{{ep.hasEvs}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MES ÉVÉNEMENTS</span></sc-if>
+  <sc-for list="{{ep.evs}}" as="ev" hint-placeholder-count="2">
+    <button type="button" onClick="{{ev.open}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">{{ev.name}}</span><span style="font-size: 13px; color: #9AA1AC">{{ev.sub}}</span><span style="font-size: 12.5px; color: #7CC4FF">{{ev.count}}</span></span>
+      <span style="color: #7CC4FF; font-size: 20px">›</span>
+    </button>
+  </sc-for>
   <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">APERÇU (EXEMPLE)</span>
   <div style="align-self: center; width: 280px; max-width: 100%; aspect-ratio: 2 / 1.2; background: #FFFFFF; color: #000000; border-radius: 6px; display: grid; grid-template-columns: 38% 1fr; grid-template-rows: auto 1fr; overflow: hidden; font-family: Arial, Helvetica, sans-serif">
     <div style="grid-column: 1 / -1; margin: 6px 6px 6px; border: 2px solid #000000; border-radius: 3px; padding: 3px 6px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: 1px">PONT FACE</div>
@@ -504,11 +530,84 @@ input{font-family:'JetBrains Mono',monospace}
       <span style="font-size: 15px; font-weight: 800">Power : LX1.3</span>
     </div>
   </div>
-  <section style="display: flex; flex-direction: column; gap: 6px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">INFOS PRÉVUES SUR CHAQUE ÉTIQUETTE</span>
-    <div style="border-radius: 12px; background: #17191D; border: 1px solid #2C3038; padding: 10px 12px; font-size: 14px; line-height: 1.6; color: #C5CAD2">ID de la machine<br>Nom / modèle de la machine<br>Mode DMX et nombre de canaux<br>DMX : univers.adresse (ex. 1.001)<br>Power : multi.voie (ex. LX1.3)<br>Pont ou zone, encadré en haut</div>
+  </sc-if>
+
+  <sc-if value="{{ep.isEv}}" hint-placeholder-val="{{ false }}">
+  <section style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px">
+    <div style="display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 18px">{{ep.ev.name}}</span><span style="font-size: 13.5px; color: #9AA1AC">{{ep.ev.sub}}</span><span style="font-size: 13px; color: #7CC4FF">{{ep.ev.count}}</span></div>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+      <button type="button" onClick="{{ep.editEv}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Modifier</button>
+      <button type="button" onClick="{{ep.close}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Autres événements</button>
+    </div>
   </section>
-  <div style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Format de la petite étiquette, mise en page et export à définir.</div>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">IMPORTER LE PLAN DE FEU</span>
+    <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; {{ep.busyS}}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M4 7v14h11"></path></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer un plan complet</span><span style="font-size: 13px; color: #9AA1AC">PDF de plusieurs pages · une zone par page</span></span>
+      <input type="file" accept="application/pdf" onChange="{{ep.importAll}}" aria-label="Importer un plan complet en PDF" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+    </label>
+    <div style="display: flex; gap: 8px; align-items: stretch">
+      <label style="position: relative; flex-grow: 1; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; min-width: 0; {{ep.busyS}}">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5M10 14h6M13 11v6"></path></svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Importer une page</span><span style="font-size: 13px; color: #9AA1AC">PDF ou image (PNG, JPG) · une zone</span></span>
+        <input type="file" accept="application/pdf,image/*" onChange="{{ep.importOne}}" aria-label="Importer une page de plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+      </label>
+      <label style="width: 74px; flex-shrink: 0; display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: #9AA1AC; text-align: center">Page du PDF<input type="text" inputmode="numeric" value="{{ep.pageNo}}" onChange="{{ep.setPageNo}}" aria-label="Numéro de page à importer" style="flex-grow: 1; min-height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box; width: 100%; min-width: 0"></label>
+    </div>
+    <sc-if value="{{ep.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; white-space: pre-line; {{ep.msgS}}">{{ep.msg}}</div></sc-if>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ZONES / PONTS</span>
+    <sc-if value="{{ep.noZone}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px dashed #3A3F48; padding: 14px; text-align: center; font-size: 14px; color: #9AA1AC">Aucune zone pour l’instant : importe un plan ou ajoute une zone.</div></sc-if>
+    <sc-for list="{{ep.zones}}" as="z" hint-placeholder-count="2">
+      <div style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; display: flex; flex-direction: column; overflow: hidden; {{z.style}}">
+        <button type="button" onClick="{{z.toggle}}" aria-expanded="{{z.open}}" style="background: none; border: none; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 10px; text-align: left">
+          <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 700; font-size: 15.5px">{{z.name}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{z.sub}}</span></span>
+          <span style="color: #7CC4FF; font-size: 14px; display: inline-block; {{z.arrow}}">▼</span>
+        </button>
+        <sc-if value="{{z.open}}" hint-placeholder-val="{{ false }}">
+        <div style="padding: 0 12px 12px; display: flex; flex-direction: column; gap: 10px">
+          <label style="display: flex; flex-direction: column; gap: 4px; font-size: 12px; color: #9AA1AC">Nom de la zone / du pont<input type="text" value="{{z.name}}" onChange="{{z.rename}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; padding: 0 12px; font-size: 15px; font-family: inherit; box-sizing: border-box; min-width: 0"></label>
+          <sc-for list="{{z.fx}}" as="f" hint-placeholder-count="2">
+            <div style="display: flex; flex-direction: column; gap: 6px">
+              <button type="button" onClick="{{f.edit}}" aria-label="{{f.aria}}" style="align-self: stretch; padding: 0; border: none; background: #FFFFFF; color: #000000; border-radius: 6px; display: grid; grid-template-columns: 34% 1fr; grid-template-rows: auto 1fr; overflow: hidden; font-family: Arial, Helvetica, sans-serif; text-align: left; min-height: 112px; {{f.ring}}">
+                <span style="grid-column: 1 / -1; margin: 5px 5px 5px; border: 2px solid #000000; border-radius: 3px; padding: 2px 6px; text-align: center; font-size: 12px; font-weight: 800; letter-spacing: 1px">{{z.upper}}</span>
+                <span style="background: #000000; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0"><span style="font-size: 9px; font-weight: 700; letter-spacing: 1px">ID</span><span style="font-size: 30px; font-weight: 800; line-height: 1; overflow-wrap: anywhere; text-align: center; padding: 0 3px">{{f.id}}</span></span>
+                <span style="padding: 5px 9px; display: flex; flex-direction: column; justify-content: space-between; gap: 1px; min-width: 0"><span style="font-size: 14px; font-weight: 800; line-height: 1.1">{{f.model}}</span><span style="font-size: 11.5px">{{f.mode}}</span><span style="font-size: 14px; font-weight: 800">DMX : {{f.dmx}}</span><span style="font-size: 14px; font-weight: 800">Power : {{f.power}}</span></span>
+              </button>
+              <sc-if value="{{f.editing}}" hint-placeholder-val="{{ false }}">
+              <div style="border-radius: 12px; border: 1px solid #7CC4FF; background: #20232A; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">ID<input type="text" value="{{f.id}}" onChange="{{f.set.id}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Machine<input type="text" value="{{f.model}}" onChange="{{f.set.model}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0; grid-column: 1 / -1">Mode<input type="text" value="{{f.mode}}" onChange="{{f.set.mode}}" placeholder="ex. Mode 1 · 49 ch" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">DMX (univers.adresse)<input type="text" value="{{f.dmx}}" onChange="{{f.set.dmx}}" placeholder="1.001" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Power (LX#.#)<input type="text" value="{{f.power}}" onChange="{{f.set.power}}" placeholder="LX1.3" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <button type="button" onClick="{{f.remove}}" style="height: 38px; border-radius: 8px; border: 1px solid #FF6B6B66; background: none; color: #FF8A8E; font-size: 14px; font-weight: 600">Supprimer</button>
+                <button type="button" onClick="{{f.done}}" style="height: 38px; border-radius: 8px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 14px; font-weight: 700">OK</button>
+              </div>
+              </sc-if>
+            </div>
+          </sc-for>
+          <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
+            <button type="button" onClick="{{z.addFx}}" style="height: 40px; border-radius: 10px; border: 1px dashed #3A3F48; background: none; color: #7CC4FF; font-size: 14px; font-weight: 600">+ Ajouter une machine</button>
+            <button type="button" onClick="{{z.remove}}" style="height: 40px; border-radius: 10px; border: 1px solid #FF6B6B66; background: none; color: #FF8A8E; font-size: 14px; font-weight: 600">{{z.removeLabel}}</button>
+          </div>
+        </div>
+        </sc-if>
+      </div>
+    </sc-for>
+    <button type="button" onClick="{{ep.addZone}}" style="height: 44px; border-radius: 12px; border: 1px dashed #3A3F48; background: none; color: #7CC4FF; font-size: 14.5px; font-weight: 600; flex-shrink: 0">+ Ajouter une zone à la main</button>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 6px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">PARAMÈTRES D’EXPORT</span>
+    <div style="border-radius: 12px; background: #17191D; border: 1px solid #2C3038; padding: 10px 12px; font-size: 13.5px; line-height: 1.45; color: #9AA1AC">Format de la petite étiquette et export (PDF / Word) à définir. Ils seront enregistrés dans l’événement.</div>
+  </section>
+  <button type="button" onClick="{{ep.delEv}}" style="height: 42px; border-radius: 12px; border: 1px solid #FF6B6B66; background: none; color: #FF8A8E; font-size: 14px; font-weight: 600; flex-shrink: 0">{{ep.delLabel}}</button>
+  </sc-if>
 </div>
 </sc-if>
 <sc-if value="{{isHex}}" hint-placeholder-val="{{ false }}">
@@ -1820,6 +1919,57 @@ input{font-family:'JetBrains Mono',monospace}
       kg: num(res && res.weightKg), ls: num(res && res.lightSourceW), modes: modes, notes: String((res && res.notes) || '').slice(0, 300)
     };
   };
+  /* Étiquettes projecteurs : lecture d'un plan de feu (PDF multipage ou une page / image) par Claude, une zone par page */
+  var PLAN_PROMPT = 'Tu lis UNE page d’un plan de feu (éclairage de spectacle). Cette page correspond en général à une zone ou un pont (ex. « Pont face », « Truss contre », « Sol jardin »). ' +
+    'Extrais UNIQUEMENT ce qui est écrit sur la page, sans rien inventer ni compléter de mémoire. Réponds avec un seul objet JSON :\n' +
+    '{"zone": "nom de la zone ou du pont tel qu’écrit (titre de la page / cartouche), chaîne vide si absent", "fixtures": [{"id": "numéro d’ID / fixture ID", "model": "modèle de la machine sans la marque", "mode": "mode DMX et/ou nombre de canaux s’il est indiqué", "universe": "univers DMX", "address": "adresse DMX dans l’univers", "power": "multi et voie d’alimentation, ex. LX1.3"}], "notes": "courte remarque en français ou chaîne vide"}\n' +
+    'Règles : une entrée par machine dessinée sur la page, dans l’ordre de lecture (de gauche à droite). Si l’adresse est écrite « 2.145 » ou « 2/145 », univers = 2 et adresse = 145 ; si seule une adresse absolue est donnée (ex. 657), mets universe vide et address = 657. ' +
+    'Pour power, écris multi et voie séparés par un point (« LX1-3 » ou « Multi 1 ch 3 » → « LX1.3 »). Laisse une chaîne vide pour toute valeur absente. Utilise la légende de la page pour retrouver le modèle d’un symbole.';
+  async function renderOne(pdf, n) {
+    var pg = await pdf.getPage(n), vp = pg.getViewport({ scale: 1 });
+    vp = pg.getViewport({ scale: Math.min(3, 2400 / Math.max(vp.width, vp.height)) });
+    var cv = document.createElement('canvas'); cv.width = vp.width; cv.height = vp.height;
+    await pg.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+    return await new Promise(function (res) { cv.toBlob(res, 'image/jpeg', 0.85); });
+  }
+  function planDmx(u, a) { u = String(u || '').replace(/[^0-9]/g, ''); a = String(a || '').replace(/[^0-9]/g, ''); if (!a) return ''; var n = parseInt(a, 10); if (!u && n > 512) { u = String(Math.floor((n - 1) / 512) + 1); n = (n - 1) % 512 + 1; } return (u || '?') + '.' + ('00' + n).slice(-3); }
+  function planPow(t) { t = String(t || '').trim(); var m = /^(?:LX|multi|m)?\s*#?\s*(\d+)\s*[-.\/ ]\s*(?:ch|voie|v)?\s*(\d+)$/i.exec(t); return m ? 'LX' + m[1] + '.' + m[2] : t; }
+  window.__ntoolPlan = async function (file, opt) {
+    opt = opt || {};
+    var isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name), pdf = null, nums = [];
+    if (isPdf) {
+      if (typeof pdfjsLib === 'undefined') throw new Error('Le lecteur PDF ne s’est pas chargé.');
+      pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise;
+      if (opt.all) { for (var a = 1; a <= pdf.numPages; a++) nums.push(a); }
+      else { if (opt.page > pdf.numPages) throw new Error('Ce PDF n’a que ' + pdf.numPages + ' page' + (pdf.numPages > 1 ? 's' : '') + '.'); nums = [opt.page || 1]; }
+    } else if (opt.all) throw new Error('Le plan complet doit être un PDF. Pour une image, utilise « Importer une page ».');
+    var base = file.name.replace(/\.[^.]+$/, '');
+    var srcOf = function (n) { return isPdf ? 'page ' + n + (opt.all ? '' : ' de ' + base) : base; };
+    var sample = window.claude && window.claude.use ? await window.claude.use('sample').catch(function () { return null; }) : null;
+    var lim = sample ? await sample.limits().catch(function () { return null; }) : null;
+    if (!sample || !lim || !lim.images) {
+      /* sans lecture par Claude : on crée les zones vides, à remplir à la main */
+      return { ai: false, note: 'Lecture automatique disponible dans la version claude.ai de NTOOL : zones créées vides, à compléter à la main.', zones: (isPdf ? nums : [1]).map(function (n) { return { name: isPdf && opt.all ? 'Page ' + n : base, src: srcOf(n), fx: [] }; }) };
+    }
+    var zones = [], fails = [];
+    var steps = isPdf ? nums : [0];
+    for (var k = 0; k < steps.length; k++) {
+      if (opt.progress) opt.progress(k + 1, steps.length);
+      var n = steps[k], txt = '', img;
+      if (isPdf) { var pg = await pdf.getPage(n), tc = await pg.getTextContent(); txt = tc.items.map(function (it) { return it.str; }).join(' ').replace(/\s+/g, ' ').trim().slice(0, 20000); img = await renderOne(pdf, n); }
+      else img = file;
+      var res = null;
+      try { res = await sample.json(PLAN_PROMPT + (txt ? '\n\nTexte extrait de la page (pour t’aider à lire les petits caractères) :\n' + txt : '') + '\n\nLa page est jointe en image (« ' + file.name + (isPdf ? ' », page ' + n : ' »') + ').', { images: [img] }); }
+      catch (e) {
+        if (e && (e.code === 'not_granted' || e.code === 'rate_limited')) throw new Error(e.code === 'not_granted' ? 'Autorisation refusée : la lecture par Claude est désactivée pour cette page.' : 'Trop de demandes pour le moment, réessaie dans quelques minutes.');
+        fails.push(n || 1);
+      }
+      var fx = Array.isArray(res && res.fixtures) ? res.fixtures.slice(0, 300).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: planDmx(f.universe, f.address), power: planPow(f.power).slice(0, 16) }; }) : [];
+      var zn = String((res && res.zone) || '').trim().slice(0, 40);
+      zones.push({ name: zn || (isPdf && opt.all ? 'Page ' + n : base), src: srcOf(n), fx: fx });
+    }
+    return { ai: true, zones: zones, note: fails.length ? 'Page' + (fails.length > 1 ? 's' : '') + ' non lue' + (fails.length > 1 ? 's' : '') + ' : ' + fails.join(', ') + ' (zone créée vide).' : '' };
+  };
 })();
 </script>
 <script>/* NTOOL : export PDF (pdf-lib) et CSV, remis au viewer par la capacité downloads */
@@ -2419,7 +2569,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '18/12/2026', items: [
-    { t: 'Étiquettes projecteurs', d: 'Nouvel outil (Autre › Lumière), en préparation : étiquettes d’identification des machines d’après le plan de feu.' }
+    { t: 'Étiquettes projecteurs', d: 'Nouvel outil (Autre › Lumière) : étiquettes par événement et par zone, import d’un plan complet ou d’une page.' }
   ] },
   { date: '17/12/2026', items: [
     { t: 'DMX rapide', d: 'Liste d’adresses : une couleur par univers. Adresse de départ effaçable pour taper la sienne.' },
@@ -2462,7 +2612,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '18/12/2026 à 21h58';
+var NTOOL_BUILD = '18/12/2026 à 22h23';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -2744,6 +2894,10 @@ function elFix(o) {
   o.multis = (o.multis || []).map(function (m) { m.out = m.out || 0; if (m.base == null) m.base = m.name || ''; m.kind = elKind(m); m.np = m.kind === 'pc16' ? 1 : (m.kind === 'h8' ? 8 : 6); m.prises = (m.prises || []).map(function (p) { p.cal = p.cal || 16; p.items = p.items || []; return p; }); return m; });
   return o;
 }
+/* Étiquettes projecteurs : stockage des événements */
+var EP_KEY = 'ntool-etqp-v1';
+function epLoad() { try { var o = JSON.parse(window.localStorage.getItem(EP_KEY) || 'null'); if (o && Array.isArray(o.events)) return o; } catch (e) {} return { events: [] }; }
+function epStore(d) { try { window.localStorage.setItem(EP_KEY, JSON.stringify(d)); return true; } catch (e) { return false; } }
 function elLoad() { try { var t = window.localStorage.getItem(EL_KEY); if (t) { var o = JSON.parse(t); if (o && o.multis && o.cabs) return elFix(o); } } catch (e) {} return elBlank(); }
 function elStore(n) { try { window.localStorage.setItem(EL_KEY, JSON.stringify(n)); return true; } catch (e) { return false; } }
 function elListLoad(k) { try { var a = JSON.parse(window.localStorage.getItem(k) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
@@ -3717,6 +3871,81 @@ class Component extends DCLogic {
 
     /* ---------- UNIVERS & ADRESSES ---------- */
     var UV = s.uv, setUv = updKey('uv');
+    /* Étiquettes projecteurs : événements (nom, lieu, dates) → zones / ponts → machines (ID, modèle, mode, DMX, Power). Gardé dans localStorage ntool-etqp-v1 */
+    var EPU = s.epUi || {}, setEpu = function (o) { self.setState({ epUi: Object.assign({}, self.state.epUi || {}, o) }); };
+    var EPD = s.epData || epLoad();
+    var epPut = function (fn) { var d = JSON.parse(JSON.stringify(self.state.epData || epLoad())); fn(d); epStore(d); self.setState({ epData: d }); };
+    var epFind = function (d, id) { for (var i = 0; i < d.events.length; i++) if (d.events[i].id === id) return d.events[i]; return null; };
+    var epDate = function (t) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(t || ''); return m ? m[3] + '/' + m[2] + '/' + m[1] : ''; };
+    var epSub = function (e) { var d = epDate(e.d1) + (e.d2 && e.d2 !== e.d1 ? ' → ' + epDate(e.d2) : ''); return [e.place, d].filter(Boolean).join(' · '); };
+    var epCount = function (e) { var n = 0; e.zones.forEach(function (z) { n += z.fx.length; }); return e.zones.length + ' zone' + (e.zones.length > 1 ? 's' : '') + ' · ' + n + ' étiquette' + (n > 1 ? 's' : ''); };
+    var epEv = EPU.cur ? epFind(EPD, EPU.cur) : null, F0 = EPU.form;
+    var epFx = function (z, i, fn) { epPut(function (d) { var e = epFind(d, EPU.cur); if (!e) return; e.zones.forEach(function (zz) { if (zz.id === z) fn(zz, i); }); e.at = Date.now(); }); };
+    var epImport = function (all) { return function (e) {
+      var file = e.target.files && e.target.files[0]; e.target.value = '';
+      if (!file || EPU.busy) return;
+      var api = window.__ntoolPlan;
+      if (!api) { setEpu({ msg: 'Import disponible dans la version téléphone de NTOOL.', err: true }); return; }
+      var pg = Math.max(1, parseInt(EPU.pageNo || '1', 10) || 1), evId = EPU.cur;
+      setEpu({ busy: true, err: false, msg: 'Lecture de « ' + file.name + ' »…' });
+      api(file, { all: all, page: pg, progress: function (i, n) { setEpu({ msg: 'Lecture de « ' + file.name + ' » : page ' + i + ' / ' + n + '…' }); } }).then(function (r) {
+        var first = null;
+        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return; r.zones.forEach(function (z) { var id = 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); if (!first) first = id; ev.zones.push({ id: id, name: z.name, src: z.src, fx: z.fx }); }); ev.at = Date.now(); });
+        var n = 0; r.zones.forEach(function (z) { n += z.fx.length; });
+        setEpu({ busy: false, err: !r.ai, zone: first, msg: r.zones.length + ' zone' + (r.zones.length > 1 ? 's' : '') + ' créée' + (r.zones.length > 1 ? 's' : '') + ', ' + n + ' étiquette' + (n > 1 ? 's' : '') + '.' + (r.ai ? '\nVérifie chaque étiquette : touche-la pour la corriger.' : '') + (r.note ? '\n' + r.note : '') });
+      }, function (err) { setEpu({ busy: false, err: true, msg: (err && err.message) || 'Lecture impossible.' }); });
+    }; };
+    var ep = {
+      isList: !epEv && !F0, isEv: !!epEv && !F0, showForm: !!F0,
+      hasEvs: EPD.events.length > 0,
+      evs: EPD.events.slice().sort(function (a, b) { return (b.d1 || '').localeCompare(a.d1 || '') || b.at - a.at; }).map(function (e) { return { name: e.name, sub: epSub(e), count: epCount(e), open: function () { setEpu({ cur: e.id, zone: null, edit: null, msg: '', delAsk: false, zDel: null }); } }; }),
+      newEv: function () { setEpu({ form: { name: '', place: '', d1: '', d2: '' }, formErr: '' }); },
+      f: F0 || {}, formTitle: F0 && F0.id ? 'MODIFIER L’ÉVÉNEMENT' : 'NOUVEL ÉVÉNEMENT', formOkLabel: F0 && F0.id ? 'Enregistrer' : 'Créer', formErr: EPU.formErr || '',
+      setF: ['name', 'place', 'd1', 'd2'].reduce(function (o, k) { o[k] = function (e) { var f = Object.assign({}, self.state.epUi.form); f[k] = e.target.value; setEpu({ form: f, formErr: '' }); }; return o; }, {}),
+      formCancel: function () { setEpu({ form: null, formErr: '' }); },
+      formOk: function () {
+        var f = self.state.epUi.form, nm = String(f.name || '').trim(), pl = String(f.place || '').trim();
+        if (!nm || !pl || !f.d1) { setEpu({ formErr: 'Nom, lieu et date de début sont obligatoires.' }); return; }
+        if (f.d2 && f.d2 < f.d1) { setEpu({ formErr: 'La date de fin est avant la date de début.' }); return; }
+        var id = f.id || 'e' + Date.now().toString(36);
+        epPut(function (d) { var e = epFind(d, id); if (!e) { e = { id: id, zones: [], exp: {} }; d.events.push(e); } e.name = nm; e.place = pl; e.d1 = f.d1; e.d2 = f.d2 && f.d2 !== f.d1 ? f.d2 : ''; e.at = Date.now(); });
+        setEpu({ form: null, formErr: '', cur: id, msg: '' });
+      },
+      close: function () { setEpu({ cur: null, zone: null, edit: null, msg: '', delAsk: false, zDel: null }); },
+      editEv: function () { setEpu({ form: { id: epEv.id, name: epEv.name, place: epEv.place, d1: epEv.d1, d2: epEv.d2 || '' }, formErr: '' }); },
+      delLabel: EPU.delAsk ? 'Confirmer : supprimer l’événement et ses étiquettes' : 'Supprimer l’événement',
+      delEv: function () { if (!self.state.epUi.delAsk) { setEpu({ delAsk: true }); return; } var id = EPU.cur; epPut(function (d) { d.events = d.events.filter(function (e) { return e.id !== id; }); }); setEpu({ cur: null, delAsk: false, msg: '' }); },
+      ev: epEv ? { name: epEv.name, sub: epSub(epEv), count: epCount(epEv) } : {},
+      importAll: epImport(true), importOne: epImport(false),
+      pageNo: EPU.pageNo || '1', setPageNo: function (e) { setEpu({ pageNo: String(e.target.value).replace(/[^0-9]/g, '').slice(0, 3) }); },
+      busyS: EPU.busy ? 'opacity: 0.5; pointer-events: none' : '',
+      msg: EPU.msg || '', msgS: EPU.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #3DDC8414; border: 1px solid #3DDC8455; color: #B8F0CF',
+      noZone: !!epEv && !epEv.zones.length,
+      zones: epEv ? epEv.zones.map(function (z) {
+        var open = EPU.zone === z.id;
+        return {
+          name: z.name, upper: String(z.name || '').toUpperCase(), open: open, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
+          sub: z.fx.length + ' étiquette' + (z.fx.length > 1 ? 's' : '') + (z.src ? ' · ' + z.src : ''),
+          toggle: function () { setEpu({ zone: open ? null : z.id, edit: null, zDel: null }); },
+          rename: function (e) { var v = e.target.value; epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones.forEach(function (zz) { if (zz.id === z.id) zz.name = v; }); }); },
+          addFx: function () { epFx(z.id, 0, function (zz) { zz.fx.push({ id: '', model: '', mode: '', dmx: '', power: '' }); setEpu({ edit: { z: z.id, i: zz.fx.length - 1 } }); }); },
+          removeLabel: EPU.zDel === z.id ? 'Confirmer' : 'Supprimer la zone',
+          remove: function () { if (self.state.epUi.zDel !== z.id) { setEpu({ zDel: z.id }); return; } epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones = ev.zones.filter(function (zz) { return zz.id !== z.id; }); }); setEpu({ zone: null, zDel: null }); },
+          fx: z.fx.map(function (f, i) {
+            var editing = !!(EPU.edit && EPU.edit.z === z.id && EPU.edit.i === i);
+            return {
+              id: f.id || '—', model: f.model || '—', mode: f.mode || '', dmx: f.dmx || '—', power: f.power || '—', editing: editing,
+              aria: 'Modifier l’étiquette ' + (f.id || (i + 1)), ring: editing ? 'outline: 3px solid #7CC4FF' : '',
+              edit: function () { setEpu({ edit: editing ? null : { z: z.id, i: i } }); },
+              done: function () { setEpu({ edit: null }); },
+              remove: function () { epFx(z.id, i, function (zz, k) { zz.fx.splice(k, 1); }); setEpu({ edit: null }); },
+              set: ['id', 'model', 'mode', 'dmx', 'power'].reduce(function (o, k) { o[k] = function (e) { var v = e.target.value; epFx(z.id, i, function (zz, kk) { zz.fx[kk][k] = v; }); }; return o; }, {})
+            };
+          })
+        };
+      }) : [],
+      addZone: function () { var id = 'z' + Date.now().toString(36); epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones.push({ id: id, name: 'Zone ' + (ev.zones.length + 1), src: '', fx: [] }); }); setEpu({ zone: id }); }
+    };
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
     var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT, dpV = DP.v || 230;
     var dpNum = function (t) { var v = parseFloat(String(t || '').replace(',', '.')); return isNaN(v) || v < 0 ? 0 : v; };
@@ -4393,7 +4622,7 @@ class Component extends DCLogic {
       isCot: s.screen === 'cot', goCot: set({ screen: 'cot' }), ct: ct,
       isUniv: s.screen === 'univ', goUniv: set({ screen: 'univ' }), uv: uv,
       isHex: s.screen === 'hex', goHex: set({ screen: 'hex' }), hx: hx,
-      isEtqp: s.screen === 'etqp', goEtqp: set({ screen: 'etqp' }),
+      isEtqp: s.screen === 'etqp', goEtqp: set({ screen: 'etqp' }), ep: ep,
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
       isVd: s.screen === 'vd', goVd: set({ screen: 'vd' }), vd: vd,
       isBeam: s.screen === 'beam', goBeam: set({ screen: 'beam' }), bm: bm,
