@@ -578,11 +578,11 @@ input{font-family:'JetBrains Mono',monospace}
               </button>
               <sc-if value="{{f.editing}}" hint-placeholder-val="{{ false }}">
               <div style="border-radius: 12px; border: 1px solid #7CC4FF; background: #20232A; padding: 10px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px">
-                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">ID<input type="text" value="{{f.id}}" onChange="{{f.set.id}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
-                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Machine<input type="text" value="{{f.model}}" onChange="{{f.set.model}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
-                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0; grid-column: 1 / -1">Mode<input type="text" value="{{f.mode}}" onChange="{{f.set.mode}}" placeholder="ex. Mode 1 · 49 ch" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
-                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">DMX (univers.adresse)<input type="text" value="{{f.dmx}}" onChange="{{f.set.dmx}}" placeholder="1.001" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
-                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Power (LX#.#)<input type="text" value="{{f.power}}" onChange="{{f.set.power}}" placeholder="LX1.3" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">ID<input type="text" value="{{f.raw.id}}" onChange="{{f.set.id}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Machine<input type="text" value="{{f.raw.model}}" onChange="{{f.set.model}}" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0; grid-column: 1 / -1">Mode<input type="text" value="{{f.raw.mode}}" onChange="{{f.set.mode}}" placeholder="ex. Mode 1 · 49 ch" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; font-family: inherit; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">DMX (univers.adresse)<input type="text" value="{{f.raw.dmx}}" onChange="{{f.set.dmx}}" placeholder="1.001" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
+                <label style="display: flex; flex-direction: column; gap: 3px; font-size: 11.5px; color: #9AA1AC; min-width: 0">Power (LX#.#)<input type="text" value="{{f.raw.power}}" onChange="{{f.set.power}}" placeholder="LX1.3" style="height: 38px; border-radius: 8px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 0 8px; font-size: 15px; box-sizing: border-box; width: 100%; min-width: 0"></label>
                 <button type="button" onClick="{{f.remove}}" style="height: 38px; border-radius: 8px; border: 1px solid #FF6B6B66; background: none; color: #FF8A8E; font-size: 14px; font-weight: 600">Supprimer</button>
                 <button type="button" onClick="{{f.done}}" style="height: 38px; border-radius: 8px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 14px; font-weight: 700">OK</button>
               </div>
@@ -1873,7 +1873,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '18/12/2026 à 22h23';
+var NTOOL_BUILD = '18/12/2026 à 22h24';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3196,6 +3196,7 @@ class Component extends DCLogic {
             var editing = !!(EPU.edit && EPU.edit.z === z.id && EPU.edit.i === i);
             return {
               id: f.id || '—', model: f.model || '—', mode: f.mode || '', dmx: f.dmx || '—', power: f.power || '—', editing: editing,
+              raw: { id: f.id || '', model: f.model || '', mode: f.mode || '', dmx: f.dmx || '', power: f.power || '' },
               aria: 'Modifier l’étiquette ' + (f.id || (i + 1)), ring: editing ? 'outline: 3px solid #7CC4FF' : '',
               edit: function () { setEpu({ edit: editing ? null : { z: z.id, i: i } }); },
               done: function () { setEpu({ edit: null }); },
