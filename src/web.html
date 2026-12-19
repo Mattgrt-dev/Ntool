@@ -486,10 +486,60 @@ input{font-family:'JetBrains Mono',monospace}
   </button>
   </div>
   </sc-if>
+  <button type="button" onClick="{{ag.plan.toggle}}" aria-expanded="{{ag.plan.open}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0; {{ag.plan.style}}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 16px; letter-spacing: 0.5px">PLAN</span><span style="font-size: 13px; color: #9AA1AC">{{ag.plan.sub}}</span></span>
+    <span style="color: #7CC4FF; font-size: 16px; display: inline-block; transition: transform 0.15s; {{ag.plan.arrow}}">▼</span>
+  </button>
+  <sc-if value="{{ag.plan.open}}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2px solid #2C3038; margin-left: 12px">
+    <button type="button" onClick="{{goPlan}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan par Claude</span><span style="font-size: 13px; color: #9AA1AC">Envoyer le plan · importer les étiquettes</span></span>
+    <span style="color: #7CC4FF; font-size: 20px">›</span>
+  </button>
+  </div>
+  </sc-if>
 </div>
 </sc-if>
 
 
+<sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
+<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Fais lire ton plan de feu par <b>Claude</b> : il relève les zones, les machines, les ID, adresses et multis, et te renvoie un fichier à importer ici. Les étiquettes arrivent dans l’événement choisi.</div>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">1 · ÉVÉNEMENT</span>
+    <sc-for list="{{pl.evs}}" as="pe" hint-placeholder-count="2"><button type="button" onClick="{{pe.pick}}" aria-pressed="{{pe.on}}" style="border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; text-align: left; flex-shrink: 0; {{pe.style}}"><span style="font-weight: 600; font-size: 15px">{{pe.label}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{pe.sub}}</span></button></sc-for>
+    <button type="button" onClick="{{pl.newEv}}" style="height: 42px; border-radius: 12px; border: 1px dashed #3A3F48; background: none; color: #7CC4FF; font-size: 14px; font-weight: 600; flex-shrink: 0">+ Créer un événement</button>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · ENVOYER LE PLAN À CLAUDE</span>
+    <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Choisir le plan</span><span style="font-size: 13px; color: #9AA1AC; overflow-wrap: anywhere">PDF complet ou une page (PDF, PNG, JPG)</span></span>
+      <input type="file" accept="application/pdf,image/*" onChange="{{pl.pickFile}}" aria-label="Choisir le plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+    </label>
+    <sc-if value="{{pl.hasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #3DDC84; overflow-wrap: anywhere">✓ {{pl.fileName}}</span></sc-if>
+    <button type="button" onClick="{{pl.send}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.sendS}}">Envoyer à Claude</button>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{pl.copy}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Copier la consigne</button><button type="button" onClick="{{pl.togglePrompt}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Voir la consigne</button></div>
+    <sc-if value="{{pl.showPrompt}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; background: #0D0E10; border: 1px solid #2C3038; padding: 10px; font-size: 12.5px; line-height: 1.45; color: #C5CAD2; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text">{{pl.prompt}}</div></sc-if>
+    <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">« Envoyer à Claude » ouvre le partage du téléphone : choisis l’app Claude. Si le partage n’est pas possible, la consigne est copiée : ouvre Claude, joins le plan et colle-la.</span>
+  </section>
+
+  <section style="display: flex; flex-direction: column; gap: 8px">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE RÉSULTAT DE CLAUDE</span>
+    <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; {{pl.importS}}">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer les étiquettes (.json)</span><span style="font-size: 13px; color: #9AA1AC">Une zone du même nom est mise à jour, les autres sont ajoutées</span></span>
+      <input type="file" accept=".json,application/json" onChange="{{pl.importJson}}" aria-label="Importer les étiquettes" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+    </label>
+    <sc-if value="{{pl.hasEv}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pl.openEv}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600; flex-shrink: 0">Ouvrir l’événement · {{pl.evCount}}</button></sc-if>
+  </section>
+  <sc-if value="{{pl.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; {{pl.msgS}}">{{pl.msg}}</div></sc-if>
+</div>
+</sc-if>
 <sc-if value="{{isEtqp}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
   <sc-if value="{{ep.showForm}}" hint-placeholder-val="{{ false }}">
@@ -2673,6 +2723,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '19/12/2026', items: [
+    { t: 'Plan · analyse par Claude', d: 'Nouvel outil (Autre › Plan) : envoyer un plan de feu à l’app Claude, puis importer les étiquettes (.json) dans un événement.' },
     { t: 'Récap élec · PC multi', d: 'Prises « PC multi sur armoire » (AR63 Auto 2, AR Auto 1 MK2, AR41), charges cumulées avec le multi, groupes de PC (multi hybride ou PC solo) et câblage rapide.' }
   ] },
   { date: '18/12/2026', items: [
@@ -2719,7 +2770,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '19/12/2026 à 10h55';
+var NTOOL_BUILD = '19/12/2026 à 11h10';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4105,6 +4156,46 @@ class Component extends DCLogic {
       expPdf: function () { epExport('etqp-pdf'); }, expDocx: function () { epExport('etqp-docx'); },
       addZone: function () { var id = 'z' + Date.now().toString(36); epPut(function (d) { var ev = epFind(d, EPU.cur); ev.zones.push({ id: id, name: 'Zone ' + (ev.zones.length + 1), src: '', fx: [] }); }); setEpu({ zone: id }); }
     };
+    /* Plan → Claude : envoi du plan à l'app Claude (partage du téléphone) puis import du résultat .json dans un événement d'étiquettes */
+    var PLU = s.plUi || {}, setPl = function (o) { self.setState({ plUi: Object.assign({}, self.state.plUi || {}, o) }); };
+    var plEv = PLU.ev ? epFind(EPD, PLU.ev) : null, plFile = self._plFile && PLU.fileName ? self._plFile : null;
+    var plPrompt = function () { var n = plEv ? plEv.name : 'événement';
+      return 'NTOOL · Étiquettes projecteurs — événement « ' + n + ' »' + (plEv && plEv.place ? ' (' + plEv.place + ')' : '') + '.\n' +
+        'Lis ce plan de feu : zones / ponts dans le cartouche de chaque page, modèles d’après la légende (recoupe avec l’écart d’adresses = nombre de canaux), et pour chaque machine : ID, adresse DMX (univers.adresse) et multi (LX#.#). ' +
+        'Plusieurs pages pour le même pont = vues différentes : fusionne-les sans doublon. Signale-moi ce qui est douteux.\n' +
+        'Rends-moi un fichier .json à importer dans NTOOL (Autre › Plan) : {"ntool":"etiquettes","v":1,"event":"' + n.replace(/"/g, '') + '","zones":[{"name":"Truss face","fx":[{"id":"101","model":"Domino S","mode":"Extended · 66 ch","dmx":"9.001","power":"LX9.8"}]}]}'; };
+    var plDmx = function (f) { if (f.dmx) return String(f.dmx).trim(); var u = String(f.universe || '').replace(/[^0-9]/g, ''), a = String(f.address || '').replace(/[^0-9]/g, ''); return a ? (u || '?') + '.' + ('00' + parseInt(a, 10)).slice(-3) : ''; };
+    var plImport = function (e) { var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; var evId = PLU.ev;
+      if (!evId) { setPl({ msg: 'Choisis d’abord l’événement.', err: true }); return; }
+      file.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { throw new Error('Fichier illisible : ce n’est pas un .json valide.'); }
+        var zs = Array.isArray(j) ? j : (j && Array.isArray(j.zones) ? j.zones : null); if (!zs) throw new Error('Pas de zones dans ce fichier.');
+        var nAdd = 0, nUpd = 0, nFx = 0;
+        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return;
+          zs.forEach(function (z, zi) { var nm = String(z.name || z.zone || ('Zone ' + (zi + 1))).trim().slice(0, 40), fx = (Array.isArray(z.fx) ? z.fx : (Array.isArray(z.fixtures) ? z.fixtures : [])).slice(0, 400).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: plDmx(f).slice(0, 10), power: String(f.power || '').slice(0, 16) }; });
+            nFx += fx.length; var old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
+            if (old) { old.fx = fx; old.src = 'Claude · ' + file.name; nUpd++; } else { ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm, src: 'Claude · ' + file.name, fx: fx }); nAdd++; } });
+          ev.at = Date.now(); });
+        setPl({ err: false, msg: nFx + ' étiquette' + (nFx > 1 ? 's' : '') + ' importée' + (nFx > 1 ? 's' : '') + ' dans « ' + (plEv ? plEv.name : '') + ' » : ' + nAdd + ' zone' + (nAdd > 1 ? 's' : '') + ' ajoutée' + (nAdd > 1 ? 's' : '') + (nUpd ? ', ' + nUpd + ' mise' + (nUpd > 1 ? 's' : '') + ' à jour (même nom)' : '') + '.' });
+      }).catch(function (x) { setPl({ err: true, msg: (x && x.message) || 'Import impossible.' }); }); };
+    var plCopy = function (then) { var t = plPrompt(); var done = function (ok) { setPl({ err: !ok, msg: ok ? then : 'Copie impossible ici : recopie la consigne affichée.' , showPrompt: !ok }); };
+      try { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); } catch (x) { done(false); } };
+    var pl = {
+      evs: EPD.events.map(function (e) { var on = PLU.ev === e.id; return { label: e.name, sub: epSub(e), on: on, style: on ? 'border-color: #7CC4FF; background: #7CC4FF1F' : '', pick: function () { setPl({ ev: e.id, msg: '' }); } }; }),
+      newEv: function () { self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: null, form: { name: '', place: '', d1: '', d2: '' }, formErr: '' }) }); },
+      fileName: plFile ? PLU.fileName + ' · ' + (Math.round(plFile.size / 1e5) / 10).toString().replace('.', ',') + ' Mo' : '', hasFile: !!plFile,
+      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._plFile = f; setPl({ fileName: f.name, msg: '' }); },
+      sendS: plFile && plEv ? '' : 'opacity: 0.4; pointer-events: none',
+      send: function () { if (!plFile || !plEv) return; var t = plPrompt();
+        var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [plFile] })); } catch (x) {}
+        if (can) { navigator.share({ files: [plFile], title: 'Plan · ' + plEv.name, text: t }).then(function () { setPl({ err: false, msg: 'Plan envoyé. Dans Claude, envoie le message ; je te rends un fichier .json à importer à l’étape 3.' }); }, function (x) { if (x && x.name === 'AbortError') return; plCopy('Le partage a échoué : la consigne est copiée. Ouvre Claude, joins le plan et colle la consigne.'); }); }
+        else plCopy('Partage de fichier indisponible ici : la consigne est copiée. Ouvre Claude, joins le plan et colle la consigne.'); },
+      copy: function () { plCopy('Consigne copiée : colle-la dans Claude avec le plan.'); },
+      prompt: plPrompt(), showPrompt: !!PLU.showPrompt, togglePrompt: function () { setPl({ showPrompt: !self.state.plUi || !self.state.plUi.showPrompt }); },
+      importS: plEv ? '' : 'opacity: 0.4; pointer-events: none', importJson: plImport,
+      msg: PLU.msg || '', msgS: PLU.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #3DDC8414; border: 1px solid #3DDC8455; color: #B8F0CF',
+      evCount: plEv ? epCount(plEv) : '', hasEv: !!plEv,
+      openEv: function () { if (!plEv) return; self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: plEv.id, form: null, zone: null }) }); }
+    };
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
     var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT, dpV = DP.v || 230;
     var dpNum = function (t) { var v = parseFloat(String(t || '').replace(',', '.')); return isNaN(v) || v < 0 ? 0 : v; };
@@ -4796,7 +4887,7 @@ class Component extends DCLogic {
     var AG = s.autreGrp || {};
     var agMk = function (k, tools) { var open = !!AG[k]; return { open: open, sub: tools, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
       toggle: function () { var o = Object.assign({}, self.state.autreGrp || {}); o[k] = !o[k]; self.setState({ autreGrp: o }); } }; };
-    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs') };
+    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan par Claude') };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });
@@ -4828,8 +4919,8 @@ class Component extends DCLogic {
       extra: okOh && V.I !== null ? (V.I <= 16 ? 'Tient sur une ligne 16 A' + (V.I > 16 * s.marge / 100 ? ', mais au-delà de ta marge de ' + s.marge + ' %.' : '.') : (V.I <= 32 ? 'Dépasse 16 A : il faut du 32 A.' : (V.I <= 63 ? 'Dépasse 32 A : il faut du 63 A.' : 'Dépasse 63 A.'))) + (tri ? ' (courant par phase)' : '') : '',
       memo: tri ? 'P = √3 × U × I × cos φ\nI = P / (√3 × U × cos φ)\nS = √3 × U × I' : 'U = R × I    I = U / R    R = U / I\nP = U × I × cos φ\nP = R × I²   P = U² / R  (cos φ = 1)'
     };
-    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
-    var sub = ['base', 'univ', 'hex', 'etqp', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
+    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', plan: 'PLAN', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
+    var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
     var showReset = s.screen === 'power' || s.screen === 'net' || s.screen === 'elr' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
       isHome: s.screen === 'home', isTool: s.screen !== 'home', isPower: s.screen === 'power', isDmx: s.screen === 'dmx', isRigg: s.screen === 'rigg', isAutre: s.screen === 'autre', isBase: s.screen === 'base',
@@ -4839,6 +4930,7 @@ class Component extends DCLogic {
       isUniv: s.screen === 'univ', goUniv: set({ screen: 'univ' }), uv: uv,
       isHex: s.screen === 'hex', goHex: set({ screen: 'hex' }), hx: hx,
       isEtqp: s.screen === 'etqp', goEtqp: set({ screen: 'etqp' }), ep: ep,
+      isPlan: s.screen === 'plan', goPlan: set({ screen: 'plan' }), pl: pl,
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
       isVd: s.screen === 'vd', goVd: set({ screen: 'vd' }), vd: vd,
       isBeam: s.screen === 'beam', goBeam: set({ screen: 'beam' }), bm: bm,
