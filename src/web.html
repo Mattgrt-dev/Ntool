@@ -495,7 +495,7 @@ input{font-family:'JetBrains Mono',monospace}
   <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2px solid #2C3038; margin-left: 12px">
     <button type="button" onClick="{{goPlan}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>
-    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan par Claude</span><span style="font-size: 13px; color: #9AA1AC">Envoyer le plan · importer les étiquettes</span></span>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan</span><span style="font-size: 13px; color: #9AA1AC">Convertir le PDF ou l’envoyer à Claude</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
   </div>
@@ -506,7 +506,7 @@ input{font-family:'JetBrains Mono',monospace}
 
 <sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
-  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Fais lire ton plan de feu par <b>Claude</b> : il relève les zones, les machines, les ID, adresses et multis, et te renvoie un fichier à importer ici. Les étiquettes arrivent dans l’événement choisi.</div>
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Lis ton plan de feu PDF : <b>NTOOL</b> le convertit directement (zones, machines, ID, adresses, multis, modèles d’après la légende), ou <b>Claude</b> le lit et te renvoie un fichier à importer. Les étiquettes arrivent dans l’événement choisi.</div>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
     <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">1 · ÉVÉNEMENT</span>
@@ -515,21 +515,34 @@ input{font-family:'JetBrains Mono',monospace}
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · ENVOYER LE PLAN À CLAUDE</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · LIRE LE PLAN</span>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Choisir le plan</span><span style="font-size: 13px; color: #9AA1AC; overflow-wrap: anywhere">PDF complet ou une page (PDF, PNG, JPG)</span></span>
       <input type="file" accept="application/pdf,image/*" onChange="{{pl.pickFile}}" aria-label="Choisir le plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
     </label>
     <sc-if value="{{pl.hasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #3DDC84; overflow-wrap: anywhere">✓ {{pl.fileName}}</span></sc-if>
-    <button type="button" onClick="{{pl.send}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.sendS}}">Envoyer à Claude</button>
+    <button type="button" onClick="{{pl.convert}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.convS}}">{{pl.convLabel}}</button>
+    <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Lit le texte du PDF, hors ligne, sans Claude. Tu relis le résultat avant de l’importer.</span>
+    <sc-if value="{{pl.hasCv}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 14px; border: 1px solid #7CC4FF; background: #7CC4FF0F; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #7CC4FF">RÉSULTAT DE LA CONVERSION</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{pl.cv.title}}</span>
+      <span style="font-size: 14px; font-weight: 600; {{pl.cv.chkS}}">{{pl.cv.chk}}</span>
+      <span style="font-size: 12px; color: #9AA1AC; line-height: 1.4">Légende : {{pl.cv.legend}}</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{pl.cv.zones}}" as="cz" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: #17191D; border: 1px solid #2C3038"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 14.5px; font-weight: 600">{{cz.name}}</span><span style="font-size: 12px; color: #9AA1AC">{{cz.sub}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #7CC4FF">{{cz.n}}</span></div></sc-for></div>
+      <sc-if value="{{pl.cv.hasChecks}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #FFB020; margin-top: 4px">À VÉRIFIER SUR LE PLAN</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{pl.cv.checks}}" as="ck" hint-placeholder-count="3"><div style="display: flex; gap: 10px; padding: 6px 10px; border-radius: 10px; background: #FFB02012; border: 1px solid #FFB02055"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #FFB020; min-width: 44px">{{ck.id}}</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 13px; color: #EEF0F3">{{ck.info}}</span><span style="font-size: 12px; color: #FFB020">{{ck.why}}</span></span></div></sc-for></div></sc-if>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px"><button type="button" onClick="{{pl.cv.cancel}}" style="height: 46px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Annuler</button><button type="button" onClick="{{pl.cv.ok}}" style="height: 46px; border-radius: 12px; border: none; background: #3DDC84; color: #0D0E10; font-size: 15px; font-weight: 700">Importer dans l’événement</button></div>
+    </div></sc-if>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; margin-top: 6px">OU FAIRE LIRE LE PLAN PAR CLAUDE</span>
+    <button type="button" onClick="{{pl.send}}" style="height: 46px; border-radius: 12px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.sendS}}">Envoyer à Claude</button>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{pl.copy}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Copier la consigne</button><button type="button" onClick="{{pl.togglePrompt}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Voir la consigne</button></div>
     <sc-if value="{{pl.showPrompt}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; background: #0D0E10; border: 1px solid #2C3038; padding: 10px; font-size: 12.5px; line-height: 1.45; color: #C5CAD2; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text">{{pl.prompt}}</div></sc-if>
     <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">« Envoyer à Claude » ouvre le partage du téléphone : choisis l’app Claude. Si le partage n’est pas possible, la consigne est copiée : ouvre Claude, joins le plan et colle-la.</span>
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE RÉSULTAT DE CLAUDE</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE FICHIER RENVOYÉ PAR CLAUDE</span>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; {{pl.importS}}">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer les étiquettes (.json)</span><span style="font-size: 13px; color: #9AA1AC">Une zone du même nom est mise à jour, les autres sont ajoutées</span></span>
@@ -1921,6 +1934,124 @@ input{font-family:'JetBrains Mono',monospace}
 <script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>/* NTOOL : conversion d'un plan de feu PDF en étiquettes, sans IA (texte du PDF + légende) */
+(function () {
+/* Convertisseur plan PDF → étiquettes (sans IA). Entrée : pages [{w,h,items:[{s,x,y,sz,a}]}] (texte pdf.js en coordonnées écran). */
+function planConvert(pages, pageNums) {
+  var RX_ID = /^(\d{1,5})(\s?bis)?$/i, RX_AD = /^(\d{1,3})\.(\d{1,3})$/, RX_LX = /^LX\s?(\d{1,3})(?:\s*[-.]\s*|\s+)(\d{1,2})$/i;
+  var norm = function (s) { return String(s).replace(/\s+/g, ' ').trim(); };
+  /* 1. recoller les morceaux d'une même ligne de texte */
+  function lines(items) {
+    var g = {}, out = [];
+    items.forEach(function (it) { var k = it.sz + '|' + it.a; (g[k] = g[k] || []).push(it); });
+    Object.keys(g).forEach(function (k) { var arr = g[k], sz = arr[0].sz, a = arr[0].a * Math.PI / 180, ux = Math.cos(a), uy = Math.sin(a);
+      arr.forEach(function (it) { it.u = it.x * ux + it.y * uy; it.v = -it.x * uy + it.y * ux; });
+      arr.sort(function (p, q) { return Math.round(p.v / (sz * 0.35)) - Math.round(q.v / (sz * 0.35)) || p.u - q.u; });
+      var cur = null;
+      arr.forEach(function (it) {
+        if (cur && Math.abs(it.v - cur.v) < sz * 0.35 && it.u - cur.end < sz * 0.45 && it.u >= cur.u) { cur.s += (it.u - cur.end > sz * 0.12 ? ' ' : '') + it.s; cur.end = Math.max(cur.end, it.u + (it.w || 0)); }
+        else { cur = { s: it.s, x: it.x, y: it.y, u: it.u, v: it.v, end: it.u + (it.w || 0), sz: sz, a: it.a }; out.push(cur); } }); });
+    out.forEach(function (l) { l.t = l.s.replace(/\s+/g, ''); l.c = norm(l.s); });
+    return out;
+  }
+  /* 2. étiquettes de projecteur : ID + adresse + LX empilés */
+  function triplets(L) {
+    var ids = [], ads = [], lxs = [], res = [];
+    L.forEach(function (l) { if (RX_AD.test(l.t)) ads.push(l); else if (RX_LX.test(l.c)) lxs.push(l); else if (RX_ID.test(l.c)) ids.push(l); });
+    var pairs = function (pool) { var P = []; ids.forEach(function (id, i) { pool.forEach(function (p, j) { if (p.sz !== id.sz || p.a !== id.a) return; var du = Math.abs(p.u - id.u), dv = Math.abs(p.v - id.v); if (du > id.sz * 2.2 || dv > id.sz * 2.6 || dv < id.sz * 0.4) return; P.push({ i: i, j: j, d: du + dv * 0.7 }); }); }); P.sort(function (a, b) { return a.d - b.d; }); var mi = {}, mj = {}, r = {}; P.forEach(function (q) { if (mi[q.i] || mj[q.j]) return; mi[q.i] = mj[q.j] = 1; r[q.i] = pool[q.j]; }); return r; };
+    var A = pairs(ads), X = pairs(lxs);
+    ids.forEach(function (id, i) { var ad = A[i], lx = X[i]; if (!ad || !lx) return;
+      var m = RX_AD.exec(ad.t), n = RX_LX.exec(lx.c), b = RX_ID.exec(id.c);
+      res.push({ id: b[1] + (b[2] ? ' bis' : ''), u: +m[1], ad: +m[2], dmx: m[1] + '.' + ('00' + m[2]).slice(-3), power: 'LX' + n[1] + '.' + n[2], sz: id.sz, x: id.x, y: id.y, crowd: ids.some(function (o) { return o !== id && o.sz === id.sz && Math.hypot(o.x - id.x, o.y - id.y) < id.sz * 2.5; }) }); });
+    return res;
+  }
+  /* 3. légende : Nom / Mode / # Channels / Compte (colonnes repérées par l'en-tête) */
+  function legend(L) {
+    var h = {}; ['Nom', 'Mode', '# Channels', 'Compte'].forEach(function (k) { L.forEach(function (l) { if (l.c === k && (!h[k] || l.y > h[k].y)) h[k] = l; }); });
+    if (!h.Nom || !h['# Channels']) return [];
+    var col = function (l) { var best = null, bd = 1e9; Object.keys(h).forEach(function (k) { var d = Math.abs(l.x - h[k].x); if (d < bd) { bd = d; best = k; } }); return bd < h.Nom.sz * 3 ? best : null; };
+    var rows = {}; L.forEach(function (l) { if (l.sz !== h.Nom.sz || l.y <= h.Nom.y + 0.5 || l.y > h.Nom.y + h.Nom.sz * 40) return; var c = col(l); if (!c) return; var r = Math.round(l.y / (l.sz * 0.6)); (rows[r] = rows[r] || {})[c] = l.c; });
+    return Object.keys(rows).map(function (r) { return rows[r]; }).filter(function (r) { return r.Nom && /^\d+$/.test(r['# Channels'] || ''); }).map(function (r) {
+      var ch = +r['# Channels'], md = r.Mode || ''; return { name: r.Nom, ch: ch, count: +(r.Compte || 0), mode: (md ? (/^\d+$/.test(md) ? 'Mode ' + md : md) + ' · ' : '') + ch + ' ch' }; });
+  }
+  /* 4. titre de chaque page (cartouche) : texte variable le plus gros au milieu des textes communs à toutes les pages */
+  var PL = pages.map(function (p) { return lines(p.items); });
+  var freq = {}; PL.forEach(function (L) { var seen = {}; L.forEach(function (l) { if (l.c.length > 3 && !seen[l.c]) { seen[l.c] = 1; freq[l.c] = (freq[l.c] || 0) + 1; } }); });
+  var nP = pages.length, isFixed = function (l) { return freq[l.c] >= Math.max(2, nP * 0.7) && /[A-Za-z]{3}/.test(l.c); }, vote = {};
+  PL.forEach(function (L) { var f = L.filter(isFixed); if (f.length) { var b = f.reduce(function (a, b) { return b.sz > a.sz ? b : a; }); vote[b.c] = (vote[b.c] || 0) + 1; } });
+  var TT = Object.keys(vote).sort(function (a, b) { return vote[b] - vote[a]; })[0];
+  var titles = PL.map(function (L) {
+    var T = L.filter(function (l) { return l.c === TT; })[0]; if (!T) return '';
+    var cand = L.filter(function (l) { return freq[l.c] < nP * 0.7 && l.sz >= T.sz * 0.35 && l.sz <= T.sz * 1.2 && /[A-Za-zÀ-ÿ]{3}/.test(l.c) && !RX_LX.test(l.c) && !/\d\s*x\s*[A-Z]/i.test(l.c) && Math.hypot(l.x - T.x, l.y - T.y) < T.sz * 25; });
+    cand.sort(function (p, q) { return Math.hypot(p.x - T.x, p.y - T.y) - Math.hypot(q.x - T.x, q.y - T.y); }); return cand.length ? cand[0].c : ''; });
+  /* 5. projecteurs de chaque page, sans la vue d'ensemble miniature */
+  var per = PL.map(triplets), all = {}, nAll = 0;
+  /* même ID sur deux machines différentes dans une même vue : on garde les deux, à vérifier */
+  var dup = {}; per.forEach(function (T) { T.forEach(function (f) { if (T.some(function (g) { return g !== f && g.id === f.id && g.sz === f.sz && g.dmx !== f.dmx && !g.crowd && !f.crowd && Math.hypot(g.x - f.x, g.y - f.y) > f.sz * 3; })) (dup[f.id] = dup[f.id] || {})[f.dmx + '|' + f.power] = 1; }); });
+  per.forEach(function (T) { T.forEach(function (f) { if (dup[f.id]) { var k = f.dmx + '|' + f.power; f.id = dup[f.id][k] ? f.id + '#' + k : null; } }); });
+  per = per.map(function (T) { return T.filter(function (f) { return f.id; }); });
+  var votes = {}; per.forEach(function (T) { T.forEach(function (f) { var v = votes[f.id] = votes[f.id] || {}, k = f.dmx + '|' + f.power; v[k] = (v[k] || 0) + (f.crowd ? 0.2 : 1) + f.sz / 1000; if (!all[f.id]) nAll++; if (!all[f.id] || f.sz > all[f.id].sz) all[f.id] = f; }); });
+  /* une même machine lue sur plusieurs vues : on garde la lecture majoritaire (les grandes vues comptent plus) */
+  Object.keys(all).forEach(function (id) { var v = votes[id], ks = Object.keys(v).sort(function (a, b) { return v[b] - v[a]; }), f = all[id], b = ks[0].split('|'), m = /^(\d+)\.(\d+)$/.exec(b[0]);
+    all[id] = { key: id, id: id.split('#')[0], dupId: id.indexOf('#') > 0, u: +m[1], ad: +m[2], dmx: b[0], power: b[1], sz: f.sz, conflict: ks.length > 1 }; });
+  var bySz = per.map(function (T) { var c = {}; T.forEach(function (f) { c[f.sz] = (c[f.sz] || 0) + 1; }); return c; });
+  /* vue d'ensemble / miniature (presque tout le plan à une seule échelle) : sert aux recoupements, pas aux zones */
+  var views = per.map(function (T, i) { var ks = Object.keys(bySz[i]), nPg = {}; T.forEach(function (f) { nPg[f.id] = 1; }); var N = pages.length > 1 ? nAll : Object.keys(nPg).length;
+    return T.filter(function (f) { return !(bySz[i][f.sz] >= N * 0.6 && (pages.length > 1 || ks.length > 1)); }); });
+  var legs = PL.map(legend), LEG = legs.reduce(function (a, b) { return b.length > a.length ? b : a; }, []);
+  /* 6. zones : pages de même nom (ou « 1/2 », « 2/2 ») et vues qui se recoupent → une seule zone */
+  var Z = [];
+  views.forEach(function (V, i) { if (!V.length) return; var nm = titles[i].replace(/\s*\d+\s*\/\s*\d+\s*$/, '').trim() || ('Page ' + (pageNums ? pageNums[i] : i + 1)), ids = {}; V.forEach(function (f) { ids[f.id] = 1; });
+    var z = Z.filter(function (z) { if (z.name.toLowerCase() === nm.toLowerCase()) return true; var c = 0, n = Object.keys(ids).length; Object.keys(ids).forEach(function (k) { if (z.ids[k]) c++; }); return c >= Math.min(n, Object.keys(z.ids).length) * 0.5; })[0];
+    if (z) { if (z.name.toLowerCase() !== nm.toLowerCase()) { var a = z.name.split(' '), b = nm.split(' '), k = 0; while (k < a.length && k < b.length && a[k].toLowerCase() === b[k].toLowerCase()) k++; if (k) z.name = a.slice(0, k).join(' '); } z.pages.push(pageNums ? pageNums[i] : i + 1); Object.assign(z.ids, ids); }
+    else Z.push({ name: nm, pages: [pageNums ? pageNums[i] : i + 1], ids: ids }); });
+  /* un projecteur vu dans plusieurs zones reste dans la plus grande */
+  var home = {}; Object.keys(all).forEach(function (id) { var best = null; Z.forEach(function (z) { if (z.ids[id] && (!best || Object.keys(z.ids).length > Object.keys(best.ids).length)) best = z; }); home[id] = best; });
+  /* 7. modèle d'après la légende : écart d'adresses avec le projecteur suivant = nombre de canaux */
+  var F = Object.keys(all).map(function (k) { return all[k]; }); F.sort(function (p, q) { return p.u - q.u || p.ad - q.ad; });
+  F.forEach(function (f, k) { var nx = F[k + 1]; f.gap = nx && nx.u === f.u ? nx.ad - f.ad : 513 - f.ad;
+    var ex = LEG.filter(function (m) { return m.ch === f.gap; }); f.cand = ex.length ? ex : LEG.filter(function (m) { return m.ch <= f.gap; }); f.exact = ex.length === 1; });
+  var fam = function (id) { return String(id).replace(/\D/g, '').slice(0, -1); };
+  F.forEach(function (f) { if (f.exact) f.m = f.cand[0]; });
+  F.forEach(function (f) { if (f.m) return; var nb = F.filter(function (g) { return g.exact && fam(g.id) === fam(f.id) && g.cand[0].ch <= f.gap; }); if (nb.length) f.m = nb[0].cand[0]; });
+  /* familles sans écart exact : on complète avec les quantités de la légende (colonne Compte) */
+  var left = LEG.map(function (m) { return m.count - F.filter(function (f) { return f.m === m; }).length; }), fams = {};
+  F.forEach(function (f) { if (!f.m) (fams[fam(f.id)] = fams[fam(f.id)] || []).push(f); });
+  Object.keys(fams).forEach(function (k) { var G = fams[k], gap = Math.min.apply(null, G.map(function (f) { return f.gap; }));
+    var c = LEG.map(function (m, i) { return { m: m, i: i }; }).filter(function (x) { return x.m.ch <= gap && (!x.m.count || left[x.i] >= G.length); });
+    var f2 = String(G[0].id).replace(/\D/g, '').slice(0, -2), near = {}; F.forEach(function (g) { if (g.m && String(g.id).replace(/\D/g, '').slice(0, -2) === f2) near[g.m.name] = (near[g.m.name] || 0) + 1; });
+    c.sort(function (p, q) { return (q.m.ch - p.m.ch) || ((near[q.m.name] || 0) - (near[p.m.name] || 0)) || (left[q.i] - left[p.i]); });
+    if (c.length) { left[c[0].i] -= G.length; G.forEach(function (f) { f.m = c[0].m; f.guess = c.length > 1; }); } });
+  var zones = Z.map(function (z) { return { name: z.name, pages: z.pages, fx: [] }; }), orphan = { name: 'À classer', pages: [], fx: [] };
+  F.forEach(function (f) { var z = home[f.key] ? zones[Z.indexOf(home[f.key])] : orphan;
+    z.fx.push({ id: f.id, model: f.m ? f.m.name : '', mode: f.m ? f.m.mode : '', dmx: f.dmx, power: f.power, check: !f.m || !!f.guess || !!f.conflict || !!f.dupId, dup: !!f.dupId, why: [!f.m ? 'modèle non trouvé' : '', f.guess ? 'modèle déduit' : '', f.conflict ? 'lectures différentes selon les vues' : '', f.dupId ? 'ID en double sur le plan' : ''].filter(Boolean).join(', ') }); });
+  if (orphan.fx.length && pages.length > 1) zones.push(orphan);
+  zones.forEach(function (z) { z.fx.sort(function (p, q) { return parseInt(p.id, 10) - parseInt(q.id, 10); }); });
+  return { zones: zones.filter(function (z) { return z.fx.length; }), legend: LEG, total: nAll, titles: titles };
+}
+  /* lecture du texte du PDF (pdf.js) puis conversion, sans Claude */
+  window.__ntoolConvert = async function (file, opt) {
+    opt = opt || {};
+    if (!(/pdf$/i.test(file.type) || /\.pdf$/i.test(file.name))) throw new Error('La conversion lit le texte d’un PDF. Pour une image, envoie-la à Claude.');
+    if (typeof pdfjsLib === 'undefined') throw new Error('Le lecteur PDF ne s’est pas chargé.');
+    var pdf = await pdfjsLib.getDocument({ data: await file.arrayBuffer() }).promise, nums = [];
+    if (opt.pages && opt.pages.length) nums = opt.pages.filter(function (n) { return n >= 1 && n <= pdf.numPages; }); else for (var a = 1; a <= pdf.numPages; a++) nums.push(a);
+    if (!nums.length) throw new Error('Ce PDF n’a que ' + pdf.numPages + ' page' + (pdf.numPages > 1 ? 's' : '') + '.');
+    var pages = [], r2 = function (v) { return Math.round(v * 100) / 100; };
+    for (var k = 0; k < nums.length; k++) {
+      if (opt.progress) opt.progress(k + 1, nums.length);
+      var pg = await pdf.getPage(nums[k]), vp = pg.getViewport({ scale: 1 }), tc = await pg.getTextContent();
+      pages.push({ w: vp.width, h: vp.height, items: tc.items.filter(function (t) { return t.str && t.str.trim(); }).map(function (t) { var m = pdfjsLib.Util.transform(vp.transform, t.transform), sz = Math.hypot(m[2], m[3]), s0 = Math.hypot(t.transform[2], t.transform[3]) || 1;
+        return { s: t.str, x: r2(m[4]), y: r2(m[5]), sz: r2(sz), a: Math.round(Math.atan2(m[1], m[0]) * 180 / Math.PI), w: r2(t.width * sz / s0) }; }) });
+      pg.cleanup();
+    }
+    var res = planConvert(pages, nums), n = 0, nChk = 0;
+    res.zones.forEach(function (z) { z.fx.forEach(function (f) { n++; if (f.check) nChk++; }); });
+    res.n = n; res.nChk = nChk; res.pages = pdf.numPages;
+    return res;
+  };
+})();
+</script>
 <script>/* NTOOL : lecture d'une fiche technique (PDF ou photo) par Claude, via la capacité sample */
 (function () {
   var KEYS = /(power|consumption|watt|\bW\b|weight|kg|dmx|channel|mode|personality|cos|factor|PF|consommation|puissance|poids|canaux|canali|consumo|peso|leistung|gewicht|kanal|VA\b)/i;
@@ -2054,6 +2185,12 @@ input{font-family:'JetBrains Mono',monospace}
     var srcOf = function (n) { return isPdf ? 'page ' + n + (opt.all ? '' : ' de ' + base) : base; };
     var sample = window.claude && window.claude.use ? await window.claude.use('sample').catch(function () { return null; }) : null;
     var lim = sample ? await sample.limits().catch(function () { return null; }) : null;
+    if ((!sample || !lim || !lim.images) && isPdf && window.__ntoolConvert) {
+      /* sans Claude : lecture du texte du PDF par le convertisseur NTOOL */
+      var cv = await window.__ntoolConvert(file, { pages: nums, progress: opt.progress }).catch(function () { return null; });
+      if (cv && cv.n) { var chk = []; cv.zones.forEach(function (z) { z.src = (opt.all ? 'plan ' : 'page ' + nums[0] + ' de ') + base + ' (conversion NTOOL)'; z.fx.forEach(function (f) { if (f.check) chk.push(f.id); }); z.fx = z.fx.map(function (f) { return { id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }; }); });
+        return { ai: true, note: 'Lu par le convertisseur NTOOL (texte du PDF).' + (chk.length ? ' À vérifier : ' + chk.slice(0, 40).join(', ') + (chk.length > 40 ? '…' : '') + '.' : ''), zones: cv.zones }; }
+    }
     if (!sample || !lim || !lim.images) {
       /* sans lecture par Claude : on crée les zones vides, à remplir à la main */
       return { ai: false, note: 'Lecture automatique disponible dans la version claude.ai de NTOOL : zones créées vides, à compléter à la main.', zones: (isPdf ? nums : [1]).map(function (n) { return { name: isPdf && opt.all ? 'Page ' + n : base, src: srcOf(n), fx: [] }; }) };
@@ -2723,7 +2860,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '19/12/2026', items: [
-    { t: 'Plan · analyse par Claude', d: 'Nouvel outil (Autre › Plan) : envoyer un plan de feu à l’app Claude, puis importer les étiquettes (.json) dans un événement.' },
+    { t: 'Plan · analyse de plan', d: 'Nouvel outil (Autre › Plan) : conversion du plan PDF en étiquettes directement dans NTOOL (avec relecture), ou envoi à Claude.' },
     { t: 'Récap élec · PC multi', d: 'Prises « PC multi sur armoire » (AR63 Auto 2, AR Auto 1 MK2, AR41), charges cumulées avec le multi, groupes de PC (multi hybride ou PC solo) et câblage rapide.' }
   ] },
   { date: '18/12/2026', items: [
@@ -2770,7 +2907,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '19/12/2026 à 11h10';
+var NTOOL_BUILD = '19/12/2026 à 14h40';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4165,26 +4302,44 @@ class Component extends DCLogic {
         'Plusieurs pages pour le même pont = vues différentes : fusionne-les sans doublon. Signale-moi ce qui est douteux.\n' +
         'Rends-moi un fichier .json à importer dans NTOOL (Autre › Plan) : {"ntool":"etiquettes","v":1,"event":"' + n.replace(/"/g, '') + '","zones":[{"name":"Truss face","fx":[{"id":"101","model":"Domino S","mode":"Extended · 66 ch","dmx":"9.001","power":"LX9.8"}]}]}'; };
     var plDmx = function (f) { if (f.dmx) return String(f.dmx).trim(); var u = String(f.universe || '').replace(/[^0-9]/g, ''), a = String(f.address || '').replace(/[^0-9]/g, ''); return a ? (u || '?') + '.' + ('00' + parseInt(a, 10)).slice(-3) : ''; };
+    /* ajoute les zones lues à l'événement (une zone du même nom est remplacée) */
+    var plApply = function (evId, zs, srcName) { var nAdd = 0, nUpd = 0, nFx = 0, file = { name: srcName };
+        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return;
+          zs.forEach(function (z, zi) { var nm = String(z.name || z.zone || ('Zone ' + (zi + 1))).trim().slice(0, 40), fx = (Array.isArray(z.fx) ? z.fx : (Array.isArray(z.fixtures) ? z.fixtures : [])).slice(0, 400).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: plDmx(f).slice(0, 10), power: String(f.power || '').slice(0, 16) }; });
+            nFx += fx.length; var old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
+            if (old) { old.fx = fx; old.src = file.name; nUpd++; } else { ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm, src: file.name, fx: fx }); nAdd++; } });
+          ev.at = Date.now(); });
+        return nFx + ' étiquette' + (nFx > 1 ? 's' : '') + ' importée' + (nFx > 1 ? 's' : '') + ' dans « ' + (plEv ? plEv.name : '') + ' » : ' + nAdd + ' zone' + (nAdd > 1 ? 's' : '') + ' ajoutée' + (nAdd > 1 ? 's' : '') + (nUpd ? ', ' + nUpd + ' mise' + (nUpd > 1 ? 's' : '') + ' à jour (même nom)' : '') + '.'; };
     var plImport = function (e) { var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; var evId = PLU.ev;
       if (!evId) { setPl({ msg: 'Choisis d’abord l’événement.', err: true }); return; }
       file.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { throw new Error('Fichier illisible : ce n’est pas un .json valide.'); }
         var zs = Array.isArray(j) ? j : (j && Array.isArray(j.zones) ? j.zones : null); if (!zs) throw new Error('Pas de zones dans ce fichier.');
-        var nAdd = 0, nUpd = 0, nFx = 0;
-        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return;
-          zs.forEach(function (z, zi) { var nm = String(z.name || z.zone || ('Zone ' + (zi + 1))).trim().slice(0, 40), fx = (Array.isArray(z.fx) ? z.fx : (Array.isArray(z.fixtures) ? z.fixtures : [])).slice(0, 400).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: plDmx(f).slice(0, 10), power: String(f.power || '').slice(0, 16) }; });
-            nFx += fx.length; var old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
-            if (old) { old.fx = fx; old.src = 'Claude · ' + file.name; nUpd++; } else { ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm, src: 'Claude · ' + file.name, fx: fx }); nAdd++; } });
-          ev.at = Date.now(); });
-        setPl({ err: false, msg: nFx + ' étiquette' + (nFx > 1 ? 's' : '') + ' importée' + (nFx > 1 ? 's' : '') + ' dans « ' + (plEv ? plEv.name : '') + ' » : ' + nAdd + ' zone' + (nAdd > 1 ? 's' : '') + ' ajoutée' + (nAdd > 1 ? 's' : '') + (nUpd ? ', ' + nUpd + ' mise' + (nUpd > 1 ? 's' : '') + ' à jour (même nom)' : '') + '.' });
+        setPl({ err: false, msg: plApply(evId, zs, 'Claude · ' + file.name) });
       }).catch(function (x) { setPl({ err: true, msg: (x && x.message) || 'Import impossible.' }); }); };
+    /* conversion du PDF dans NTOOL (sans Claude) puis relecture avant import */
+    var CV = PLU.cv || null, plIsPdf = !!(plFile && (/pdf$/i.test(plFile.type) || /\.pdf$/i.test(plFile.name)));
+    var plConvert = function () { if (!plFile || !plEv || PLU.busy) return; var api = window.__ntoolConvert, f = plFile;
+      if (!api) { setPl({ err: true, msg: 'Conversion disponible dans la version téléphone de NTOOL.' }); return; }
+      if (!plIsPdf) { setPl({ err: true, msg: 'La conversion lit le texte d’un PDF. Pour une image, envoie-la à Claude.' }); return; }
+      setPl({ busy: true, err: false, cv: null, msg: 'Lecture de « ' + f.name + ' »…' });
+      api(f, { progress: function (i, n) { setPl({ msg: 'Lecture de « ' + f.name + ' » : page ' + i + ' / ' + n + '…' }); } }).then(function (r) {
+        if (!r.n) { setPl({ busy: false, err: true, msg: 'Aucune étiquette de projecteur trouvée dans le texte du PDF (plan en image ou textes vectorisés ?). Envoie-le à Claude.' }); return; }
+        setPl({ busy: false, msg: '', err: false, cv: { file: f.name, n: r.n, nChk: r.nChk, zones: r.zones, legend: r.legend.map(function (m) { return m.name + ' (' + m.ch + ' ch)'; }).join(' · ') } });
+      }, function (x) { setPl({ busy: false, err: true, msg: (x && x.message) || 'Conversion impossible.' }); }); };
+    var cvV = CV ? { title: CV.n + ' machine' + (CV.n > 1 ? 's' : '') + ' · ' + CV.zones.length + ' zone' + (CV.zones.length > 1 ? 's' : ''), chk: CV.nChk ? CV.nChk + ' à vérifier' : 'Rien à signaler', chkS: CV.nChk ? 'color: #FFB020' : 'color: #3DDC84', legend: CV.legend || '—',
+      zones: CV.zones.map(function (z) { return { name: z.name, n: z.fx.length + '', sub: (z.pages && z.pages.length ? 'page' + (z.pages.length > 1 ? 's ' : ' ') + z.pages.join(', ') : 'machines trouvées hors des vues de zone') + (z.fx.some(function (f) { return f.check; }) ? ' · ' + z.fx.filter(function (f) { return f.check; }).length + ' à vérifier' : '') }; }),
+      checks: [].concat.apply([], CV.zones.map(function (z) { return z.fx.filter(function (f) { return f.check; }).map(function (f) { return { id: f.id, info: (f.model || 'Modèle ?') + ' · DMX ' + f.dmx + ' · ' + f.power + ' · ' + z.name, why: f.why }; }); })),
+      hasChecks: !!CV.nChk,
+      ok: function () { var c = self.state.plUi && self.state.plUi.cv; if (!c || !PLU.ev) return; setPl({ cv: null, err: false, msg: plApply(PLU.ev, c.zones.map(function (z) { return { name: z.name, fx: z.fx.map(function (f) { return { id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }; }) }; }), 'Conversion NTOOL · ' + c.file) + (c.nChk ? ' Pense à vérifier les ' + c.nChk + ' étiquettes signalées.' : '') }); },
+      cancel: function () { setPl({ cv: null }); } } : null;
     var plCopy = function (then) { var t = plPrompt(); var done = function (ok) { setPl({ err: !ok, msg: ok ? then : 'Copie impossible ici : recopie la consigne affichée.' , showPrompt: !ok }); };
       try { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); } catch (x) { done(false); } };
     var pl = {
       evs: EPD.events.map(function (e) { var on = PLU.ev === e.id; return { label: e.name, sub: epSub(e), on: on, style: on ? 'border-color: #7CC4FF; background: #7CC4FF1F' : '', pick: function () { setPl({ ev: e.id, msg: '' }); } }; }),
       newEv: function () { self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: null, form: { name: '', place: '', d1: '', d2: '' }, formErr: '' }) }); },
       fileName: plFile ? PLU.fileName + ' · ' + (Math.round(plFile.size / 1e5) / 10).toString().replace('.', ',') + ' Mo' : '', hasFile: !!plFile,
-      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._plFile = f; setPl({ fileName: f.name, msg: '' }); },
-      sendS: plFile && plEv ? '' : 'opacity: 0.4; pointer-events: none',
+      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._plFile = f; setPl({ fileName: f.name, msg: '', cv: null }); },
+      sendS: plFile && plEv ? '' : 'opacity: 0.4; pointer-events: none', convS: plFile && plEv && !PLU.busy ? '' : 'opacity: 0.4; pointer-events: none', convert: plConvert, convLabel: PLU.busy ? 'Lecture en cours…' : 'Convertir dans NTOOL', hasCv: !!cvV, cv: cvV || {},
       send: function () { if (!plFile || !plEv) return; var t = plPrompt();
         var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [plFile] })); } catch (x) {}
         if (can) { navigator.share({ files: [plFile], title: 'Plan · ' + plEv.name, text: t }).then(function () { setPl({ err: false, msg: 'Plan envoyé. Dans Claude, envoie le message ; je te rends un fichier .json à importer à l’étape 3.' }); }, function (x) { if (x && x.name === 'AbortError') return; plCopy('Le partage a échoué : la consigne est copiée. Ouvre Claude, joins le plan et colle la consigne.'); }); }
@@ -4887,7 +5042,7 @@ class Component extends DCLogic {
     var AG = s.autreGrp || {};
     var agMk = function (k, tools) { var open = !!AG[k]; return { open: open, sub: tools, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
       toggle: function () { var o = Object.assign({}, self.state.autreGrp || {}); o[k] = !o[k]; self.setState({ autreGrp: o }); } }; };
-    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan par Claude') };
+    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan (NTOOL ou Claude)') };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });

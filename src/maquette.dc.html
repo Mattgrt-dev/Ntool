@@ -493,7 +493,7 @@ input{font-family:'JetBrains Mono',monospace}
   <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2px solid #2C3038; margin-left: 12px">
     <button type="button" onClick="{{goPlan}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M9 3v15M15 6v15"></path></svg>
-    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan par Claude</span><span style="font-size: 13px; color: #9AA1AC">Envoyer le plan · importer les étiquettes</span></span>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan</span><span style="font-size: 13px; color: #9AA1AC">Convertir le PDF ou l’envoyer à Claude</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
   </div>
@@ -504,7 +504,7 @@ input{font-family:'JetBrains Mono',monospace}
 <!-- ============ AUTRE › UNIVERS & ADRESSES ============ -->
 <sc-if value="{{isPlan}}" hint-placeholder-val="{{ false }}">
 <div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
-  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Fais lire ton plan de feu par <b>Claude</b> : il relève les zones, les machines, les ID, adresses et multis, et te renvoie un fichier à importer ici. Les étiquettes arrivent dans l’événement choisi.</div>
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Lis ton plan de feu PDF : <b>NTOOL</b> le convertit directement (zones, machines, ID, adresses, multis, modèles d’après la légende), ou <b>Claude</b> le lit et te renvoie un fichier à importer. Les étiquettes arrivent dans l’événement choisi.</div>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
     <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">1 · ÉVÉNEMENT</span>
@@ -513,21 +513,34 @@ input{font-family:'JetBrains Mono',monospace}
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · ENVOYER LE PLAN À CLAUDE</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · LIRE LE PLAN</span>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Choisir le plan</span><span style="font-size: 13px; color: #9AA1AC; overflow-wrap: anywhere">PDF complet ou une page (PDF, PNG, JPG)</span></span>
       <input type="file" accept="application/pdf,image/*" onChange="{{pl.pickFile}}" aria-label="Choisir le plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
     </label>
     <sc-if value="{{pl.hasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #3DDC84; overflow-wrap: anywhere">✓ {{pl.fileName}}</span></sc-if>
-    <button type="button" onClick="{{pl.send}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.sendS}}">Envoyer à Claude</button>
+    <button type="button" onClick="{{pl.convert}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.convS}}">{{pl.convLabel}}</button>
+    <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Lit le texte du PDF, hors ligne, sans Claude. Tu relis le résultat avant de l’importer.</span>
+    <sc-if value="{{pl.hasCv}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 14px; border: 1px solid #7CC4FF; background: #7CC4FF0F; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #7CC4FF">RÉSULTAT DE LA CONVERSION</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{pl.cv.title}}</span>
+      <span style="font-size: 14px; font-weight: 600; {{pl.cv.chkS}}">{{pl.cv.chk}}</span>
+      <span style="font-size: 12px; color: #9AA1AC; line-height: 1.4">Légende : {{pl.cv.legend}}</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{pl.cv.zones}}" as="cz" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 10px; padding: 6px 10px; border-radius: 10px; background: #17191D; border: 1px solid #2C3038"><span style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 14.5px; font-weight: 600">{{cz.name}}</span><span style="font-size: 12px; color: #9AA1AC">{{cz.sub}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 700; color: #7CC4FF">{{cz.n}}</span></div></sc-for></div>
+      <sc-if value="{{pl.cv.hasChecks}}" hint-placeholder-val="{{ false }}"><span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #FFB020; margin-top: 4px">À VÉRIFIER SUR LE PLAN</span>
+      <div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{pl.cv.checks}}" as="ck" hint-placeholder-count="3"><div style="display: flex; gap: 10px; padding: 6px 10px; border-radius: 10px; background: #FFB02012; border: 1px solid #FFB02055"><span style="font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; color: #FFB020; min-width: 44px">{{ck.id}}</span><span style="display: flex; flex-direction: column; gap: 1px; min-width: 0"><span style="font-size: 13px; color: #EEF0F3">{{ck.info}}</span><span style="font-size: 12px; color: #FFB020">{{ck.why}}</span></span></div></sc-for></div></sc-if>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px"><button type="button" onClick="{{pl.cv.cancel}}" style="height: 46px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Annuler</button><button type="button" onClick="{{pl.cv.ok}}" style="height: 46px; border-radius: 12px; border: none; background: #3DDC84; color: #0D0E10; font-size: 15px; font-weight: 700">Importer dans l’événement</button></div>
+    </div></sc-if>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; margin-top: 6px">OU FAIRE LIRE LE PLAN PAR CLAUDE</span>
+    <button type="button" onClick="{{pl.send}}" style="height: 46px; border-radius: 12px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0; {{pl.sendS}}">Envoyer à Claude</button>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px"><button type="button" onClick="{{pl.copy}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Copier la consigne</button><button type="button" onClick="{{pl.togglePrompt}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600">Voir la consigne</button></div>
     <sc-if value="{{pl.showPrompt}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; background: #0D0E10; border: 1px solid #2C3038; padding: 10px; font-size: 12.5px; line-height: 1.45; color: #C5CAD2; white-space: pre-wrap; overflow-wrap: anywhere; user-select: text; -webkit-user-select: text">{{pl.prompt}}</div></sc-if>
     <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">« Envoyer à Claude » ouvre le partage du téléphone : choisis l’app Claude. Si le partage n’est pas possible, la consigne est copiée : ouvre Claude, joins le plan et colle-la.</span>
   </section>
 
   <section style="display: flex; flex-direction: column; gap: 8px">
-    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE RÉSULTAT DE CLAUDE</span>
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE FICHIER RENVOYÉ PAR CLAUDE</span>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; {{pl.importS}}">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer les étiquettes (.json)</span><span style="font-size: 13px; color: #9AA1AC">Une zone du même nom est mise à jour, les autres sont ajoutées</span></span>
@@ -1922,7 +1935,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '19/12/2026', items: [
-    { t: 'Plan · analyse par Claude', d: 'Nouvel outil (Autre › Plan) : envoyer un plan de feu à l’app Claude, puis importer les étiquettes (.json) dans un événement.' },
+    { t: 'Plan · analyse de plan', d: 'Nouvel outil (Autre › Plan) : conversion du plan PDF en étiquettes directement dans NTOOL (avec relecture), ou envoi à Claude.' },
     { t: 'Récap élec · PC multi', d: 'Prises « PC multi sur armoire » (AR63 Auto 2, AR Auto 1 MK2, AR41), charges cumulées avec le multi, groupes de PC (multi hybride ou PC solo) et câblage rapide.' }
   ] },
   { date: '18/12/2026', items: [
@@ -1969,7 +1982,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '19/12/2026 à 11h10';
+var NTOOL_BUILD = '19/12/2026 à 14h40';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3364,26 +3377,44 @@ class Component extends DCLogic {
         'Plusieurs pages pour le même pont = vues différentes : fusionne-les sans doublon. Signale-moi ce qui est douteux.\n' +
         'Rends-moi un fichier .json à importer dans NTOOL (Autre › Plan) : {"ntool":"etiquettes","v":1,"event":"' + n.replace(/"/g, '') + '","zones":[{"name":"Truss face","fx":[{"id":"101","model":"Domino S","mode":"Extended · 66 ch","dmx":"9.001","power":"LX9.8"}]}]}'; };
     var plDmx = function (f) { if (f.dmx) return String(f.dmx).trim(); var u = String(f.universe || '').replace(/[^0-9]/g, ''), a = String(f.address || '').replace(/[^0-9]/g, ''); return a ? (u || '?') + '.' + ('00' + parseInt(a, 10)).slice(-3) : ''; };
+    /* ajoute les zones lues à l'événement (une zone du même nom est remplacée) */
+    var plApply = function (evId, zs, srcName) { var nAdd = 0, nUpd = 0, nFx = 0, file = { name: srcName };
+        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return;
+          zs.forEach(function (z, zi) { var nm = String(z.name || z.zone || ('Zone ' + (zi + 1))).trim().slice(0, 40), fx = (Array.isArray(z.fx) ? z.fx : (Array.isArray(z.fixtures) ? z.fixtures : [])).slice(0, 400).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: plDmx(f).slice(0, 10), power: String(f.power || '').slice(0, 16) }; });
+            nFx += fx.length; var old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
+            if (old) { old.fx = fx; old.src = file.name; nUpd++; } else { ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm, src: file.name, fx: fx }); nAdd++; } });
+          ev.at = Date.now(); });
+        return nFx + ' étiquette' + (nFx > 1 ? 's' : '') + ' importée' + (nFx > 1 ? 's' : '') + ' dans « ' + (plEv ? plEv.name : '') + ' » : ' + nAdd + ' zone' + (nAdd > 1 ? 's' : '') + ' ajoutée' + (nAdd > 1 ? 's' : '') + (nUpd ? ', ' + nUpd + ' mise' + (nUpd > 1 ? 's' : '') + ' à jour (même nom)' : '') + '.'; };
     var plImport = function (e) { var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return; var evId = PLU.ev;
       if (!evId) { setPl({ msg: 'Choisis d’abord l’événement.', err: true }); return; }
       file.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { throw new Error('Fichier illisible : ce n’est pas un .json valide.'); }
         var zs = Array.isArray(j) ? j : (j && Array.isArray(j.zones) ? j.zones : null); if (!zs) throw new Error('Pas de zones dans ce fichier.');
-        var nAdd = 0, nUpd = 0, nFx = 0;
-        epPut(function (d) { var ev = epFind(d, evId); if (!ev) return;
-          zs.forEach(function (z, zi) { var nm = String(z.name || z.zone || ('Zone ' + (zi + 1))).trim().slice(0, 40), fx = (Array.isArray(z.fx) ? z.fx : (Array.isArray(z.fixtures) ? z.fixtures : [])).slice(0, 400).map(function (f) { return { id: String(f.id || '').slice(0, 12), model: String(f.model || '').slice(0, 40), mode: String(f.mode || '').slice(0, 30), dmx: plDmx(f).slice(0, 10), power: String(f.power || '').slice(0, 16) }; });
-            nFx += fx.length; var old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === nm.toLowerCase(); })[0];
-            if (old) { old.fx = fx; old.src = 'Claude · ' + file.name; nUpd++; } else { ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: nm, src: 'Claude · ' + file.name, fx: fx }); nAdd++; } });
-          ev.at = Date.now(); });
-        setPl({ err: false, msg: nFx + ' étiquette' + (nFx > 1 ? 's' : '') + ' importée' + (nFx > 1 ? 's' : '') + ' dans « ' + (plEv ? plEv.name : '') + ' » : ' + nAdd + ' zone' + (nAdd > 1 ? 's' : '') + ' ajoutée' + (nAdd > 1 ? 's' : '') + (nUpd ? ', ' + nUpd + ' mise' + (nUpd > 1 ? 's' : '') + ' à jour (même nom)' : '') + '.' });
+        setPl({ err: false, msg: plApply(evId, zs, 'Claude · ' + file.name) });
       }).catch(function (x) { setPl({ err: true, msg: (x && x.message) || 'Import impossible.' }); }); };
+    /* conversion du PDF dans NTOOL (sans Claude) puis relecture avant import */
+    var CV = PLU.cv || null, plIsPdf = !!(plFile && (/pdf$/i.test(plFile.type) || /\.pdf$/i.test(plFile.name)));
+    var plConvert = function () { if (!plFile || !plEv || PLU.busy) return; var api = window.__ntoolConvert, f = plFile;
+      if (!api) { setPl({ err: true, msg: 'Conversion disponible dans la version téléphone de NTOOL.' }); return; }
+      if (!plIsPdf) { setPl({ err: true, msg: 'La conversion lit le texte d’un PDF. Pour une image, envoie-la à Claude.' }); return; }
+      setPl({ busy: true, err: false, cv: null, msg: 'Lecture de « ' + f.name + ' »…' });
+      api(f, { progress: function (i, n) { setPl({ msg: 'Lecture de « ' + f.name + ' » : page ' + i + ' / ' + n + '…' }); } }).then(function (r) {
+        if (!r.n) { setPl({ busy: false, err: true, msg: 'Aucune étiquette de projecteur trouvée dans le texte du PDF (plan en image ou textes vectorisés ?). Envoie-le à Claude.' }); return; }
+        setPl({ busy: false, msg: '', err: false, cv: { file: f.name, n: r.n, nChk: r.nChk, zones: r.zones, legend: r.legend.map(function (m) { return m.name + ' (' + m.ch + ' ch)'; }).join(' · ') } });
+      }, function (x) { setPl({ busy: false, err: true, msg: (x && x.message) || 'Conversion impossible.' }); }); };
+    var cvV = CV ? { title: CV.n + ' machine' + (CV.n > 1 ? 's' : '') + ' · ' + CV.zones.length + ' zone' + (CV.zones.length > 1 ? 's' : ''), chk: CV.nChk ? CV.nChk + ' à vérifier' : 'Rien à signaler', chkS: CV.nChk ? 'color: #FFB020' : 'color: #3DDC84', legend: CV.legend || '—',
+      zones: CV.zones.map(function (z) { return { name: z.name, n: z.fx.length + '', sub: (z.pages && z.pages.length ? 'page' + (z.pages.length > 1 ? 's ' : ' ') + z.pages.join(', ') : 'machines trouvées hors des vues de zone') + (z.fx.some(function (f) { return f.check; }) ? ' · ' + z.fx.filter(function (f) { return f.check; }).length + ' à vérifier' : '') }; }),
+      checks: [].concat.apply([], CV.zones.map(function (z) { return z.fx.filter(function (f) { return f.check; }).map(function (f) { return { id: f.id, info: (f.model || 'Modèle ?') + ' · DMX ' + f.dmx + ' · ' + f.power + ' · ' + z.name, why: f.why }; }); })),
+      hasChecks: !!CV.nChk,
+      ok: function () { var c = self.state.plUi && self.state.plUi.cv; if (!c || !PLU.ev) return; setPl({ cv: null, err: false, msg: plApply(PLU.ev, c.zones.map(function (z) { return { name: z.name, fx: z.fx.map(function (f) { return { id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }; }) }; }), 'Conversion NTOOL · ' + c.file) + (c.nChk ? ' Pense à vérifier les ' + c.nChk + ' étiquettes signalées.' : '') }); },
+      cancel: function () { setPl({ cv: null }); } } : null;
     var plCopy = function (then) { var t = plPrompt(); var done = function (ok) { setPl({ err: !ok, msg: ok ? then : 'Copie impossible ici : recopie la consigne affichée.' , showPrompt: !ok }); };
       try { navigator.clipboard.writeText(t).then(function () { done(true); }, function () { done(false); }); } catch (x) { done(false); } };
     var pl = {
       evs: EPD.events.map(function (e) { var on = PLU.ev === e.id; return { label: e.name, sub: epSub(e), on: on, style: on ? 'border-color: #7CC4FF; background: #7CC4FF1F' : '', pick: function () { setPl({ ev: e.id, msg: '' }); } }; }),
       newEv: function () { self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: null, form: { name: '', place: '', d1: '', d2: '' }, formErr: '' }) }); },
       fileName: plFile ? PLU.fileName + ' · ' + (Math.round(plFile.size / 1e5) / 10).toString().replace('.', ',') + ' Mo' : '', hasFile: !!plFile,
-      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._plFile = f; setPl({ fileName: f.name, msg: '' }); },
-      sendS: plFile && plEv ? '' : 'opacity: 0.4; pointer-events: none',
+      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._plFile = f; setPl({ fileName: f.name, msg: '', cv: null }); },
+      sendS: plFile && plEv ? '' : 'opacity: 0.4; pointer-events: none', convS: plFile && plEv && !PLU.busy ? '' : 'opacity: 0.4; pointer-events: none', convert: plConvert, convLabel: PLU.busy ? 'Lecture en cours…' : 'Convertir dans NTOOL', hasCv: !!cvV, cv: cvV || {},
       send: function () { if (!plFile || !plEv) return; var t = plPrompt();
         var can = false; try { can = !!(navigator.canShare && navigator.canShare({ files: [plFile] })); } catch (x) {}
         if (can) { navigator.share({ files: [plFile], title: 'Plan · ' + plEv.name, text: t }).then(function () { setPl({ err: false, msg: 'Plan envoyé. Dans Claude, envoie le message ; je te rends un fichier .json à importer à l’étape 3.' }); }, function (x) { if (x && x.name === 'AbortError') return; plCopy('Le partage a échoué : la consigne est copiée. Ouvre Claude, joins le plan et colle la consigne.'); }); }
@@ -4086,7 +4117,7 @@ class Component extends DCLogic {
     var AG = s.autreGrp || {};
     var agMk = function (k, tools) { var open = !!AG[k]; return { open: open, sub: tools, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
       toggle: function () { var o = Object.assign({}, self.state.autreGrp || {}); o[k] = !o[k]; self.setState({ autreGrp: o }); } }; };
-    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan par Claude') };
+    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan (NTOOL ou Claude)') };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });
