@@ -506,9 +506,9 @@ input{font-family:'JetBrains Mono',monospace}
     <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan</span><span style="font-size: 13px; color: #9AA1AC">Convertir le PDF ou l’envoyer à Claude</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
-    <sc-if value="{{isPc}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goPlrc}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+    <sc-if value="{{isPc}}" hint-placeholder-val="{{ false }}"><button type="button" disabled aria-disabled="true" title="Pas encore utilisé" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0; opacity: 0.4; pointer-events: none; cursor: default">
     <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M13 9l-3 5h4l-3 5"></path></svg>
-    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Plan → récap <span style="font-size: 11px; font-weight: 700; color: #7CC4FF; border: 1px solid #7CC4FF66; border-radius: 6px; padding: 1px 5px; margin-left: 4px">PC</span></span><span style="font-size: 13px; color: #9AA1AC">Étiquettes projecteurs + multis du récap élec, en une lecture</span></span>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Plan → récap <span style="font-size: 11px; font-weight: 700; color: #7CC4FF; border: 1px solid #7CC4FF66; border-radius: 6px; padding: 1px 5px; margin-left: 4px">PC</span></span><span style="font-size: 13px; color: #9AA1AC">Désactivé pour l’instant</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button></sc-if>
   </div>
@@ -2148,7 +2148,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 21h40';
+var NTOOL_BUILD = '20/12/2026 à 21h43';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
