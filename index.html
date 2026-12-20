@@ -530,6 +530,11 @@ input{font-family:'JetBrains Mono',monospace}
     <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Analyse de plan</span><span style="font-size: 13px; color: #9AA1AC">Convertir le PDF ou l’envoyer à Claude</span></span>
     <span style="color: #7CC4FF; font-size: 20px">›</span>
   </button>
+    <sc-if value="{{isPc}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{goPlrc}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"></path><path d="M13 9l-3 5h4l-3 5"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Plan → récap <span style="font-size: 11px; font-weight: 700; color: #7CC4FF; border: 1px solid #7CC4FF66; border-radius: 6px; padding: 1px 5px; margin-left: 4px">PC</span></span><span style="font-size: 13px; color: #9AA1AC">Étiquettes projecteurs + multis du récap élec, en une lecture</span></span>
+    <span style="color: #7CC4FF; font-size: 20px">›</span>
+  </button></sc-if>
   </div>
   </sc-if>
 </div>
@@ -583,6 +588,66 @@ input{font-family:'JetBrains Mono',monospace}
     <sc-if value="{{pl.hasEv}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{pl.openEv}}" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13.5px; font-weight: 600; flex-shrink: 0">Ouvrir l’événement · {{pl.evCount}}</button></sc-if>
   </section>
   <sc-if value="{{pl.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; {{pl.msgS}}">{{pl.msg}}</div></sc-if>
+</div>
+</sc-if>
+<sc-if value="{{isPlrc}}" hint-placeholder-val="{{ false }}">
+<div class="scroll pcwide" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Un plan de feu PDF donne d’un coup les <b>étiquettes projecteurs</b> de l’événement et les <b>multis du récap élec</b> (LX13-5 = multi LX_13, voie 5). Ajoute ensuite les armoires dans le récap élec pour faire les étiquettes armoires.</div>
+  <div style="{{pcGrid}}">
+  <div style="{{pcCol14}}">
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">1 · ÉVÉNEMENT</span>
+      <sc-for list="{{plr.evs}}" as="re" hint-placeholder-count="2"><button type="button" onClick="{{re.pick}}" style="border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; text-align: left; flex-shrink: 0; {{re.style}}"><span style="font-weight: 600; font-size: 15px">{{re.label}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{re.sub}}</span></button></sc-for>
+      <div style="border-radius: 12px; border: 1px dashed #3A3F48; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px">
+        <span style="font-size: 12px; color: #7CC4FF; font-weight: 600">+ Nouvel événement</span>
+        <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
+          <input type="text" value="{{plr.form.name}}" onChange="{{plr.setF.name}}" placeholder="Nom" aria-label="Nom de l’événement" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 15px; padding: 0 10px; min-width: 0">
+          <input type="text" value="{{plr.form.place}}" onChange="{{plr.setF.place}}" placeholder="Lieu" aria-label="Lieu" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 15px; padding: 0 10px; min-width: 0">
+          <input type="date" value="{{plr.form.d1}}" onChange="{{plr.setF.d1}}" aria-label="Date de début" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 15px; padding: 0 10px; min-width: 0">
+          <input type="date" value="{{plr.form.d2}}" onChange="{{plr.setF.d2}}" aria-label="Date de fin (optionnelle)" style="height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 15px; padding: 0 10px; min-width: 0">
+        </div>
+        <sc-if value="{{plr.formErr}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #FF8A8E">{{plr.formErr}}</span></sc-if>
+        <button type="button" onClick="{{plr.createEv}}" style="height: 40px; border-radius: 10px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 14px; font-weight: 700">Créer l’événement</button>
+      </div>
+    </section>
+    <section style="display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · PLAN DE FEU</span>
+      <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>
+        <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Choisir le plan (PDF)</span><span style="font-size: 13px; color: #9AA1AC">Toutes les pages : zones, ID, adresses, multis, légende</span></span>
+        <input type="file" accept="application/pdf" onChange="{{plr.pickFile}}" aria-label="Choisir le plan" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+      </label>
+      <sc-if value="{{plr.hasFile}}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #3DDC84; overflow-wrap: anywhere">✓ {{plr.fileName}}</span></sc-if>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px">
+        <button type="button" onClick="{{plr.readNtool}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; {{plr.readS}}">Lecture NTOOL</button>
+        <button type="button" onClick="{{plr.readClaude}}" style="height: 50px; border-radius: 12px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700; {{plr.readS}}">Lecture par Claude</button>
+      </div>
+      <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">NTOOL : rapide, hors ligne, pour les plans au format connu. Claude : pour les autres formats (NTOOL sur claude.ai ou installé depuis Claude).</span>
+    </section>
+    <sc-if value="{{plr.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; {{plr.msgS}}">{{plr.msg}}</div></sc-if>
+  </div>
+  <div style="{{pcCol14}}">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · RÉSULTAT ET CRÉATION</span>
+    <sc-if value="{{plr.none}}" hint-placeholder-val="{{ true }}"><div style="border-radius: 14px; border: 1px dashed #3A3F48; padding: 18px; text-align: center; font-size: 14px; color: #9AA1AC; line-height: 1.45">Choisis le plan et lance la lecture : le résultat s’affiche ici avant toute création.</div></sc-if>
+    <sc-if value="{{plr.has}}" hint-placeholder-val="{{ false }}">
+    <div style="border-radius: 14px; border: 1px solid #7CC4FF; background: #7CC4FF0F; padding: 12px; display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #7CC4FF">{{plr.by}} · {{plr.file}}</span>
+      <span style="font-family: 'Barlow Condensed', sans-serif; font-size: 22px; font-weight: 700">{{plr.title}}</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px"><sc-for list="{{plr.zones}}" as="rz" hint-placeholder-count="3"><span style="font-size: 12.5px; border-radius: 8px; padding: 4px 8px; background: #17191D; border: 1px solid #2C3038">{{rz.name}} <b style="color: #7CC4FF">{{rz.n}}</b></span></sc-for></div>
+    </div>
+    <sc-if value="{{plr.hasChk}}" hint-placeholder-val="{{ false }}"><details style="border-radius: 12px; border: 1px solid #FFB02055; background: #FFB02012; padding: 8px 12px"><summary style="cursor: pointer; font-size: 13.5px; font-weight: 600; color: #FFB020">{{plr.chkTitle}}</summary><div style="display: flex; flex-direction: column; gap: 4px; margin-top: 8px"><sc-for list="{{plr.chk}}" as="rc" hint-placeholder-count="2"><div style="display: flex; gap: 10px; font-size: 12.5px"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #FFB020; min-width: 44px">{{rc.id}}</span><span style="display: flex; flex-direction: column"><span>{{rc.info}}</span><span style="color: #FFB020">{{rc.why}}</span></span></div></sc-for></div></details></sc-if>
+    <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC; margin-top: 4px">MODÈLES DU PLAN → BASE NTOOL (PUISSANCE DU RÉCAP ÉLEC)</span>
+    <div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{plr.models}}" as="rm" hint-placeholder-count="3"><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 8px; align-items: center; padding: 6px 10px; border-radius: 10px; background: #17191D; border: 1px solid #2C3038; {{rm.style}}"><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{rm.model}}</span><span style="font-size: 12px; color: #9AA1AC">{{rm.sub}}</span></span><select value="{{rm.v}}" onChange="{{rm.set}}" aria-label="Machine de la base" style="height: 38px; border-radius: 9px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 13.5px; padding: 0 8px; min-width: 0"><sc-for list="{{rm.opts}}" as="ro" hint-placeholder-count="3"><option value="{{ro.v}}">{{ro.label}}</option></sc-for></select></div></sc-for></div>
+    <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 4px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">TYPE DE MULTI</span><sc-for list="{{plr.kinds}}" as="rk" hint-placeholder-count="2"><button type="button" onClick="{{rk.pick}}" style="height: 34px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{rk.style}}">{{rk.label}}</button></sc-for></div>
+    <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 6px"><sc-for list="{{plr.multis}}" as="rx" hint-placeholder-count="4"><div style="border-radius: 10px; background: #17191D; border: 1px solid #2C3038; padding: 6px 10px; display: flex; flex-direction: column"><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; color: #7CC4FF">{{rx.name}}</span><span style="font-size: 12px; color: #9AA1AC">{{rx.sub}}</span></div></sc-for></div>
+    <sc-if value="{{plr.hasWarns}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 4px"><sc-for list="{{plr.warns}}" as="rw" hint-placeholder-count="1"><span style="font-size: 12.5px; color: #FFB020; line-height: 1.4">{{rw.t}}</span></sc-for></div></sc-if>
+    <sc-if value="{{plr.elFull}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px solid #2C3038; background: #17191D; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 13.5px; line-height: 1.4">{{plr.elInfo}}</span><div style="display: flex; gap: 6px"><sc-for list="{{plr.hows}}" as="rh" hint-placeholder-count="2"><button type="button" onClick="{{rh.pick}}" style="height: 36px; padding: 0 12px; border-radius: 9px; font-size: 13px; font-weight: 600; {{rh.style}}">{{rh.label}}</button></sc-for></div></div></sc-if>
+    <button type="button" onClick="{{plr.go}}" style="height: 52px; border-radius: 12px; border: none; background: #3DDC84; color: #0D0E10; font-size: 15.5px; font-weight: 700; {{plr.goS}}">Créer les étiquettes projecteurs et le récap élec</button>
+    <sc-if value="{{plr.goHint}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #9AA1AC">{{plr.goHint}}</span></sc-if>
+    </sc-if>
+    <sc-if value="{{plr.isDone}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px solid #3DDC8455; background: #3DDC8414; padding: 12px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #B8F0CF; line-height: 1.4">✓ {{plr.done}} Étape suivante : ajoute les armoires dans le récap élec, branche les multis, puis « Créer des étiquettes » pour les étiquettes armoires.</span><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px"><button type="button" onClick="{{plr.openEtq}}" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Étiquettes projecteurs</button><button type="button" onClick="{{plr.openEl}}" style="height: 44px; border-radius: 10px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 14px; font-weight: 700">Récap élec →</button></div></div></sc-if>
+  </div>
+  </div>
 </div>
 </sc-if>
 <sc-if value="{{isEtqp}}" hint-placeholder-val="{{ false }}">
@@ -2257,11 +2322,11 @@ function planConvert(pages, pageNums) {
       /* sans Claude : lecture du texte du PDF par le convertisseur NTOOL */
       var cv = await window.__ntoolConvert(file, { pages: nums, progress: opt.progress }).catch(function () { return null; });
       if (cv && cv.n) { var chk = []; cv.zones.forEach(function (z) { z.src = (opt.all ? 'plan ' : 'page ' + nums[0] + ' de ') + base + ' (conversion NTOOL)'; z.fx.forEach(function (f) { if (f.check) chk.push(f.id); }); z.fx = z.fx.map(function (f) { return { id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }; }); });
-        return { ai: true, note: 'Lu par le convertisseur NTOOL (texte du PDF).' + (chk.length ? ' À vérifier : ' + chk.slice(0, 40).join(', ') + (chk.length > 40 ? '…' : '') + '.' : ''), zones: cv.zones }; }
+        return { ai: true, by: 'ntool', note: 'Lu par le convertisseur NTOOL (texte du PDF).' + (chk.length ? ' À vérifier : ' + chk.slice(0, 40).join(', ') + (chk.length > 40 ? '…' : '') + '.' : ''), zones: cv.zones }; }
     }
     if (!sample || !lim || !lim.images) {
       /* sans lecture par Claude : on crée les zones vides, à remplir à la main */
-      return { ai: false, note: 'Lecture automatique disponible dans la version claude.ai de NTOOL : zones créées vides, à compléter à la main.', zones: (isPdf ? nums : [1]).map(function (n) { return { name: isPdf && opt.all ? 'Page ' + n : base, src: srcOf(n), fx: [] }; }) };
+      return { ai: false, by: 'none', note: 'Lecture automatique disponible dans la version claude.ai de NTOOL : zones créées vides, à compléter à la main.', zones: (isPdf ? nums : [1]).map(function (n) { return { name: isPdf && opt.all ? 'Page ' + n : base, src: srcOf(n), fx: [] }; }) };
     }
     var zones = [], fails = [];
     var steps = isPdf ? nums : [0];
@@ -2281,7 +2346,7 @@ function planConvert(pages, pageNums) {
       zones.push({ name: zn || (isPdf && opt.all ? 'Page ' + n : base), src: srcOf(n), fx: fx, ov: !!(res && res.overview) });
     }
     zones = planMerge(zones);
-    return { ai: true, zones: zones, note: fails.length ? 'Page' + (fails.length > 1 ? 's' : '') + ' non lue' + (fails.length > 1 ? 's' : '') + ' : ' + fails.join(', ') + ' (zone créée vide).' : '' };
+    return { ai: true, by: 'claude', zones: zones, note: fails.length ? 'Page' + (fails.length > 1 ? 's' : '') + ' non lue' + (fails.length > 1 ? 's' : '') + ' : ' + fails.join(', ') + ' (zone créée vide).' : '' };
   };
 })();
 </script>
@@ -2928,6 +2993,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '20/12/2026', items: [
+    { t: 'Plan → récap (PC)', d: 'Nouvel outil Autre › Plan en mode PC : un plan PDF lu par NTOOL ou Claude donne les étiquettes projecteurs et les multis du récap élec.' },
     { t: 'Mode PC', d: 'Icône PC sur l’accueil : affichage grand écran avec confirmation ; en 2 colonnes pour DMX (feuille de patch), POWER, RÉSEAU et le récap élec (multis et armoires côte à côte).' }
   ] },
   { date: '19/12/2026', items: [
@@ -2979,7 +3045,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 20h45';
+var NTOOL_BUILD = '20/12/2026 à 20h54';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4457,6 +4523,95 @@ class Component extends DCLogic {
       evCount: plEv ? epCount(plEv) : '', hasEv: !!plEv,
       openEv: function () { if (!plEv) return; self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: plEv.id, form: null, zone: null }) }); }
     };
+    /* Plan → récap (mode PC) : lecture du plan (NTOOL ou Claude) → étiquettes projecteurs + multis du récap élec */
+    var PR = s.plr || {}, setPr = function (o) { self.setState({ plr: Object.assign({}, self.state.plr || {}, o) }); };
+    var prEv = PR.ev ? epFind(EPD, PR.ev) : null, prFile = self._prFile && PR.fileName ? self._prFile : null, prWays = PR.kind === 'soca' ? 6 : 8;
+    var prFidOf = function (f) { for (var i = 0; i < FX_ORDER.length; i++) if (FX[FX_ORDER[i]] === f) return FX_ORDER[i]; return ''; };
+    /* modèle du plan → machine de la base (nom exact, sinon nom contenu, départagé par le nombre de canaux du mode) */
+    var prMatch = function (model, mode) { var f0 = elFx(model, ''); if (f0) return prFidOf(f0); var n = elNorm(model); if (!n || n.length < 3) return '';
+      var ch = parseInt((String(mode || '').match(/(\d+)\s*ch/) || [])[1], 10), best = '', bs = 0;
+      FX_ORDER.forEach(function (k) { var f = FX[k]; if (!f || !f.p) return; var a = elNorm(f.name), b = elNorm(f.brand + f.name), sc = 0;
+        if (a && (n.indexOf(a) >= 0 || a.indexOf(n) >= 0)) sc = Math.min(a.length, n.length);
+        if (b && (n.indexOf(b) >= 0 || b.indexOf(n) >= 0)) sc = Math.max(sc, Math.min(b.length, n.length));
+        if (sc && ch && (f.modes || []).some(function (m) { return m[1] === ch; })) sc += 5;
+        if (sc > bs) { bs = sc; best = k; } });
+      return bs >= 4 ? best : ''; };
+    var prIds = function (ids) { var num = ids.filter(function (x) { return /^\d+$/.test(x); }).map(Number).sort(function (a, b) { return a - b; }), out = [], k = 0;
+      while (k < num.length) { var j = k; while (j + 1 < num.length && num[j + 1] === num[j] + 1) j++; out.push(j > k ? num[k] + '-' + num[j] : String(num[k])); k = j + 1; }
+      return out.concat(ids.filter(function (x) { return !/^\d+$/.test(x); })).join(', '); };
+    var prModels = function (zs) { var M = {}; (zs || []).forEach(function (z) { z.fx.forEach(function (f) { var k = f.model || '(sans modèle)'; var e = M[k] = M[k] || { model: k, mode: f.mode || '', n: 0 }; e.n++; }); }); return Object.keys(M).sort().map(function (k) { return M[k]; }); };
+    /* multis : LX13.5 = multi LX13, voie 5 ; machines regroupées par modèle sur chaque voie */
+    var prMultis = function (st) { var by = {}, noLx = [], over = [], map = st.map || {}, ways = st.kind === 'soca' ? 6 : 8;
+      (st.zones || []).forEach(function (z) { z.fx.forEach(function (f) { var m = /^LX\s*(\d+)\s*[.\-]\s*(\d+)$/i.exec(String(f.power || '').trim()); if (!m) { noLx.push(f.id); return; }
+        var n = +m[1], v = +m[2]; if (v < 1 || v > ways) { over.push(f.id + ' (' + f.power + ')'); return; }
+        var fid = map[f.model || '(sans modèle)'] || '', key = fid || '?' + (f.model || ''), B = by[n] = by[n] || {}, V = B[v] = B[v] || {};
+        var it = V[key] = V[key] || { t: fid ? FX[fid].brand + ' ' + FX[fid].name : (f.model || 'Machine'), q: 0, ids: [], fid: fid }; it.q++; it.ids.push(String(f.id)); }); });
+      var list = Object.keys(by).map(Number).sort(function (a, b) { return a - b; }).map(function (n) { var W = 0, nb = 0, unk = 0;
+        var prises = []; for (var v = 1; v <= ways; v++) { var V = by[n][v];
+          if (!V) { prises.push(Object.assign(elPrise(), { unused: true, ok: true })); continue; }
+          prises.push(Object.assign(elPrise(), { ok: true, items: Object.keys(V).map(function (k) { var it = V[k]; nb += it.q; if (it.fid && FX[it.fid].p) W += it.q * FX[it.fid].p; else unk += it.q; return { t: it.t, q: String(it.q), ids: prIds(it.ids), w: '', fid: it.fid }; }) })); }
+        return { n: n, W: W, nb: nb, unk: unk, voies: Object.keys(by[n]).length, multi: { id: elUid(), name: '', base: 'Multi', lxp: 'LX', lxn: String(n), kind: st.kind === 'soca' ? 'soca' : 'h8', np: ways, cab: '', out: 0, prises: prises } }; });
+      return { list: list, noLx: noLx, over: over }; };
+    var prDone = function (r, by, fname) { var zs = r.zones.filter(function (z) { return z.fx.length; }), map = {};
+      prModels(zs).forEach(function (m) { map[m.model] = prMatch(m.model, m.mode); });
+      var chk = []; zs.forEach(function (z) { z.fx.forEach(function (f) { if (f.check) chk.push({ id: f.id, info: (f.model || 'Modèle ?') + ' · DMX ' + f.dmx + ' · ' + f.power + ' · ' + z.name, why: f.why || '' }); }); });
+      setPr({ busy: false, err: false, msg: '', by: by, file: fname, zones: zs, map: map, chk: chk, done: '' }); };
+    var prRead = function (useClaude) { if (!prFile || PR.busy) return; var f = prFile;
+      if (!(/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name))) { setPr({ err: true, msg: 'Choisis un plan en PDF.' }); return; }
+      var prog = function (i, n) { setPr({ msg: (useClaude ? 'Lecture par Claude' : 'Lecture NTOOL') + ' : page ' + i + ' / ' + n + '…' }); };
+      if (useClaude) { if (!(window.claude && window.claude.use) || !window.__ntoolPlan) { setPr({ err: true, msg: 'La lecture par Claude marche dans NTOOL sur claude.ai (ou installé depuis Claude). Ici, utilise la lecture NTOOL.' }); return; }
+        setPr({ busy: true, err: false, zones: null, msg: 'Lecture par Claude…' });
+        window.__ntoolPlan(f, { all: true, progress: prog }).then(function (r) { if (r.by !== 'claude') { setPr({ busy: false, err: true, msg: 'Claude n’est pas disponible ici (autorisation refusée ou limite atteinte). Utilise la lecture NTOOL.' }); return; }
+          if (!r.zones.some(function (z) { return z.fx.length; })) { setPr({ busy: false, err: true, msg: 'Claude n’a trouvé aucune étiquette de projecteur sur ce plan.' + (r.note ? ' ' + r.note : '') }); return; }
+          prDone(r, 'claude', f.name); if (r.note) setPr({ msg: r.note }); }, function (x) { setPr({ busy: false, err: true, msg: (x && x.message) || 'Lecture impossible.' }); });
+        return; }
+      if (!window.__ntoolConvert) { setPr({ err: true, msg: 'Lecteur de plan indisponible.' }); return; }
+      setPr({ busy: true, err: false, zones: null, msg: 'Lecture NTOOL…' });
+      window.__ntoolConvert(f, { progress: prog }).then(function (r) { if (!r.n) { setPr({ busy: false, err: true, msg: 'NTOOL ne reconnaît pas les étiquettes de ce plan (autre format, ou textes vectorisés). Essaie la lecture par Claude.' }); return; } prDone(r, 'ntool', f.name); },
+        function (x) { setPr({ busy: false, err: true, msg: (x && x.message) || 'Lecture impossible.' }); }); };
+    var prRes = PR.zones ? prMultis(PR) : null, prElCur = s.elec || elBlank(), prElFull = !!((prElCur.multis || []).length || (prElCur.cabs || []).length);
+    var prFxOpts = [{ v: '', label: 'Pas dans la base (puissance à saisir)' }].concat(FX_ORDER.filter(function (k) { return FX[k] && FX[k].p; }).map(function (k) { return { v: k, label: FX[k].brand + ' ' + FX[k].name + ' · ' + FX[k].p + ' W' }; }));
+    var plr = {
+      evs: EPD.events.map(function (e) { var on = PR.ev === e.id; return { label: e.name, sub: epSub(e) + ' · ' + epCount(e), style: on ? 'border-color: #7CC4FF; background: #7CC4FF1F' : '', pick: function () { setPr({ ev: e.id, done: '' }); } }; }),
+      noEv: !EPD.events.length, form: PR.form || { name: '', place: '', d1: '', d2: '' }, formErr: PR.formErr || '',
+      setF: ['name', 'place', 'd1', 'd2'].reduce(function (o, k) { o[k] = function (e) { var f = Object.assign({}, (self.state.plr || {}).form || {}); f[k] = e.target.value; setPr({ form: f, formErr: '' }); }; return o; }, {}),
+      createEv: function () { var f = (self.state.plr || {}).form || {}, nm = String(f.name || '').trim(), pl = String(f.place || '').trim();
+        if (!nm || !pl || !f.d1) { setPr({ formErr: 'Nom, lieu et date de début sont obligatoires.' }); return; }
+        if (f.d2 && f.d2 < f.d1) { setPr({ formErr: 'La date de fin est avant la date de début.' }); return; }
+        var id = 'e' + Date.now().toString(36); epPut(function (d) { d.events.push({ id: id, zones: [], exp: {}, name: nm, place: pl, d1: f.d1, d2: f.d2 && f.d2 !== f.d1 ? f.d2 : '', at: Date.now() }); });
+        setPr({ ev: id, form: { name: '', place: '', d1: '', d2: '' }, formErr: '' }); },
+      fileName: prFile ? PR.fileName + ' · ' + (Math.round(prFile.size / 1e5) / 10).toString().replace('.', ',') + ' Mo' : '', hasFile: !!prFile,
+      pickFile: function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (!f) return; self._prFile = f; setPr({ fileName: f.name, zones: null, msg: '', done: '' }); },
+      readS: prFile && !PR.busy ? '' : 'opacity: 0.4; pointer-events: none', readNtool: function () { prRead(false); }, readClaude: function () { prRead(true); },
+      msg: PR.msg || '', msgS: PR.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #7CC4FF12; border: 1px solid #7CC4FF44; color: #C5E4FF',
+      has: !!prRes, none: !prRes,
+      by: PR.by === 'claude' ? 'Lu par Claude' : 'Lu par NTOOL', file: PR.file || '',
+      title: prRes ? (function () { var n = 0; PR.zones.forEach(function (z) { n += z.fx.length; }); return n + ' machine' + (n > 1 ? 's' : '') + ' · ' + PR.zones.length + ' zone' + (PR.zones.length > 1 ? 's' : '') + ' · ' + prRes.list.length + ' multi' + (prRes.list.length > 1 ? 's' : ''); })() : '',
+      zones: (PR.zones || []).map(function (z) { return { name: z.name, n: String(z.fx.length) }; }),
+      models: PR.zones ? prModels(PR.zones).map(function (m) { var fid = (PR.map || {})[m.model] || ''; return { model: m.model, sub: m.n + ' machine' + (m.n > 1 ? 's' : '') + (m.mode ? ' · ' + m.mode : ''), v: fid, opts: prFxOpts, warn: !fid, style: fid ? '' : 'border-color: #FFB020',
+        set: function (e) { var mp = Object.assign({}, (self.state.plr || {}).map || {}); mp[m.model] = e.target.value; setPr({ map: mp }); } }; }) : [],
+      kinds: [['h8', 'Harting 8'], ['soca', 'Socapex 6']].map(function (k) { var on = (PR.kind || 'h8') === k[0]; return { label: k[1], style: chipStyle(on), pick: function () { setPr({ kind: k[0] }); } }; }),
+      multis: prRes ? prRes.list.map(function (x) { return { name: 'LX_' + x.n, sub: x.voies + ' voie' + (x.voies > 1 ? 's' : '') + ' · ' + x.nb + ' machine' + (x.nb > 1 ? 's' : '') + (x.W ? ' · ' + (Math.round(x.W / 100) / 10).toString().replace('.', ',') + ' kW' : '') + (x.unk ? ' · ' + x.unk + ' sans puissance' : '') }; }) : [],
+      warns: prRes ? [prRes.noLx.length ? 'Sans multi lisible (pas mises dans le récap élec) : ' + prRes.noLx.slice(0, 30).join(', ') + (prRes.noLx.length > 30 ? '…' : '') : '', prRes.over.length ? 'Voie au-delà de ' + prWays + ' (pas mises dans le récap élec) : ' + prRes.over.slice(0, 20).join(', ') + (prRes.over.length > 20 ? '…' : '') : ''].filter(Boolean).map(function (t) { return { t: t }; }) : [],
+      hasWarns: !!(prRes && (prRes.noLx.length || prRes.over.length)),
+      chk: PR.chk || [], hasChk: !!(PR.chk && PR.chk.length), chkTitle: PR.chk && PR.chk.length ? PR.chk.length + ' étiquette' + (PR.chk.length > 1 ? 's' : '') + ' à vérifier sur le plan' : '',
+      elFull: prElFull, elInfo: prElFull ? 'Le récap élec ouvert (' + ((prElCur.event && prElCur.event.name) || 'sans nom') + ') contient déjà ' + prElCur.multis.length + ' multi' + (prElCur.multis.length > 1 ? 's' : '') + ' / ligne' + (prElCur.multis.length > 1 ? 's' : '') + (prElCur.cabs.length ? ' et ' + prElCur.cabs.length + ' armoire' + (prElCur.cabs.length > 1 ? 's' : '') : '') + '.' : '',
+      hows: [['replace', 'Le remplacer'], ['add', 'Ajouter les multis']].map(function (k) { var on = PR.how === k[0]; return { label: k[1], style: chipStyle(on), pick: function () { setPr({ how: k[0] }); } }; }),
+      goS: prRes && prEv && (!prElFull || PR.how) ? '' : 'opacity: 0.4; pointer-events: none',
+      goHint: !prEv ? 'Choisis ou crée l’événement (colonne de gauche).' : (prElFull && !PR.how ? 'Indique quoi faire du récap élec ouvert.' : ''),
+      go: function () { var st = self.state.plr || {}; if (!st.zones || !prEv) return; var R2 = prMultis(st), evName = prEv.name;
+        epPut(function (d) { var ev = epFind(d, prEv.id); if (!ev) return; st.zones.forEach(function (z) { var fx = z.fx.map(function (f) { return { id: f.id, model: f.model, mode: f.mode, dmx: f.dmx, power: f.power }; }), old = ev.zones.filter(function (x) { return x.name.trim().toLowerCase() === z.name.trim().toLowerCase(); })[0];
+          if (old) { old.fx = fx; old.src = 'Plan → récap · ' + st.file; } else ev.zones.push({ id: 'z' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), name: z.name, src: 'Plan → récap · ' + st.file, fx: fx }); }); ev.at = Date.now(); });
+        var cur = self.state.elec || elBlank(), n2 = st.how === 'replace' || !((cur.multis || []).length || (cur.cabs || []).length) ? elBlank() : JSON.parse(JSON.stringify(cur));
+        if (!n2.event || !n2.event.name) n2.event = { name: evName };
+        n2.multis = n2.multis.concat(R2.list.map(function (x) { return x.multi; })); elStore(n2);
+        var nFx = 0; st.zones.forEach(function (z) { nFx += z.fx.length; });
+        self.setState({ elec: n2, elTab: 'multi', elOpen: null, elMsg: R2.list.length + ' multi' + (R2.list.length > 1 ? 's' : '') + ' créé' + (R2.list.length > 1 ? 's' : '') + ' depuis le plan « ' + st.file + ' ». Ajoute les armoires, branche les multis, puis « Créer des étiquettes » pour les étiquettes armoires.',
+          plr: Object.assign({}, st, { how: null, done: nFx + ' étiquettes projecteurs dans « ' + evName + ' » et ' + R2.list.length + ' multis dans le récap élec.' }) }); },
+      done: PR.done || '', isDone: !!PR.done,
+      openEtq: function () { self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: PR.ev, form: null, zone: null }) }); },
+      openEl: function () { self.setState({ screen: 'elr', elTab: 'multi' }); }
+    };
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
     var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT, dpV = DP.v || 230;
     var dpNum = function (t) { var v = parseFloat(String(t || '').replace(',', '.')); return isNaN(v) || v < 0 ? 0 : v; };
@@ -5148,7 +5303,7 @@ class Component extends DCLogic {
     var AG = s.autreGrp || {};
     var agMk = function (k, tools) { var open = !!AG[k]; return { open: open, sub: tools, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
       toggle: function () { var o = Object.assign({}, self.state.autreGrp || {}); o[k] = !o[k]; self.setState({ autreGrp: o }); } }; };
-    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', 'Analyse de plan (NTOOL ou Claude)') };
+    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', isPc ? 'Analyse de plan · Plan → récap' : 'Analyse de plan (NTOOL ou Claude)') };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });
@@ -5180,8 +5335,8 @@ class Component extends DCLogic {
       extra: okOh && V.I !== null ? (V.I <= 16 ? 'Tient sur une ligne 16 A' + (V.I > 16 * s.marge / 100 ? ', mais au-delà de ta marge de ' + s.marge + ' %.' : '.') : (V.I <= 32 ? 'Dépasse 16 A : il faut du 32 A.' : (V.I <= 63 ? 'Dépasse 32 A : il faut du 63 A.' : 'Dépasse 63 A.'))) + (tri ? ' (courant par phase)' : '') : '',
       memo: tri ? 'P = √3 × U × I × cos φ\nI = P / (√3 × U × cos φ)\nS = √3 × U × I' : 'U = R × I    I = U / R    R = U / I\nP = U × I × cos φ\nP = R × I²   P = U² / R  (cos φ = 1)'
     };
-    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', plan: 'PLAN', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
-    var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
+    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', plan: 'PLAN', plrc: 'PLAN → RÉCAP', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
+    var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'plrc', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
     var showReset = s.screen === 'power' || s.screen === 'net' || s.screen === 'elr' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
       isPc: modeV.isPc, isMob: modeV.isMob, appS: modeV.appS, homeS: modeV.homeS, tilesS: modeV.tilesS, modeBtnLabel: modeV.modeBtnLabel, modeBtnAria: modeV.modeBtnAria, modeAskOpen: modeV.modeAskOpen, mode: modeV, pcGrid: modeV.pcGrid, pcGridOv: modeV.pcGridOv, pcCol12: modeV.pcCol12, pcCol14: modeV.pcCol14, pcCol18: modeV.pcCol18, dmxWide: isPc && s.dmxTab !== 'quick' ? 'pcwide' : '',
@@ -5193,6 +5348,7 @@ class Component extends DCLogic {
       isHex: s.screen === 'hex', goHex: set({ screen: 'hex' }), hx: hx,
       isEtqp: s.screen === 'etqp', goEtqp: set({ screen: 'etqp' }), ep: ep,
       isPlan: s.screen === 'plan', goPlan: set({ screen: 'plan' }), pl: pl,
+      isPlrc: s.screen === 'plrc', goPlrc: set({ screen: 'plrc' }), plr: plr,
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
       isVd: s.screen === 'vd', goVd: set({ screen: 'vd' }), vd: vd,
       isBeam: s.screen === 'beam', goBeam: set({ screen: 'beam' }), bm: bm,
