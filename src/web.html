@@ -10,8 +10,11 @@ body{background:var(--bg);color:var(--fg);margin:0;display:flex;justify-content:
 #root{width:100%;max-width:480px;height:100%;position:relative}
 /* mode PC : app élargie, contenu des outils centré, fenêtres au centre */
 body.pc #root{max-width:1280px}
-body.pc .scroll{padding-left:max(16px,calc(50% - 440px)) !important;padding-right:max(16px,calc(50% - 440px)) !important}
-body.pc .app>div[style*="inset: 0"]>div{align-self:center;width:100%;max-width:640px;box-sizing:border-box}
+body.pc .app>.scroll{padding-left:max(16px,calc(50% - 440px)) !important;padding-right:max(16px,calc(50% - 440px)) !important}
+body.pc .app>.scroll.pcwide{padding-left:max(20px,calc(50% - 620px)) !important;padding-right:max(20px,calc(50% - 620px)) !important}
+body.pc .app>div[style*="inset: 0"]:not(.a4wrap){justify-content:center !important}
+body.pc .app>div[style*="inset: 0"]:not(.a4wrap)>div{align-self:center;width:100%;max-width:640px;box-sizing:border-box;border-radius:22px !important}
+body.pc .a4wrap .a4sheet{width:186mm;max-width:100%;margin:0 auto;box-sizing:border-box}
 .app{width:100% !important;height:100% !important}
 
 body{margin:0;background:#0D0E10}
@@ -106,7 +109,8 @@ input{font-family:'JetBrains Mono',monospace}
 </sc-if>
 
 <sc-if value="{{isPower}}" hint-placeholder-val="{{ false }}">
-<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 18px">
+<div class="scroll pcwide" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 18px">
+<div style="{{pcGrid}}"><div style="{{pcCol18}}">
 
   <div style="border-radius: 16px; padding: 14px 16px; border: 1.5px solid {{pw.vColor}}; background: {{pw.vBg}}; display: flex; flex-direction: column; gap: 4px">
     <div style="display: flex; align-items: center; gap: 10px"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 24px; color: {{pw.vColor}}">{{pw.vWord}}</span><span style="font-size: 15px; font-weight: 600">{{pw.vTitle}}</span></div>
@@ -164,6 +168,7 @@ input{font-family:'JetBrains Mono',monospace}
     </sc-if>
   </section>
 
+</div><div style="{{pcCol18}}">
   <section style="display: flex; flex-direction: column; gap: 8px">
     <div style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">DISTRIBUTION</div>
     <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px">
@@ -220,12 +225,13 @@ input{font-family:'JetBrains Mono',monospace}
     <div style="font-size: 12px; color: #9AA1AC; line-height: 1.4">Calcul : I = P / (230 V × cos φ). Valeurs constructeur ; cos φ non publié : 0,85 par défaut, signalé « estimé ».</div>
   </section>
   <sc-if value="{{pw.canElec}}" hint-placeholder-val="{{ true }}"><button type="button" onClick="{{pw.toElec}}" style="height: 50px; border-radius: 14px; border: 1px solid #7CC4FF; background: #7CC4FF1F; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0">Créer un récap élec →</button></sc-if>
+</div></div>
 </div>
 </sc-if>
 
 
 <sc-if value="{{isDmx}}" hint-placeholder-val="{{ false }}">
-<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 18px">
+<div class="scroll {{dmxWide}}" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 18px">
   <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #17191D; border-radius: 14px; padding: 4px">
     <button type="button" onClick="{{tabQuick}}" aria-pressed="{{dx.quickOn}}" style="height: 44px; border-radius: 11px; border: none; font-size: 15px; font-weight: 600; {{dx.quickStyle}}">Rapide</button>
     <button type="button" onClick="{{tabPatch}}" aria-pressed="{{dx.patchOn}}" style="height: 44px; border-radius: 11px; border: none; font-size: 15px; font-weight: 600; {{dx.patchStyle}}">Feuille de patch</button>
@@ -265,7 +271,7 @@ input{font-family:'JetBrains Mono',monospace}
   </sc-if>
 
   <sc-if value="{{dx.patchOn}}" hint-placeholder-val="{{ true }}">
-  <div style="display: flex; flex-direction: column; gap: 14px">
+  <div style="display: flex; flex-direction: column; gap: 14px; {{pcGridOv}}"><div style="{{pcCol14}}">
   <section style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
     <div style="display: flex; align-items: center; gap: 10px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ÉVÉNEMENT</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1">{{ev.name}}</span><span style="font-size: 13px; color: #C5CAD2">{{ev.line}}</span></div>
@@ -315,6 +321,7 @@ input{font-family:'JetBrains Mono',monospace}
       Chaque groupe démarre sur une adresse ronde (x1)
     </button>
 
+    </div><div style="{{pcCol14}}">
     <div style="display: flex; justify-content: space-between; align-items: baseline"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">PATCH</span><span style="font-size: 12px; color: #9AA1AC">{{dx.patchSummary}}</span></div>
     <div style="border-radius: 14px; border: 1px solid #2C3038; overflow: hidden; font-size: 13px">
       <div style="display: grid; grid-template-columns: 44px minmax(0, 1fr) 40px 30px 76px; gap: 6px; padding: 8px 12px; background: #20232A; font-size: 11px; font-weight: 600; letter-spacing: 0.5px; color: #9AA1AC"><span>ID</span><span>MACHINE</span><span>CH</span><span>U</span><span style="text-align: right">ADRESSE</span></div>
@@ -333,6 +340,7 @@ input{font-family:'JetBrains Mono',monospace}
       <button type="button" onClick="{{patchCsv}}" style="height: 48px; border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; font-weight: 600">Exporter CSV</button>
     </div>
     <span style="font-size: 12.5px; color: #FFC75A">{{printMsgTxt}}</span>
+    </div>
   </div>
   </sc-if>
 </div>
@@ -967,7 +975,7 @@ input{font-family:'JetBrains Mono',monospace}
 </div>
 </sc-if>
 <sc-if value="{{isElr}}" hint-placeholder-val="{{ false }}">
-<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 12px">
+<div class="scroll pcwide" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 12px">
   <div style="border-radius: 14px; border: 1px solid #2C3038; background: #121418; padding: 12px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
   <span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: #EEF0F3">ÉVÉNEMENT</span>
   <div style="display: flex; flex-direction: column; gap: 4px"><input type="text" value="{{el.evName}}" onChange="{{el.setEv}}" placeholder="Nom de l’événement" aria-label="Nom de l’événement" style="height: 42px; border-radius: 10px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; font-family: 'Barlow', sans-serif; font-size: 16px; padding: 0 10px; box-sizing: border-box; min-width: 0; width: 100%"><span style="font-size: 11.5px; color: #6B727D">{{el.evSaved}}</span></div>
@@ -981,7 +989,8 @@ input{font-family:'JetBrains Mono',monospace}
   </sc-if>
   </div>
   <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; flex-shrink: 0"><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 17px; letter-spacing: 1px; color: #EEF0F3">RÉCAP</span>
-  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 4px; border-radius: 12px; background: #17191D; border: 1px solid #2C3038"><sc-for list="{{el.tabs}}" as="et" hint-placeholder-count="2"><button type="button" onClick="{{et.pick}}" aria-pressed="{{et.on}}" style="height: 40px; border-radius: 9px; border: none; font-size: 14.5px; font-weight: 700; {{et.style}}">{{et.label}}</button></sc-for></div></div>
+  <sc-if value="{{isMob}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; padding: 4px; border-radius: 12px; background: #17191D; border: 1px solid #2C3038"><sc-for list="{{el.tabs}}" as="et" hint-placeholder-count="2"><button type="button" onClick="{{et.pick}}" aria-pressed="{{et.on}}" style="height: 40px; border-radius: 9px; border: none; font-size: 14.5px; font-weight: 700; {{et.style}}">{{et.label}}</button></sc-for></div></sc-if></div>
+  <div style="{{pcGrid}}"><div style="{{pcCol12}}">
   <sc-if value="{{el.isMulti}}" hint-placeholder-val="{{ true }}">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">MULTIS DE L’ÉVÉNEMENT</span>
     <sc-if value="{{el.noMulti}}" hint-placeholder-val="{{ false }}"><div style="border: 1px dashed #3A3F48; border-radius: 12px; padding: 16px; text-align: center; color: #9AA1AC; font-size: 14px; line-height: 1.4">Aucun boîtier multipaire. Ajoute ton premier multi, puis indique ce qui est branché sur chaque prise.</div></sc-if>
@@ -1043,6 +1052,7 @@ input{font-family:'JetBrains Mono',monospace}
     <sc-if value="{{el.canGroup}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{el.openGrp}}" style="height: 48px; border-radius: 14px; border: 1px solid #7CC4FF; background: #7CC4FF14; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0">Grouper des PC (multi hybride ou PC solo)</button></sc-if>
     <button type="button" onClick="{{el.importPower}}" style="min-height: 48px; border-radius: 14px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; font-size: 14.5px; font-weight: 600; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px"><span>⚡ Importer le kit Power</span><span style="font-size: 11.5px; color: #9AA1AC; font-weight: 500">{{el.powerInfo}}</span></button>
   </sc-if>
+  </div><div style="{{pcCol12}}">
   <sc-if value="{{el.isCab}}" hint-placeholder-val="{{ false }}">
     <div style="border-radius: 14px; border: 1px solid #2C3038; background: #121418; padding: 12px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
     <span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">AJOUTER UNE ARMOIRE</span>
@@ -1100,6 +1110,7 @@ input{font-family:'JetBrains Mono',monospace}
       </div>
     </sc-for>
   </sc-if>
+  </div></div>
   <sc-if value="{{el.hasWarn}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; background: #FF5A5F14; border: 1px solid #FF5A5F55; padding: 10px 12px; font-size: 13px; color: #FF8A8E; line-height: 1.45; white-space: pre-line">{{el.warn}}</div></sc-if>
   <button type="button" onClick="{{el.exportPdf}}" style="height: 50px; border-radius: 14px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 16px; font-weight: 700; flex-shrink: 0">Exporter le récap PDF</button>
   <button type="button" onClick="{{el.openEtq}}" style="height: 48px; border-radius: 14px; border: 1px solid #7CC4FF; background: transparent; color: #7CC4FF; font-size: 15px; font-weight: 700; flex-shrink: 0">Créer des étiquettes</button>
@@ -1336,7 +1347,8 @@ input{font-family:'JetBrains Mono',monospace}
 
 
 <sc-if value="{{isNet}}" hint-placeholder-val="{{ false }}">
-<div class="scroll" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+<div class="scroll pcwide" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+<div style="{{pcGrid}}"><div style="{{pcCol14}}">
   <section style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; flex-shrink: 0">
     <div style="display: flex; align-items: center; gap: 10px">
       <div style="flex-grow: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">ÉVÉNEMENT</span><span style="font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: 22px; line-height: 1.1">{{ev.name}}</span><span style="font-size: 13px; color: #C5CAD2">{{ev.line}}</span></div>
@@ -1372,6 +1384,7 @@ input{font-family:'JetBrains Mono',monospace}
     <button type="button" onClick="{{nt.add}}" style="height: 50px; border-radius: 14px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700">{{nt.addLabel}}</button>
     <button type="button" onClick="{{nt.openPrint}}" style="height: 50px; padding: 0 14px; border-radius: 14px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; font-size: 14px; font-weight: 600; display: flex; align-items: center; gap: 6px"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9V3h12v6"></path><rect x="3" y="9" width="18" height="8" rx="2"></rect><path d="M6 14h12v7H6z"></path></svg>PDF A4</button>
   </div>
+</div><div style="{{pcCol14}}">
   <sc-if value="{{nt.empty}}" hint-placeholder-val="{{ false }}">
     <div style="border-radius: 14px; border: 1px dashed #3A3F48; padding: 18px; text-align: center; font-size: 14px; color: #9AA1AC">Aucun appareil dans cette zone.</div>
   </sc-if>
@@ -1417,6 +1430,7 @@ input{font-family:'JetBrains Mono',monospace}
     </sc-for>
   </section>
   </sc-if>
+</div></div>
 </div>
 </sc-if>
 
@@ -2899,7 +2913,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '20/12/2026', items: [
-    { t: 'Mode PC', d: 'Icône PC sur l’accueil : affichage grand écran (app élargie, outils centrés), avec confirmation à chaque changement de mode.' }
+    { t: 'Mode PC', d: 'Icône PC sur l’accueil : affichage grand écran avec confirmation ; en 2 colonnes pour DMX (feuille de patch), POWER, RÉSEAU et le récap élec (multis et armoires côte à côte).' }
   ] },
   { date: '19/12/2026', items: [
     { t: 'Plan · analyse de plan', d: 'Nouvel outil (Autre › Plan) : conversion du plan PDF en étiquettes directement dans NTOOL (avec relecture), ou envoi à Claude ; suppression d’événement avec double confirmation.' },
@@ -2950,7 +2964,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 20h28';
+var NTOOL_BUILD = '20/12/2026 à 20h45';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3485,6 +3499,9 @@ class Component extends DCLogic {
       modeAskTitle: isPc ? 'Repasser en mode téléphone ?' : 'Passer en mode PC ?',
       modeAskTxt: isPc ? 'NTOOL reprend l’affichage téléphone (une colonne) et les outils du mode téléphone.' : 'NTOOL passe en affichage grand écran (app élargie, outils centrés) avec les outils du mode PC. Tu peux revenir au mode téléphone avec la même icône.',
       modeAskOk: isPc ? 'Oui, mode téléphone' : 'Oui, mode PC',
+      pcGrid: isPc ? 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start' : 'display: contents',
+      pcGridOv: isPc ? 'display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start' : '',
+      pcCol12: isPc ? 'display: flex; flex-direction: column; gap: 12px; min-width: 0' : 'display: contents', pcCol14: isPc ? 'display: flex; flex-direction: column; gap: 14px; min-width: 0' : 'display: contents', pcCol18: isPc ? 'display: flex; flex-direction: column; gap: 18px; min-width: 0' : 'display: contents',
       modeOk: function () { modeStore(modeTo); self.setState({ uiMode: modeTo, modeAsk: false }); }, modeCancel: function () { self.setState({ modeAsk: false }); } };
 
     /* ---------- POWER ---------- */
@@ -5009,7 +5026,7 @@ class Component extends DCLogic {
           delLabel: s.elConfirm === 'x' + x.id ? 'Sûr ?' : '×',
           del: function () { if (s.elConfirm !== 'x' + x.id) { self.setState({ elConfirm: 'x' + x.id }); return; } elListStore(ELEV_KEY, elListLoad(ELEV_KEY).filter(function (y) { return y.id !== x.id; })); if (cur) { var n2 = JSON.parse(JSON.stringify(EL)); n2.evId = null; setEl(n2); } else self.setState({ elConfirm: null }); } }; }),
       tabs: [['multi', 'Multis (' + (EL.multis.length - elNPc) + ')' + (elNPc ? ' · PC16 (' + elNPc + ')' : '')], ['cab', 'Armoires (' + EL.cabs.length + ')']].map(function (x) { var on = elTab === x[0]; return { label: x[1], on: on, style: on ? 'background: #7CC4FF; color: #0D0E10' : 'background: transparent; color: #9AA1AC', pick: function () { self.setState({ elTab: x[0], elConfirm: null }); } }; }),
-      isMulti: elTab === 'multi', isCab: elTab === 'cab', multis: elMultis, cabs: elCabs, noMulti: !EL.multis.length, noCab: !EL.cabs.length,
+      isMulti: elTab === 'multi' || isPc, isCab: elTab === 'cab' || isPc, multis: elMultis, cabs: elCabs, noMulti: !EL.multis.length, noCab: !EL.cabs.length,
       canGroup: elNPc >= 2, openGrp: function () { self.setState({ elGrp: { mode: 'new', sel: [], name: '', kind: 'hyb', cab: '', start: -1 } }); },
       grpOpen: !!G, grp: elGrpV,
       addPc: function () { var nid = elUid(); elUpd(function (n2) { var k = n2.multis.filter(function (x) { return x.kind === 'pc16'; }).length + 1; n2.multis.push({ id: nid, name: 'PC16 ' + k, base: 'PC16 ' + k, lxp: 'LX', lxn: '', kind: 'pc16', np: 1, cab: '', out: 0, svc: null, prises: [elPrise()] }); }, { elOpen: nid, elConfirm: null }); },
@@ -5152,7 +5169,7 @@ class Component extends DCLogic {
     var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
     var showReset = s.screen === 'power' || s.screen === 'net' || s.screen === 'elr' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
-      isPc: modeV.isPc, isMob: modeV.isMob, appS: modeV.appS, homeS: modeV.homeS, tilesS: modeV.tilesS, modeBtnLabel: modeV.modeBtnLabel, modeBtnAria: modeV.modeBtnAria, modeAskOpen: modeV.modeAskOpen, mode: modeV,
+      isPc: modeV.isPc, isMob: modeV.isMob, appS: modeV.appS, homeS: modeV.homeS, tilesS: modeV.tilesS, modeBtnLabel: modeV.modeBtnLabel, modeBtnAria: modeV.modeBtnAria, modeAskOpen: modeV.modeAskOpen, mode: modeV, pcGrid: modeV.pcGrid, pcGridOv: modeV.pcGridOv, pcCol12: modeV.pcCol12, pcCol14: modeV.pcCol14, pcCol18: modeV.pcCol18, dmxWide: isPc && s.dmxTab !== 'quick' ? 'pcwide' : '',
       isHome: s.screen === 'home', isTool: s.screen !== 'home', isPower: s.screen === 'power', isDmx: s.screen === 'dmx', isRigg: s.screen === 'rigg', isAutre: s.screen === 'autre', isBase: s.screen === 'base',
       toolTitle: titles[s.screen] || '', backLabel: s.screen === 'base' ? 'Projecteurs' : (sub ? 'Autre' : 'Accueil'),
       goBack: set({ screen: s.screen === 'base' ? 'bdd' : (sub ? 'autre' : 'home'), picker: null, edit: null, netEdit: null, swEdit: null, netPrint: false, patchPrint: false, printMsg: '', netConfirm: false }),
