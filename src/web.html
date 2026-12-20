@@ -552,6 +552,7 @@ input{font-family:'JetBrains Mono',monospace}
 
   <section style="display: flex; flex-direction: column; gap: 8px">
     <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">2 · LIRE LE PLAN</span>
+    <sc-if value="{{pl.noEvSel}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #FFB020; line-height: 1.4">Choisis d’abord l’événement (étape 1, en haut) : les boutons sont grisés tant qu’aucun événement n’est sélectionné.</span></sc-if>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M7 3h7l5 5v13H7z"></path><path d="M14 3v5h5"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-weight: 600; font-size: 16px">Choisir le plan</span><span style="font-size: 13px; color: #9AA1AC; overflow-wrap: anywhere">PDF complet ou une page (PDF, PNG, JPG)</span></span>
@@ -579,6 +580,7 @@ input{font-family:'JetBrains Mono',monospace}
 
   <section style="display: flex; flex-direction: column; gap: 8px">
     <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">3 · IMPORTER LE FICHIER RENVOYÉ PAR CLAUDE</span>
+    <sc-if value="{{pl.noEvSel}}" hint-placeholder-val="{{ false }}"><span style="font-size: 12.5px; color: #FFB020; line-height: 1.4">Choisis d’abord l’événement (étape 1, en haut) : les boutons sont grisés tant qu’aucun événement n’est sélectionné.</span></sc-if>
     <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer; {{pl.importS}}">
       <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
       <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer les étiquettes (.json)</span><span style="font-size: 13px; color: #9AA1AC">Une zone du même nom est mise à jour, les autres sont ajoutées</span></span>
@@ -3079,7 +3081,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 21h15';
+var NTOOL_BUILD = '20/12/2026 à 21h33';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4554,7 +4556,7 @@ class Component extends DCLogic {
       prompt: plPrompt(), showPrompt: !!PLU.showPrompt, togglePrompt: function () { setPl({ showPrompt: !self.state.plUi || !self.state.plUi.showPrompt }); },
       importS: plEv ? '' : 'opacity: 0.4; pointer-events: none', importJson: plImport,
       msg: PLU.msg || '', msgS: PLU.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #3DDC8414; border: 1px solid #3DDC8455; color: #B8F0CF',
-      evCount: plEv ? epCount(plEv) : '', hasEv: !!plEv,
+      evCount: plEv ? epCount(plEv) : '', hasEv: !!plEv, noEvSel: !plEv,
       openEv: function () { if (!plEv) return; self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: plEv.id, form: null, zone: null }) }); }
     };
     /* Plan → récap (mode PC) : lecture du plan (NTOOL ou Claude) → étiquettes projecteurs + multis du récap élec */
