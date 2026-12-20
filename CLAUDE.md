@@ -16,6 +16,13 @@ Langue : l'utilisateur écrit en français, on répond en français. Textes de l
 - Puissance en VA au lieu de W : `va: true`.
 - Les PDF envoyés par l'utilisateur (DMX charts, manuels) sont la source de référence ; prendre les modes **avec leurs noms et nombres de canaux exacts**, et seulement les pages qu'il indique.
 
+## Règle permanente (mode PC / mode téléphone)
+
+NTOOL a deux modes d'affichage (icône PC / MOBILE en haut à droite de l'accueil, confirmation par popup ; localStorage `ntool-mode-v1`, état `uiMode`).
+**Quand on crée ou modifie un outil et que la demande ne précise pas le mode : demander à l'utilisateur si c'est pour le mode PC, le mode téléphone, ou les deux**, avant de faire.
+- Dans le gabarit : `{{isPc}}` / `{{isMob}}` (ex. `<sc-if value="{{isPc}}">…</sc-if>`) pour réserver une tuile, un bouton ou un écran à un seul mode.
+- Mise en page PC : classe `pc` sur `<body>` (CSS en tête de `src/web.html`), `appS`, `homeS`, `tilesS` dans `renderVals`.
+
 ## Règle permanente (publication)
 
 **`NTOOL_LOG`** (écran « Nouveautés » de l'accueil) = **récap global des ajouts et changements majeurs**, pas chaque petite modif.
