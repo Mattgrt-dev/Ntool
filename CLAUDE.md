@@ -62,6 +62,7 @@ Rester très synthétique : 4 à 6 entrées max par jour, titres courts (ajout d
 5. Commit + `git push` sur `main` → GitHub Pages met le site à jour en ~1 min ; les téléphones prennent la nouvelle version à l'ouverture suivante.
 6. Si la session a accès aux artefacts claude.ai : republier aussi la maquette (slug `9f0e82bb-baae-49b2-a94d-1560a1476f1f`, fichier `project/Main.dc.html` ← `src/maquette.dc.html`) et la version web (slug `c192ef65-c3e8-4f23-8c8f-c075bc56c312`, fichier `index.html` ← `src/web.html`).
    Dans l'artefact web, le convertisseur de plans (bloc `planConvert` / `window.__ntoolConvert` de `src/web.html`) est dans un fichier à part `ntool-convert.js` (chargé par `<script src="ntool-convert.js">`) : le modifier là-bas avec `publish_files`, et le reste de `index.html` avec `edit_version` (quelqu'un d'autre modifie aussi cet artefact : ne jamais le republier en entier).
+   L'artefact web est **public** (partagé par lien) : chaque `edit_version` / `publish_files` doit passer `shared_live: "public"` et `artifact_title: "NTOOL"`.
    Vérification : `read_file` avec `paths: ["index.html"]` enregistre la version en ligne sur disque ; appliquer les mêmes remplacements à cette copie puis comparer (`cmp`) avec la version relue après `edit_version`.
 
 GitHub renvoie parfois 503 au push : réessayer un peu plus tard.
