@@ -2980,8 +2980,8 @@ function planConvert(pages, pageNums) {
       tx(String(l.zone || '').toUpperCase(), 3, 3.2, 12, B0, bk, 99, 7, true);
       /* ID en grand sur pavé noir */
       pg.drawRectangle({ x: 2 * MM, y: 2 * MM, width: 36 * MM, height: 27 * MM, color: bk });
-      tx('ID', 2, 11.2, 6.5, B0, wh, 36, 6.5, true);
-      tx(l.id || '—', 3, 16.5, 40, B0, wh, 34, 14, true);
+      tx('ID', 2, 11.8, 12, B0, wh, 36, 12, true);
+      tx(l.id || '—', 3, 18.2, 46, B0, wh, 34, 14, true);
       /* infos machine */
       tx(l.model || '—', 41, 11, 14, B0, bk, 62, 8);
       if (l.mode) tx(l.mode, 41, 17.3, 9, R0, bk, 62, 6);
@@ -2998,11 +2998,11 @@ function planConvert(pages, pageNums) {
     var sect = '<w:sectPr><w:pgSz w:w="' + Math.round(105 * TW) + '" w:h="' + Math.round(40 * TW) + '" w:orient="landscape"/><w:pgMar w:top="' + mg + '" w:right="' + mg + '" w:bottom="' + mg + '" w:left="' + mg + '" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr>';
     var tw = Math.round(105 * TW) - 2 * mg, c1 = Math.round(36 * TW), c2 = tw - c1;
     var body = p.labels.map(function (l, li) {
-      var idS = String(l.id || '').length > 4 ? 22 : 32;
+      var idS = String(l.id || '').length > 4 ? 24 : 36;
       var tbl = '<w:tbl><w:tblPr><w:tblW w:w="' + tw + '" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + B('top', 0).replace('single', 'nil') + '</w:tblBorders><w:tblCellMar><w:top w:w="0" w:type="dxa"/><w:left w:w="60" w:type="dxa"/><w:bottom w:w="0" w:type="dxa"/><w:right w:w="60" w:type="dxa"/></w:tblCellMar></w:tblPr><w:tblGrid><w:gridCol w:w="' + c1 + '"/><w:gridCol w:w="' + c2 + '"/></w:tblGrid>' +
         '<w:tr><w:trPr><w:trHeight w:val="400" w:hRule="exact"/></w:trPr><w:tc><w:tcPr><w:tcW w:w="' + tw + '" w:type="dxa"/><w:gridSpan w:val="2"/><w:tcBorders>' + B('top', 16) + B('left', 16) + B('bottom', 16) + B('right', 16) + '</w:tcBorders><w:vAlign w:val="center"/></w:tcPr>' + par(run(String(l.zone || '').toUpperCase(), 12, { b: true }), { jc: 'center' }) + '</w:tc></w:tr>' +
         '<w:tr><w:trPr><w:trHeight w:val="' + (Math.round(40 * TW) - 2 * mg - 520) + '" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
-        '<w:tc><w:tcPr><w:tcW w:w="' + c1 + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:vAlign w:val="center"/></w:tcPr>' + par(run('ID', 7, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + par(run(l.id || '—', idS, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + '</w:tc>' +
+        '<w:tc><w:tcPr><w:tcW w:w="' + c1 + '" w:type="dxa"/><w:shd w:val="clear" w:color="auto" w:fill="000000"/><w:vAlign w:val="center"/></w:tcPr>' + par(run('ID', 12, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + par(run(l.id || '—', idS, { b: true, c: 'FFFFFF' }), { jc: 'center' }) + '</w:tc>' +
         '<w:tc><w:tcPr><w:tcW w:w="' + c2 + '" w:type="dxa"/><w:vAlign w:val="center"/></w:tcPr>' + par(run(l.model || '—', 13, { b: true })) + (l.mode ? par(run(l.mode, 8.5)) : '') + par(run('DMX : ' + (l.dmx || '—'), 13, { b: true }), { before: 40 }) + par(run('Power : ' + (l.power || '—'), 13, { b: true })) + '</w:tc></w:tr></w:tbl>';
       return tbl + (li < p.labels.length - 1 ? '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/>' + sect + '<w:rPr><w:sz w:val="2"/></w:rPr></w:pPr></w:p>' : '');
     }).join('');
@@ -3098,7 +3098,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 21h36';
+var NTOOL_BUILD = '20/12/2026 à 21h40';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
