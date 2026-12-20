@@ -537,6 +537,20 @@ input{font-family:'JetBrains Mono',monospace}
   </button></sc-if>
   </div>
   </sc-if>
+  <button type="button" onClick="{{ag.data.toggle}}" aria-expanded="{{ag.data.open}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0; {{ag.data.style}}">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 700; font-size: 16px; letter-spacing: 0.5px">DONNÉES</span><span style="font-size: 13px; color: #9AA1AC">{{ag.data.sub}}</span></span>
+    <span style="color: #7CC4FF; font-size: 16px; display: inline-block; transition: transform 0.15s; {{ag.data.arrow}}">▼</span>
+  </button>
+  <sc-if value="{{ag.data.open}}" hint-placeholder-val="{{ false }}">
+  <div style="display: flex; flex-direction: column; gap: 8px; padding-left: 14px; border-left: 2px solid #2C3038; margin-left: 12px">
+    <button type="button" onClick="{{goXfer}}" style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; text-align: left; flex-shrink: 0">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="8" height="14" rx="1.5"></rect><rect x="14" y="6" width="8" height="14" rx="1.5"></rect><path d="M10 9h4M12 7l2 2-2 2"></path></svg>
+    <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Exporter / importer des événements</span><span style="font-size: 13px; color: #9AA1AC">Récap élec, réseau, étiquettes · vers un autre appareil</span></span>
+    <span style="color: #7CC4FF; font-size: 20px">›</span>
+  </button>
+  </div>
+  </sc-if>
 </div>
 </sc-if>
 
@@ -648,6 +662,39 @@ input{font-family:'JetBrains Mono',monospace}
     <sc-if value="{{plr.isDone}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 12px; border: 1px solid #3DDC8455; background: #3DDC8414; padding: 12px; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 14px; color: #B8F0CF; line-height: 1.4">✓ {{plr.done}} Étape suivante : ajoute les armoires dans le récap élec, branche les multis, puis « Créer des étiquettes » pour les étiquettes armoires.</span><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px"><button type="button" onClick="{{plr.openEtq}}" style="height: 44px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Étiquettes projecteurs</button><button type="button" onClick="{{plr.openEl}}" style="height: 44px; border-radius: 10px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 14px; font-weight: 700">Récap élec →</button></div></div></sc-if>
   </div>
   </div>
+</div>
+</sc-if>
+<sc-if value="{{isXfer}}" hint-placeholder-val="{{ false }}">
+<div class="scroll pcwide" style="flex-grow: 1; overflow-y: auto; padding: 14px 16px 32px; display: flex; flex-direction: column; gap: 14px">
+  <div style="border-radius: 12px; border: 1px solid #7CC4FF55; background: #7CC4FF12; padding: 10px 12px; font-size: 14px; line-height: 1.45; color: #C5CAD2">Passe tes événements d’un appareil à l’autre (téléphone, PC, collègue) : NTOOL regroupe par nom d’événement le <b>récap élec</b> (multis, armoires, étiquettes armoires et disjoncteurs), le <b>récap réseau</b> et les <b>étiquettes projecteurs</b>, dans un seul fichier.</div>
+  <div style="{{pcGrid}}">
+  <div style="{{pcCol14}}">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">EXPORTER</span>
+    <sc-if value="{{xf.none}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 14px; border: 1px dashed #3A3F48; padding: 16px; text-align: center; font-size: 14px; color: #9AA1AC; line-height: 1.45">Aucun événement enregistré. Dans le récap élec ou le récap réseau, touche « Enregistrer » ; les événements d’étiquettes projecteurs sont enregistrés d’office.</div></sc-if>
+    <sc-if value="{{xf.some}}" hint-placeholder-val="{{ true }}"><div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px"><button type="button" onClick="{{xf.all}}" style="height: 36px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13px; font-weight: 600">Tout sélectionner</button><button type="button" onClick="{{xf.noneSel}}" style="height: 36px; border-radius: 10px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 13px; font-weight: 600">Tout désélectionner</button></div></sc-if>
+    <div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{xf.groups}}" as="xg" hint-placeholder-count="3"><button type="button" onClick="{{xg.toggle}}" style="min-height: 52px; flex-shrink: 0; border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 8px 12px; display: flex; align-items: center; gap: 10px; text-align: left; {{xg.style}}"><span style="font-size: 20px; color: #7CC4FF">{{xg.mark}}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{xg.name}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{xg.sub}}</span></span></button></sc-for></div>
+    <sc-if value="{{xf.hasCdb}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{xf.toggleCab}}" style="min-height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: transparent; color: #EEF0F3; padding: 6px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14px"><span style="font-size: 18px; color: #7CC4FF">{{xf.cabMark}}</span>{{xf.cabTxt}}</button></sc-if>
+    <button type="button" onClick="{{xf.exp}}" style="height: 50px; border-radius: 12px; border: none; background: #7CC4FF; color: #0D0E10; font-size: 15px; font-weight: 700; flex-shrink: 0; {{xf.expS}}">{{xf.expLabel}}</button>
+    <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Sur téléphone, le partage s’ouvre : envoie le fichier par message, mail, AirDrop… Seuls les événements enregistrés sont exportés.</span>
+  </div>
+  <div style="{{pcCol14}}">
+    <span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">IMPORTER</span>
+    <label style="position: relative; border-radius: 14px; background: #17191D; border: 1px solid #2C3038; color: #EEF0F3; padding: 12px 14px; display: flex; align-items: center; gap: 12px; cursor: pointer">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>
+      <span style="flex-grow: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-weight: 600; font-size: 16px">Importer un fichier</span><span style="font-size: 13px; color: #9AA1AC">Fichier NTOOL_….json exporté depuis un autre appareil</span></span>
+      <input type="file" accept=".json,application/json" onChange="{{xf.pick}}" aria-label="Importer un fichier NTOOL" style="position: absolute; inset: 0; opacity: 0; cursor: pointer">
+    </label>
+    <sc-if value="{{xf.hasImp}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 14px; border: 1px solid #3DDC84; background: #3DDC840F; padding: 12px; display: flex; flex-direction: column; gap: 8px">
+      <span style="font-size: 11px; font-weight: 700; letter-spacing: 1px; color: #3DDC84">CONTENU DU FICHIER</span>
+      <span style="font-size: 13px; color: #9AA1AC; overflow-wrap: anywhere">{{xf.imp.file}} · {{xf.imp.info}}</span>
+      <div style="display: flex; flex-direction: column; gap: 6px"><sc-for list="{{xf.imp.groups}}" as="xi" hint-placeholder-count="2"><button type="button" onClick="{{xi.toggle}}" style="min-height: 50px; flex-shrink: 0; border-radius: 12px; border: 1px solid #2C3038; background: #17191D; color: #EEF0F3; padding: 8px 12px; display: flex; align-items: center; gap: 10px; text-align: left; {{xi.style}}"><span style="font-size: 20px; color: #3DDC84">{{xi.mark}}</span><span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 15px; font-weight: 600">{{xi.name}}</span><span style="font-size: 12.5px; color: #9AA1AC">{{xi.sub}}</span></span></button></sc-for></div>
+      <sc-if value="{{xf.imp.hasCab}}" hint-placeholder-val="{{ false }}"><button type="button" onClick="{{xf.imp.toggleCab}}" style="min-height: 40px; border-radius: 10px; border: 1px solid #2C3038; background: transparent; color: #EEF0F3; padding: 6px 12px; display: flex; align-items: center; gap: 10px; text-align: left; font-size: 14px"><span style="font-size: 18px; color: #3DDC84">{{xf.imp.cabMark}}</span>{{xf.imp.cabTxt}}</button></sc-if>
+      <div style="display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 8px"><button type="button" onClick="{{xf.imp.cancel}}" style="height: 46px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 14px; font-weight: 600">Annuler</button><button type="button" onClick="{{xf.imp.ok}}" style="height: 46px; border-radius: 12px; border: none; background: #3DDC84; color: #0D0E10; font-size: 15px; font-weight: 700; {{xf.imp.okS}}">Importer sur cet appareil</button></div>
+    </div></sc-if>
+    <span style="font-size: 12px; color: #9AA1AC; line-height: 1.45">Un événement déjà présent sur cet appareil (même origine) est mis à jour ; les autres sont ajoutés. Rien n’est supprimé.</span>
+  </div>
+  </div>
+  <sc-if value="{{xf.msg}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 10px; padding: 10px 12px; font-size: 13.5px; line-height: 1.4; {{xf.msgS}}">{{xf.msg}}</div></sc-if>
 </div>
 </sc-if>
 <sc-if value="{{isEtqp}}" hint-placeholder-val="{{ false }}">
@@ -2698,7 +2745,7 @@ function planConvert(pages, pageNums) {
 
   /* hors claude.ai (app installée) : partage natif du téléphone, sinon téléchargement classique */
   async function localSave(filename, data) {
-    var type = /\.pdf$/i.test(filename) ? 'application/pdf' : 'text/csv';
+    var type = /\.pdf$/i.test(filename) ? 'application/pdf' : (/\.json$/i.test(filename) ? 'application/json' : 'text/csv');
     var blob = data instanceof Blob ? data : new Blob([data], { type: type });
     try {
       var file = new File([blob], filename, { type: type });
@@ -2962,6 +3009,7 @@ function planConvert(pages, pageNums) {
   }
   window.__ntoolExport = async function (kind, p) {
     if (kind === 'patch-csv') return save('Patch-' + slug(p.evName) + '.csv', patchCsv(p));
+    if (kind === 'ntool-json') return save(p.filename, new Blob([p.text], { type: 'application/json' }));
     var etqName = function () { return (p.labels.length === 1 ? slug(p.labels[0].full) + '_' : '') + slug(p.evName) + '_etiquettes_armoires' + (p.fmt === 'mid' ? '_moyennes' : ''); };
     var epName = function () { return slug(p.evName) + '_etiquettes_projecteurs'; };
     if (kind === 'etqp-docx') return save(epName() + '.docx', etqpDocx(p));
@@ -2993,6 +3041,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '20/12/2026', items: [
+    { t: 'Export / import', d: 'Autre › Données : exporter des événements (récap élec, réseau, étiquettes) dans un fichier et les importer sur un autre téléphone ou PC.' },
     { t: 'Plan → récap (PC)', d: 'Nouvel outil Autre › Plan en mode PC : un plan PDF lu par NTOOL ou Claude donne les étiquettes projecteurs et les multis du récap élec.' },
     { t: 'Mode PC', d: 'Icône PC sur l’accueil : affichage grand écran avec confirmation ; en 2 colonnes pour DMX (feuille de patch), POWER, RÉSEAU et le récap élec (multis et armoires côte à côte).' }
   ] },
@@ -3045,7 +3094,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 21h02';
+var NTOOL_BUILD = '20/12/2026 à 21h15';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4613,6 +4662,57 @@ class Component extends DCLogic {
       openEtq: function () { self.setState({ screen: 'etqp', epUi: Object.assign({}, self.state.epUi || {}, { cur: PR.ev, form: null, zone: null }) }); },
       openEl: function () { self.setState({ screen: 'elr', elTab: 'multi' }); }
     };
+    /* Export / import des événements enregistrés (réseau, récap élec, étiquettes projecteurs) dans un fichier .json, pour passer d'un appareil à l'autre */
+    var XF = s.xf || {}, setXf = function (o) { self.setState({ xf: Object.assign({}, self.state.xf || {}, o) }); };
+    var xfKey = function (n) { return String(n || '').trim().toLowerCase().replace(/\s+/g, ' ') || '(sans nom)'; };
+    var xfGroups = function (net, elec, etqp) { var G = {}, order = [], add = function (name, part, x) { var k = xfKey(name); if (!G[k]) { G[k] = { key: k, name: String(name || '').trim() || 'Sans nom', net: [], elec: [], etqp: [] }; order.push(k); } G[k][part].push(x); };
+      (net || []).forEach(function (x) { add(x.name, 'net', x); }); (elec || []).forEach(function (x) { add(x.name, 'elec', x); }); (etqp || []).forEach(function (x) { add(x.name, 'etqp', x); });
+      return order.map(function (k) { return G[k]; }); };
+    var xfParts = function (g) { var a = []; if (g.elec.length) a.push('Récap élec' + (g.elec.length > 1 ? ' ×' + g.elec.length : '')); if (g.net.length) a.push('Réseau' + (g.net.length > 1 ? ' ×' + g.net.length : ''));
+      g.etqp.forEach(function (e) { var n = 0; (e.zones || []).forEach(function (z) { n += (z.fx || []).length; }); a.push('Étiquettes projecteurs (' + n + ')'); }); return a.join(' · '); };
+    var xfLocal = xfGroups(s.evs || evLoad(), elListLoad(ELEV_KEY), EPD.events), xfSel = XF.sel || {}, xfCdb = elListLoad(ELCDB_KEY);
+    var xfNSel = xfLocal.filter(function (g) { return xfSel[g.key]; }).length;
+    var xfFile = function () { var gs = xfLocal.filter(function (g) { return xfSel[g.key]; }), d = new Date(), pad = function (n) { return (n < 10 ? '0' : '') + n; };
+      var o = { ntool: 'evenements', v: 1, exportedAt: d.toISOString(), build: NTOOL_BUILD, groups: gs.map(function (g) { return { name: g.name, net: g.net, elec: g.elec, etqp: g.etqp }; }) };
+      if (XF.cab && xfCdb.length) o.cabdb = xfCdb;
+      var nm = gs.length === 1 ? gs[0].name : gs.length + '-evenements';
+      return { name: 'NTOOL_' + nm.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) + '_' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json', text: JSON.stringify(o) }; };
+    var xfImp = XF.imp || null, xfImpSel = (xfImp && xfImp.sel) || {};
+    var xf = {
+      groups: xfLocal.map(function (g) { var on = !!xfSel[g.key]; return { name: g.name, sub: xfParts(g), mark: on ? '☑' : '☐', style: on ? 'border-color: #7CC4FF; background: #7CC4FF14' : '',
+        toggle: function () { var o = Object.assign({}, (self.state.xf || {}).sel || {}); if (o[g.key]) delete o[g.key]; else o[g.key] = true; setXf({ sel: o, msg: '' }); } }; }),
+      none: !xfLocal.length, some: xfLocal.length > 0,
+      all: function () { var o = {}; xfLocal.forEach(function (g) { o[g.key] = true; }); setXf({ sel: o }); }, noneSel: function () { setXf({ sel: {} }); },
+      hasCdb: xfCdb.length > 0, cabMark: XF.cab ? '☑' : '☐', cabTxt: 'Joindre ma base d’armoires (' + xfCdb.length + ')', toggleCab: function () { setXf({ cab: !(self.state.xf || {}).cab }); },
+      expS: xfNSel ? '' : 'opacity: 0.4; pointer-events: none', expLabel: 'Exporter ' + (xfNSel ? xfNSel + ' événement' + (xfNSel > 1 ? 's' : '') : ''),
+      exp: function () { if (!xfNSel) return; var f = xfFile();
+        if (!window.__ntoolExport) { setXf({ err: true, msg: 'Export disponible dans la version téléphone / web de NTOOL.' }); return; }
+        setXf({ err: false, msg: 'Préparation du fichier…' });
+        window.__ntoolExport('ntool-json', { filename: f.name, text: f.text }).then(function (m) { setXf({ err: false, msg: (m || 'Fichier prêt.') + ' Ouvre-le sur l’autre appareil avec « Importer un fichier ».' }); }, function (x) { setXf({ err: true, msg: (x && x.message) || 'Export impossible.' }); }); },
+      pick: function (e) { var file = e.target.files && e.target.files[0]; e.target.value = ''; if (!file) return;
+        file.text().then(function (t) { var j; try { j = JSON.parse(t); } catch (x) { throw new Error('Ce fichier n’est pas un export NTOOL.'); }
+          if (!j || j.ntool !== 'evenements' || !Array.isArray(j.groups)) throw new Error('Ce fichier n’est pas un export d’événements NTOOL.');
+          var sel = {}; j.groups.forEach(function (g, i) { sel[i] = true; });
+          setXf({ imp: { file: file.name, data: j, sel: sel, cab: !!(j.cabdb && j.cabdb.length) }, err: false, msg: '' }); }).catch(function (x) { setXf({ imp: null, err: true, msg: (x && x.message) || 'Lecture impossible.' }); }); },
+      hasImp: !!xfImp, imp: xfImp ? {
+        file: xfImp.file, info: 'Exporté le ' + (function (d) { return isNaN(d) ? '?' : d.toLocaleDateString('fr-FR') + ' à ' + d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }); })(new Date(xfImp.data.exportedAt)),
+        groups: xfImp.data.groups.map(function (g, i) { var on = !!xfImpSel[i], g2 = { net: g.net || [], elec: g.elec || [], etqp: g.etqp || [] }, here = xfLocal.some(function (h) { return h.key === xfKey(g.name); });
+          return { name: g.name || 'Sans nom', sub: xfParts(g2) + (here ? ' · déjà sur cet appareil : sera mis à jour' : ''), mark: on ? '☑' : '☐', style: on ? 'border-color: #3DDC84; background: #3DDC8414' : '',
+            toggle: function () { var im = Object.assign({}, (self.state.xf || {}).imp), o = Object.assign({}, im.sel); if (o[i]) delete o[i]; else o[i] = true; im.sel = o; setXf({ imp: im }); } }; }),
+        hasCab: !!(xfImp.data.cabdb && xfImp.data.cabdb.length), cabMark: xfImp.cab ? '☑' : '☐', cabTxt: 'Ajouter les armoires de sa base (' + ((xfImp.data.cabdb || []).length) + ')',
+        toggleCab: function () { var im = Object.assign({}, (self.state.xf || {}).imp); im.cab = !im.cab; setXf({ imp: im }); },
+        okS: Object.keys(xfImpSel).length ? '' : 'opacity: 0.4; pointer-events: none',
+        cancel: function () { setXf({ imp: null }); },
+        ok: function () { var im = (self.state.xf || {}).imp; if (!im) return; var gs = im.data.groups.filter(function (g, i) { return im.sel[i]; }), nNet = 0, nEl = 0, nEp = 0, nCab = 0;
+          var merge = function (list, items) { items.forEach(function (x) { if (!x || !x.id) return; var k = list.findIndex(function (y) { return y.id === x.id; }); if (k >= 0) list[k] = x; else list.unshift(x); }); return list; };
+          var L1 = merge((self.state.evs || evLoad()).slice(), [].concat.apply([], gs.map(function (g) { nNet += (g.net || []).length; return g.net || []; }))); evStore(L1);
+          var L2 = merge(elListLoad(ELEV_KEY), [].concat.apply([], gs.map(function (g) { nEl += (g.elec || []).length; return g.elec || []; }))); elListStore(ELEV_KEY, L2);
+          epPut(function (d) { gs.forEach(function (g) { (g.etqp || []).forEach(function (e) { if (!e || !e.id) return; nEp++; var k = d.events.findIndex(function (y) { return y.id === e.id; }); if (k >= 0) d.events[k] = e; else d.events.push(e); }); }); });
+          if (im.cab && im.data.cabdb) { var C = elListLoad(ELCDB_KEY); im.data.cabdb.forEach(function (t) { if (t && t.id && !C.some(function (y) { return y.id === t.id; })) { C.push(t); nCab++; } }); elListStore(ELCDB_KEY, C); }
+          var parts = [nEl ? nEl + ' récap' + (nEl > 1 ? 's' : '') + ' élec' : '', nNet ? nNet + ' récap' + (nNet > 1 ? 's' : '') + ' réseau' : '', nEp ? nEp + ' événement' + (nEp > 1 ? 's' : '') + ' d’étiquettes' : '', nCab ? nCab + ' armoire' + (nCab > 1 ? 's' : '') + ' dans ta base' : ''].filter(Boolean);
+          self.setState({ evs: L1, xf: Object.assign({}, self.state.xf || {}, { imp: null, err: false, msg: 'Importé : ' + (parts.join(', ') || 'rien') + '. Ouvre-les depuis la liste « Événements » de chaque outil.' }) }); } } : {},
+      msg: XF.msg || '', msgS: XF.err ? 'background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5' : 'background: #3DDC8414; border: 1px solid #3DDC8455; color: #B8F0CF'
+    };
     /* Déphasage : déséquilibre entre L1, L2, L3 (saisie en W, A ou kW) */
     var DP = s.dph || { u: 'W', pf: PF_DEFAULT, t: ['', '', ''] }, setDp = updKey('dph'), dpPf = DP.pf || PF_DEFAULT, dpV = DP.v || 230;
     var dpNum = function (t) { var v = parseFloat(String(t || '').replace(',', '.')); return isNaN(v) || v < 0 ? 0 : v; };
@@ -5304,7 +5404,7 @@ class Component extends DCLogic {
     var AG = s.autreGrp || {};
     var agMk = function (k, tools) { var open = !!AG[k]; return { open: open, sub: tools, arrow: open ? 'transform: rotate(180deg)' : '', style: open ? 'border-color: #7CC4FF' : '',
       toggle: function () { var o = Object.assign({}, self.state.autreGrp || {}); o[k] = !o[k]; self.setState({ autreGrp: o }); } }; };
-    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', isPc ? 'Analyse de plan · Plan → récap' : 'Analyse de plan (NTOOL ou Claude)') };
+    var ag = { net: agMk('net', 'Univers et adresses · Hexa ↔ décimal · Calcul IP'), elec: agMk('elec', 'Chute de tension · Loi d’Ohm · Déphasage · Récap électrique'), lum: agMk('lum', 'Couleurs Astera · Faisceau · Smoke · Étiquettes projecteurs'), plan: agMk('plan', isPc ? 'Analyse de plan · Plan → récap' : 'Analyse de plan (NTOOL ou Claude)'), data: agMk('data', 'Exporter / importer des événements') };
     var SMK = s.smk || {}, setSmk = updKey('smk');
     var smBrand = SMK.brand || 'all';
     var smPool = SMOKE.filter(function (m) { return smBrand === 'all' || m.brand === smBrand; });
@@ -5336,8 +5436,8 @@ class Component extends DCLogic {
       extra: okOh && V.I !== null ? (V.I <= 16 ? 'Tient sur une ligne 16 A' + (V.I > 16 * s.marge / 100 ? ', mais au-delà de ta marge de ' + s.marge + ' %.' : '.') : (V.I <= 32 ? 'Dépasse 16 A : il faut du 32 A.' : (V.I <= 63 ? 'Dépasse 32 A : il faut du 63 A.' : 'Dépasse 63 A.'))) + (tri ? ' (courant par phase)' : '') : '',
       memo: tri ? 'P = √3 × U × I × cos φ\nI = P / (√3 × U × cos φ)\nS = √3 × U × I' : 'U = R × I    I = U / R    R = U / I\nP = U × I × cos φ\nP = R × I²   P = U² / R  (cos φ = 1)'
     };
-    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', plan: 'PLAN', plrc: 'PLAN → RÉCAP', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
-    var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'plrc', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
+    var titles = { power: 'POWER', dmx: 'DMX', rigg: 'RIGG', autre: 'AUTRE', base: 'BASE', cot: 'COTATION', net: 'RÉSEAU', univ: 'UNIVERS', hex: 'HEXA ↔ DÉCIMAL', etqp: 'ÉTIQUETTES', plan: 'PLAN', plrc: 'PLAN → RÉCAP', xfer: 'EXPORT / IMPORT', ipc: 'CALCUL IP', vd: 'CHUTE DE TENSION', beam: 'FAISCEAU', ohm: 'LOI D’OHM', dph: 'DÉPHASAGE', col: 'COULEURS', smk: 'SMOKE', bdd: 'PROJECTEURS', elr: 'RÉCAP ÉLEC' };
+    var sub = ['base', 'univ', 'hex', 'etqp', 'plan', 'plrc', 'xfer', 'ipc', 'vd', 'beam', 'ohm', 'dph', 'col', 'smk', 'bdd', 'elr'].indexOf(s.screen) >= 0;
     var showReset = s.screen === 'power' || s.screen === 'net' || s.screen === 'elr' || (s.screen === 'dmx' && s.dmxTab === 'patch');
     return {
       isPc: modeV.isPc, isMob: modeV.isMob, appS: modeV.appS, homeS: modeV.homeS, tilesS: modeV.tilesS, modeBtnLabel: modeV.modeBtnLabel, modeBtnAria: modeV.modeBtnAria, modeAskOpen: modeV.modeAskOpen, mode: modeV, pcGrid: modeV.pcGrid, pcGridOv: modeV.pcGridOv, pcCol12: modeV.pcCol12, pcCol14: modeV.pcCol14, pcCol18: modeV.pcCol18, dmxWide: isPc && s.dmxTab !== 'quick' ? 'pcwide' : '',
@@ -5350,6 +5450,7 @@ class Component extends DCLogic {
       isEtqp: s.screen === 'etqp', goEtqp: set({ screen: 'etqp' }), ep: ep,
       isPlan: s.screen === 'plan', goPlan: set({ screen: 'plan' }), pl: pl,
       isPlrc: s.screen === 'plrc', goPlrc: set({ screen: 'plrc' }), plr: plr,
+      isXfer: s.screen === 'xfer', goXfer: set({ screen: 'xfer' }), xf: xf,
       isIpc: s.screen === 'ipc', goIpc: set({ screen: 'ipc' }), ipr: ipr,
       isVd: s.screen === 'vd', goVd: set({ screen: 'vd' }), vd: vd,
       isBeam: s.screen === 'beam', goBeam: set({ screen: 'beam' }), bm: bm,
