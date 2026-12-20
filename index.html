@@ -2751,7 +2751,9 @@ function planConvert(pages, pageNums) {
     var blob = data instanceof Blob ? data : new Blob([data], { type: type });
     try {
       var file = new File([blob], filename, { type: type });
-      if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'Fichier prêt : ' + filename; }
+      /* partage seulement sur téléphone / tablette (c'est là qu'on enregistre un fichier) ; sur PC : téléchargement direct */
+      var touchDev = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '') || (/Macintosh/.test(navigator.userAgent || '') && navigator.maxTouchPoints > 1);
+      if (touchDev && navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); return 'Fichier prêt : ' + filename; }
     } catch (e) { if (e && e.name === 'AbortError') return 'Partage annulé.'; }
     var url = URL.createObjectURL(blob), a = document.createElement('a');
     a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove();
@@ -3096,7 +3098,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 21h33';
+var NTOOL_BUILD = '20/12/2026 à 21h36';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
