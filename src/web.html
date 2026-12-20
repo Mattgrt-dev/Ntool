@@ -3030,7 +3030,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '20/12/2026 à 20h54';
+var NTOOL_BUILD = '20/12/2026 à 21h02';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4544,9 +4544,10 @@ class Component extends DCLogic {
     var prRead = function (useClaude) { if (!prFile || PR.busy) return; var f = prFile;
       if (!(/pdf$/i.test(f.type) || /\.pdf$/i.test(f.name))) { setPr({ err: true, msg: 'Choisis un plan en PDF.' }); return; }
       var prog = function (i, n) { setPr({ msg: (useClaude ? 'Lecture par Claude' : 'Lecture NTOOL') + ' : page ' + i + ' / ' + n + '…' }); };
-      if (useClaude) { if (!(window.claude && window.claude.use) || !window.__ntoolPlan) { setPr({ err: true, msg: 'La lecture par Claude marche dans NTOOL sur claude.ai (ou installé depuis Claude). Ici, utilise la lecture NTOOL.' }); return; }
+      if (useClaude) { if (!window.__ntoolPlan) { setPr({ err: true, msg: 'Tu es sur la maquette de NTOOL, qui ne lit pas les plans. Ouvre l’artefact « NTOOL » (version web) sur claude.ai, ou utilise la lecture NTOOL.' }); return; }
+        if (!(window.claude && window.claude.use)) { setPr({ err: true, msg: 'Cette version de NTOOL n’a pas accès à Claude : c’est le cas de l’app ouverte depuis le lien GitHub (navigateur ou app installée). La lecture par Claude marche dans l’artefact « NTOOL » sur claude.ai. Ici, utilise la lecture NTOOL.' }); return; }
         setPr({ busy: true, err: false, zones: null, msg: 'Lecture par Claude…' });
-        window.__ntoolPlan(f, { all: true, progress: prog }).then(function (r) { if (r.by !== 'claude') { setPr({ busy: false, err: true, msg: 'Claude n’est pas disponible ici (autorisation refusée ou limite atteinte). Utilise la lecture NTOOL.' }); return; }
+        window.__ntoolPlan(f, { all: true, progress: prog }).then(function (r) { if (r.by !== 'claude') { setPr({ busy: false, err: true, msg: 'Claude n’a pas répondu : autorisation non donnée (accepte la demande d’accès de la page), lecture d’images indisponible ou limite atteinte. Réessaie, ou utilise la lecture NTOOL.' }); return; }
           if (!r.zones.some(function (z) { return z.fx.length; })) { setPr({ busy: false, err: true, msg: 'Claude n’a trouvé aucune étiquette de projecteur sur ce plan.' + (r.note ? ' ' + r.note : '') }); return; }
           prDone(r, 'claude', f.name); if (r.note) setPr({ msg: r.note }); }, function (x) { setPr({ busy: false, err: true, msg: (x && x.message) || 'Lecture impossible.' }); });
         return; }
