@@ -150,7 +150,7 @@ input{font-family:'JetBrains Mono',monospace}
     <sc-for list="{{pw.items}}" as="it" hint-placeholder-count="2">
       <div style="border-radius: 14px; background: #17191D; border: 1px solid #2C3038; padding: 12px; display: flex; flex-direction: column; gap: 10px">
         <div style="display: flex; align-items: center; gap: 8px">
-          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; color: #9AA1AC">{{it.brand}}</span><span style="font-weight: 600; font-size: 16px">{{it.name}}<sc-if value="{{it.ext}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Données d’une source externe" style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #FFB0202E; margin-left: 6px; vertical-align: -2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFC75A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span></sc-if></span></div>
+          <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 12px; color: #9AA1AC">{{it.brand}}</span><span style="font-weight: 600; font-size: 16px">{{it.name}}<sc-if value="{{it.ded}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 6px; border: 1px solid #FF6B6B; background: #FF6B6B1F; color: #FF6B6B; font-size: 11.5px; font-weight: 700; vertical-align: 1px; white-space: nowrap">{{it.dedTag}}</span></sc-if><sc-if value="{{it.ext}}" hint-placeholder-val="{{ false }}"><span role="img" aria-label="Données d’une source externe" style="display: inline-flex; align-items: center; justify-content: center; width: 16px; height: 16px; border-radius: 50%; background: #FFB0202E; margin-left: 6px; vertical-align: -2px"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFC75A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"></path></svg></span></sc-if></span></div>
           <button type="button" onClick="{{it.minus}}" aria-label="Retirer un" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 22px">−</button>
           <input type="text" inputmode="numeric" pattern="[0-9]*" aria-label="Quantité" value="{{it.qtyTxt}}" onChange="{{it.setQty}}" onBlur="{{it.blurQty}}" enterkeyhint="done" onKeyDown="{{it.enter}}" onFocus="{{it.focus}}" style="width: 54px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #0D0E10; color: #EEF0F3; text-align: center; font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 20px; padding: 0; box-sizing: border-box; flex-shrink: 0">
           <button type="button" onClick="{{it.plus}}" aria-label="Ajouter un" style="width: 44px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 22px">+</button>
@@ -160,12 +160,13 @@ input{font-family:'JetBrains Mono',monospace}
             <span title="Consommation totale" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 7px; padding: 3px 7px; background: #7CC4FF12; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C5E4FF"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#7CC4FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Consommation totale" role="img"><path d="M8 3h8l-1 4H9z"></path><path d="M12 7v3"></path><path d="M7 10h10l2 9H5z"></path><path d="M9 19v2M15 19v2"></path></svg>{{it.sp.pTxt}}</span>
             <span title="Poids" style="display: inline-flex; align-items: center; gap: 4px; border-radius: 7px; padding: 3px 7px; background: #2C3038; font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #C5CAD2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#C5CAD2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-label="Poids" role="img"><circle cx="12" cy="6" r="2.5"></circle><path d="M6.5 9h11l2.5 12H4z"></path></svg>{{it.sp.kgTxt}}</span>
           </span>
-        <div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
+        <sc-if value="{{it.ded}}" hint-placeholder-val="{{ false }}"><div style="border-radius: 8px; padding: 6px 8px; background: #FF6B6B14; border: 1px solid #FF6B6B55; color: #FFB3B5; font-size: 12.5px; line-height: 1.4">{{it.dedTxt}}</div></sc-if>
+        <sc-if value="{{it.notDed}}" hint-placeholder-val="{{ true }}"><div style="display: flex; gap: 6px; flex-wrap: wrap; font-size: 12px">
           <span style="background: #20232A; border-radius: 8px; padding: 5px 8px; font-family: 'JetBrains Mono', monospace">{{it.unitA}} A / u</span>
           <span style="background: #20232A; border-radius: 8px; padding: 5px 8px">cos φ {{it.pf}}</span>
           <span style="background: #20232A; border-radius: 8px; padding: 5px 8px">Conseillé <b style="font-family: 'JetBrains Mono', monospace">{{it.adv}}</b> / PC16</span>
           <span style="background: #20232A; border-radius: 8px; padding: 5px 8px; color: #9AA1AC">Max {{it.full}} à 100 %</span>
-        </div>
+        </div></sc-if>
         <sc-if value="{{it.showPer}}" hint-placeholder-val="{{ true }}">
           <div style="display: flex; align-items: center; gap: 8px; border-top: 1px solid #20232A; padding-top: 10px">
             <span style="font-size: 13px; color: #9AA1AC; flex-grow: 1">Par circuit</span>
@@ -3112,7 +3113,7 @@ var NTOOL_LOG = [
   { date: '21/12/2026', items: [
     { t: 'Gestionnaire d’événements', d: 'Autre › Données : tous les événements par outil (récap élec, réseau, étiquettes, POWER), création commune, renommage, export et suppression ; suppression aussi dans Étiquettes projecteurs.' },
     { t: 'POWER : événements', d: 'Enregistrer et rouvrir des configs POWER (kit, alimentation, réglages) ; quantité de projecteurs saisissable au clavier.' },
-    { t: 'Bibliothèque', d: 'Ajout OXO PixyLine 150 et Kvant Architect W1500B.' }
+    { t: 'Bibliothèque', d: 'Ajout OXO PixyLine 150 et Kvant Architect W1500B (compté sur une 32 A tétra dédiée dans POWER).' }
   ] },
   { date: '20/12/2026', items: [
     { t: 'Export / import', d: 'Autre › Données : exporter des événements (récap élec, réseau, étiquettes) dans un fichier et les importer sur un autre téléphone ou PC.' },
@@ -3168,7 +3169,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '21/12/2026 à 12h34';
+var NTOOL_BUILD = '21/12/2026 à 12h41';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3256,8 +3257,9 @@ var FX = {
   dominolt: { brand: 'Ayrton', src: 'led', range: 'IP65', ip: true, name: 'Domino LT', p: 1600, pf: PF_DEFAULT, pfKnown: false, kg: 60, modes: [['Extended', 70], ['Standard', 46], ['Basic', 44]] },
   rivalep: { brand: 'Ayrton', src: 'led', range: 'IP65', ip: true, name: 'Rivale Profile', p: 700, pf: PF_DEFAULT, pfKnown: false, kg: 27, modes: [['Extended', 65], ['Standard', 42]] },
   rivalew: { brand: 'Ayrton', src: 'led', range: 'IP65', ip: true, name: 'Rivale Wash', p: 700, pf: PF_DEFAULT, pfKnown: false, kg: 29.7, modes: [['Extended', 60], ['Standard', 38]] },
-  /* Kvant : fiche en VA ; laser < 6000 VA (tri 208/400 V) + chiller < 2200 VA (230 V) additionnés ; modes DMX non publiés (pilotage FB4 Art-Net / DMX) */
-  architectw1500b: { brand: 'Kvant', src: 'laser', range: 'Architect · IP65', ip: true, name: 'Architect W1500B', p: 8200, va: true, pf: 1, pfKnown: true, kg: 274, check: true, ext: 'Calcul : laser < 6000 VA en tri 208/400 V + chiller < 2200 VA en 230 V (valeurs Kvant) ; poids 205 kg + 69 kg', modes: [] },
+  /* Kvant : fiche en VA ; laser < 6000 VA (tri 208/400 V) + chiller < 2200 VA (230 V) additionnés ; modes DMX non publiés (pilotage FB4 Art-Net / DMX)
+     feed: alimentation dédiée (pas sur les PC16 ni sur la source de POWER) : une 32 A tétra par machine */
+  architectw1500b: { brand: 'Kvant', src: 'laser', range: 'Architect · IP65', ip: true, name: 'Architect W1500B', p: 8200, va: true, pf: 1, pfKnown: true, kg: 274, check: true, feed: '32 A tétra', ext: 'Calcul : laser < 6000 VA en tri 208/400 V + chiller < 2200 VA en 230 V (valeurs Kvant) ; poids 205 kg + 69 kg', modes: [] },
   kyalami: { brand: 'Ayrton', src: 'laser', range: 'IP65', ip: true, name: 'Kyalami', p: 200, pf: PF_DEFAULT, pfKnown: false, kg: 14.5, modes: [['Extended', 33]] },
   magicpanelfx: { brand: 'Ayrton', src: 'led', range: '', ip: false, name: 'MagicPanel FX', p: 1000, pf: PF_DEFAULT, pfKnown: false, kg: 28.7, modes: [['Basic', 19], ['Standard', 22], ['Extended', 118]] },
   magicdotneo: { brand: 'Ayrton', src: 'led', range: 'IP65', ip: true, name: 'MagicDot Neo', p: 160, pf: PF_DEFAULT, pfKnown: false, kg: 6.6, modes: [['Extended', 35], ['Extended Pixel', 215]] },
@@ -3644,7 +3646,7 @@ class Component extends DCLogic {
 
   compute(sourceId) {
     var st = this.state, U = 230, lim = 16 * st.marge / 100;
-    var types = st.kit.filter(function (k) { return k.qty > 0 && FX[k.fid].p; }).map(function (k) {
+    var types = st.kit.filter(function (k) { return k.qty > 0 && FX[k.fid].p && !FX[k.fid].feed; }).map(function (k) {
       var f = FX[k.fid], I = f.p / (U * f.pf);
       return { fid: k.fid, qty: k.qty, per: k.per, f: f, I: I, full: Math.floor(16 / I), adv: Math.floor(lim / I) };
     });
@@ -3832,7 +3834,7 @@ class Component extends DCLogic {
           brand: f.range ? f.brand + ' · ' + f.range : f.brand, name: f.name, ext: !!f.ext, extTxt: f.ext ? 'Source externe : ' + f.ext : '', qty: k.qty, sp: specOf(f), unitA: fmt(I, 2),
           pf: f.va ? 'inclus (fiche en VA)' : fmt(f.pf, 2) + (f.pfKnown ? '' : ' (estimé)'),
           adv: Math.max(0, Math.floor(R.lim / I)), full: Math.floor(16 / I),
-          showPer: s.sameType, per: per,
+          showPer: s.sameType && !f.feed, per: per, ded: !!f.feed, notDed: !f.feed, dedTag: f.feed || '', dedTxt: f.feed ? 'Alimentation dédiée : ' + k.qty + ' × ' + f.feed + ' (hors source et circuits PC16 de POWER).' : '',
           perNote: (k.per ? 'forcé · ' : 'auto · ') + Math.round(load / 16 * 100) + ' % · ' + { ok: 'OK', warn: 'attention', bad: 'dépasse' }[lv],
           perColor: COL[lv],
           perPlus: updKit(idx, { per: per + 1 }),
