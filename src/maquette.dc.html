@@ -1387,6 +1387,11 @@ input{font-family:'JetBrains Mono',monospace}
   </section>
   </sc-if>
   <sc-if value="{{ct.isCircle}}" hint-placeholder-val="{{ false }}">
+  <section style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">FORME</span>
+    <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
+      <sc-for list="{{ct.shapeChips}}" as="shc" hint-placeholder-count="2"><button type="button" onClick="{{shc.pick}}" aria-pressed="{{shc.on}}" style="min-height: 40px; border-radius: 10px; padding: 6px 8px; font-size: 14px; font-weight: 600; text-align: center; line-height: 1.2; {{shc.style}}">{{shc.label}}</button></sc-for>
+    </div>
+  </section>
   <section style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px">
     <div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ct.dLbl}}</span>
       <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.dMinus}}" aria-label="Diamètre moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="{{ct.inMode}}" aria-label="Diamètre" value="{{ct.dTxt}}" onChange="{{ct.setD}}" onBlur="{{ct.blurD}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.dPlus}}" aria-label="Diamètre plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
@@ -1395,7 +1400,7 @@ input{font-family:'JetBrains Mono',monospace}
       <div style="display: flex; align-items: center; gap: 4px"><button type="button" onClick="{{ct.ncMinus}}" aria-label="Une machine de moins" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">−</button><input type="text" inputmode="numeric" aria-label="Nombre de machines sur le cercle" value="{{ct.ncTxt}}" onChange="{{ct.setNc}}" onBlur="{{ct.blurNc}}" enterkeyhint="done" onKeyDown="{{ct.enter}}" style="min-width: 0; flex-grow: 1; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 18px; font-weight: 700; text-align: center; box-sizing: border-box"><button type="button" onClick="{{ct.ncPlus}}" aria-label="Une machine de plus" style="width: 40px; height: 44px; border-radius: 12px; border: 1px solid #2C3038; background: #20232A; color: #EEF0F3; font-size: 20px; flex-shrink: 0">+</button></div>
     </div>
   </section>
-  <section style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">DÉPART</span>
+  <section style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #9AA1AC">{{ct.startLbl}}</span>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
       <sc-for list="{{ct.startChips}}" as="sc" hint-placeholder-count="2"><button type="button" onClick="{{sc.pick}}" aria-pressed="{{sc.on}}" style="min-height: 40px; border-radius: 10px; padding: 6px 8px; font-size: 13px; font-weight: 600; text-align: center; line-height: 1.2; {{sc.style}}">{{sc.label}}</button></sc-for>
     </div>
@@ -1479,6 +1484,22 @@ input{font-family:'JetBrains Mono',monospace}
 
   <sc-if value="{{ct.isCircle}}" hint-placeholder-val="{{ false }}">
   <section style="border-radius: 14px; background: #131518; border: 1px solid #2C3038; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+    <sc-if value="{{ct.isHalfC}}" hint-placeholder-val="{{ false }}">
+    <div style="position: relative; width: 100%; aspect-ratio: 1 / 0.56; max-width: 360px; align-self: center; margin-bottom: 18px">
+      <div style="position: absolute; left: 8%; top: 14.29%; width: 84%; height: 75%; box-sizing: border-box; border-radius: 999px 999px 0 0; border: 6px double #9AA1AC; border-bottom: none"></div>
+      <span style="position: absolute; left: 50%; top: 25%; bottom: 10.71%; border-left: 1px dashed #FFB02088"></span>
+      <span style="position: absolute; top: 89.29%; left: 8%; right: 8%; border-top: 1px dashed #FFB02088"></span>
+      <span style="position: absolute; left: 50%; top: 89.29%; transform: translate(-50%, 6px); font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; color: #C5CAD2; background: #131518; padding: 0 4px; white-space: nowrap">{{ct.cDiam}}</span>
+      <span style="position: absolute; left: calc(50% + 5px); top: 27%; font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #FFB020">90°</span>
+      <span style="position: absolute; left: 8%; top: 89.29%; transform: translate(-50%, 14px); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #FFB020">0°</span>
+      <span style="position: absolute; left: 92%; top: 89.29%; transform: translate(-50%, 14px); font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 700; color: #FFB020">180°</span>
+      <sc-for list="{{ct.cpts}}" as="hp" hint-placeholder-count="5">
+        <span style="position: absolute; left: {{hp.x}}%; top: {{hp.y}}%; width: 16px; height: 16px; margin: -8px 0 0 -8px; border-radius: 5px; background: #7CC4FF; box-shadow: 0 0 0 2px #131518"></span>
+        <span style="position: absolute; left: {{hp.lx}}%; top: {{hp.ly}}%; transform: translate(-50%, -50%); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: #EEF0F3">{{hp.lbl}}</span>
+      </sc-for>
+    </div>
+    </sc-if>
+    <sc-if value="{{ct.isFullC}}" hint-placeholder-val="{{ true }}">
     <div style="position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 300px; align-self: center">
       <div style="position: absolute; left: 8%; top: 8%; width: 84%; height: 84%; box-sizing: border-box; border-radius: 50%; border: 6px double #9AA1AC"></div>
       <span style="position: absolute; left: 50%; top: 14%; bottom: 14%; border-left: 1px dashed #FFB02088"></span>
@@ -1490,6 +1511,7 @@ input{font-family:'JetBrains Mono',monospace}
         <span style="position: absolute; left: {{cp.lx}}%; top: {{cp.ly}}%; transform: translate(-50%, -50%); font-family: 'JetBrains Mono', monospace; font-size: 10.5px; font-weight: 700; color: #EEF0F3">{{cp.lbl}}</span>
       </sc-for>
     </div>
+    </sc-if>
     <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px">
       <sc-for list="{{ct.cStats}}" as="cs" hint-placeholder-count="4">
         <div style="border-radius: 10px; background: #17191D; padding: 8px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 11px; color: #9AA1AC">{{cs.k}}</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 15px">{{cs.v}}</span></div>
@@ -2178,7 +2200,8 @@ var NTOOL_LOG = [
   { date: '21/12/2026', items: [
     { t: 'Gestionnaire d’événements', d: 'Autre › Données : tous les événements par outil (récap élec, réseau, étiquettes, POWER), création commune, renommage, export et suppression ; suppression aussi dans Étiquettes projecteurs.' },
     { t: 'POWER : événements', d: 'Enregistrer et rouvrir des configs POWER (kit, alimentation, réglages) ; quantité de projecteurs saisissable au clavier.' },
-    { t: 'Bibliothèque', d: 'Ajout OXO PixyLine 150 et Kvant Architect W1500B (compté sur une 32 A tétra dédiée dans POWER).' }
+    { t: 'Bibliothèque', d: 'Ajout OXO PixyLine 150 et Kvant Architect W1500B (compté sur une 32 A tétra dédiée dans POWER).' },
+    { t: 'Cotation : demi-cercle', d: 'Mode Cercle : choix cercle ou demi-cercle (une machine à chaque bout ou demi-écart aux bouts).' }
   ] },
   { date: '20/12/2026', items: [
     { t: 'Export / import', d: 'Autre › Données : exporter des événements (récap élec, réseau, étiquettes) dans un fichier et les importer sur un autre téléphone ou PC.' },
@@ -2234,7 +2257,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '21/12/2026 à 12h41';
+var NTOOL_BUILD = '21/12/2026 à 12h48';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3181,7 +3204,7 @@ class Component extends DCLogic {
       offMinus: function () { var v = Math.max(0, Math.round((self.state.cot.off || 0) - 5)); setCot({ off: v, offTxt: String(v) }); },
       setOff: function (e) { var t = e.target.value, v = num(t); setCot(v !== null && v >= 0 ? { off: v, offTxt: t } : { offTxt: t }); },
       caption: fix ? nM + ' machines à ' + f2(eV) + U + ' d’entraxe, centrées : ' + (nM - 1) + ' × ' + f2(eV) + U + ' + 2 × ' + f2(offM) + U + ' de marge = ' + f2(L) + U + '.' : (ext ? nM + ' machines, la première à ' + f2(offM) + U + ' et la dernière à ' + f2(L - offM) + U + ' : ' : nM + ' machines, ' + nSeg + ' espaces égaux bouts compris : ') + nSeg + ' × ' + f2(gapV) + U + (offM > 0 ? ' + 2 × ' + f2(offM) + U + ' d’offset' : '') + ' = ' + f2(L) + U + '.' + (showLbl ? '' : ' Cotes masquées sur le schéma (trop serrées), voir les positions.'),
-      modes: [ { id: 'pts', label: 'Entre deux points', sub: 'Espaces égaux, bouts compris' }, { id: 'ext', label: 'Entre deux extrémités', sub: 'Une machine à chaque bout' }, { id: 'fix', label: 'Entraxe imposé', sub: 'Combien tiennent, centrées' }, { id: 'circle', label: 'Cercle', sub: 'Pont circulaire' } ].map(function (m) { var on = m.id === c0.mode; return { label: m.label, sub: m.sub, on: on, style: chipStyle(on), ic: on ? '#7CC4FF' : '#9AA1AC', isPts: m.id === 'pts', isExt: m.id === 'ext', isFix: m.id === 'fix', isCircle: m.id === 'circle', pick: function () { setCot({ mode: m.id, n: m.id === 'ext' ? Math.max(2, self.state.cot.n) : self.state.cot.n, nTxt: null }); } }; }),
+      modes: [ { id: 'pts', label: 'Entre deux points', sub: 'Espaces égaux, bouts compris' }, { id: 'ext', label: 'Entre deux extrémités', sub: 'Une machine à chaque bout' }, { id: 'fix', label: 'Entraxe imposé', sub: 'Combien tiennent, centrées' }, { id: 'circle', label: 'Cercle', sub: 'Cercle ou demi-cercle' } ].map(function (m) { var on = m.id === c0.mode; return { label: m.label, sub: m.sub, on: on, style: chipStyle(on), ic: on ? '#7CC4FF' : '#9AA1AC', isPts: m.id === 'pts', isExt: m.id === 'ext', isFix: m.id === 'fix', isCircle: m.id === 'circle', pick: function () { setCot({ mode: m.id, n: m.id === 'ext' ? Math.max(2, self.state.cot.n) : self.state.cot.n, nTxt: null }); } }; }),
       machines: posV.map(function (x) { return { x: L > 0 ? x / L * 100 : 0, col: axe ? sideCol(x - L / 2) : '#7CC4FF' }; }),
       segs: segList.map(function (g, i) { var isOff = offM > 0 && (i === 0 || i === segList.length - 1), w = L > 0 ? g[1] / L * 100 : 0; return { x: L > 0 ? g[0] / L * 100 : 0, w: w, label: f2(g[1]), labelStyle: (showLbl && w >= 9 ? '' : 'visibility: hidden') + (isOff ? '; color: #FFB020' : '') }; }),
       axeOn: axe, boutOn: !axe,
@@ -3206,8 +3229,10 @@ class Component extends DCLogic {
     };
     /* cercle : n machines réparties sur un pont circulaire de diamètre D (mesuré à l'axe des machines) */
     (function () {
-      var D = c0.D || 0, nc = Math.max(2, c0.nc || 2), step = 360 / nc, startA = c0.start === 'half' ? step / 2 : 0;
-      var perim = Math.PI * D, arc = perim / nc, chord = D * Math.sin(Math.PI / nc);
+      /* demi-cercle (shape 'half') : arrondi en haut, angles de 0° (bout gauche) à 180° (bout droit) ; hstart 'ends' = une machine à chaque bout, 'mid' = demi-écart aux bouts */
+      var D = c0.D || 0, nc = Math.max(2, c0.nc || 2), half = c0.shape === 'half', hMid = c0.hstart === 'mid';
+      var step = half ? (hMid ? 180 / nc : 180 / (nc - 1)) : 360 / nc, startA = half ? (hMid ? step / 2 : 0) : (c0.start === 'half' ? step / 2 : 0);
+      var perim = half ? Math.PI * D / 2 : Math.PI * D, arc = Math.PI * D * step / 360, chord = D * Math.sin(step * Math.PI / 360);
       var fdeg = function (a) { a = ((a % 360) + 360) % 360; return (Math.round(a * 10) / 10).toString().replace('.', ',') + '°'; };
       if (circ) { ct.gap = fdeg(step); ct.gapUnit = ''; ct.gapLabel = 'Angle entre machines'; ct.gapSub = 'Arc ' + f2(arc) + U + ' · corde ' + f2(chord) + U + ' entre deux machines'; ct.hasSub = true; }
       ct.dTxt = c0.dTxt; ct.nc = nc;
@@ -3216,16 +3241,20 @@ class Component extends DCLogic {
       ct.ncMinus = function () { setCot({ nc: Math.max(2, (self.state.cot.nc || 2) - 1), ncTxt: null }); };
       ct.ncTxt = c0.ncTxt != null ? c0.ncTxt : String(nc);
       ct.setNc = function (e) { var t = e.target.value.replace(/[^0-9]/g, '').slice(0, 3), v = parseInt(t, 10); setCot(v >= 2 && v <= 100 ? { nc: v, ncTxt: t } : { ncTxt: t }); };
-      ct.startChips = [{ id: 'top', label: 'Machine en haut (0°)' }, { id: 'half', label: 'Écart centré en haut' }].map(function (x) { var on = (c0.start || 'top') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ start: x.id }); } }; });
+      ct.shapeChips = [{ id: 'full', label: 'Cercle' }, { id: 'half', label: 'Demi-cercle' }].map(function (x) { var on = (c0.shape || 'full') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ shape: x.id }); } }; });
+      ct.isFullC = !half; ct.isHalfC = half; ct.startLbl = half ? 'RÉPARTITION' : 'DÉPART';
+      ct.startChips = half ? [{ id: 'ends', label: 'Une machine à chaque bout' }, { id: 'mid', label: 'Demi-écart aux bouts' }].map(function (x) { var on = (c0.hstart || 'ends') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ hstart: x.id }); } }; })
+        : [{ id: 'top', label: 'Machine en haut (0°)' }, { id: 'half', label: 'Écart centré en haut' }].map(function (x) { var on = (c0.start || 'top') === x.id; return { label: x.label, on: on, style: chipStyle(on), pick: function () { setCot({ start: x.id }); } }; });
       var pts = [];
       for (var i = 0; i < nc; i++) {
-        var a = startA + i * step, r = a * Math.PI / 180;
-        pts.push({ n: i + 1, x: 50 + 42 * Math.sin(r), y: 50 - 42 * Math.cos(r), lx: 50 + 49 * Math.sin(r), ly: 50 - 49 * Math.cos(r), lbl: nc <= 24 ? String(i + 1) : '', ang: fdeg(a), arcFrom: f2(i * arc) });
+        var a = startA + i * step, r = (half ? a - 90 : a) * Math.PI / 180, ky = half ? 100 / 56 : 1;
+        pts.push({ n: i + 1, x: 50 + 42 * Math.sin(r), y: (50 - 42 * Math.cos(r)) * ky, lx: 50 + 49 * Math.sin(r), ly: (50 - 49 * Math.cos(r)) * ky + (half && Math.cos(r) < 0.2 ? 6 : 0), lbl: nc <= 24 ? String(i + 1) : '', ang: half ? (Math.round(a * 10) / 10).toString().replace('.', ',') + '°' : fdeg(a), arcFrom: f2(i * arc) });
       }
       ct.cpts = pts;
       ct.cDiam = 'Ø ' + f2(D) + U;
-      ct.cStats = [{ k: 'Circonférence', v: f2(perim) + U }, { k: 'Arc entre machines', v: f2(arc) + U }, { k: 'Corde entre machines', v: f2(chord) + U }, { k: 'Rayon', v: f2(D / 2) + U }];
-      ct.cCaption = nc + ' machines tous les ' + fdeg(step) + ', machine 1 ' + (c0.start === 'half' ? 'à ' + fdeg(startA) + ' (un écart centré en haut)' : 'en haut à 0°') + ', sens des aiguilles d’une montre. Diamètre mesuré à l’axe des machines.';
+      ct.cStats = [{ k: half ? 'Demi-circonférence' : 'Circonférence', v: f2(perim) + U }, { k: 'Arc entre machines', v: f2(arc) + U }, { k: 'Corde entre machines', v: f2(chord) + U }, { k: 'Rayon', v: f2(D / 2) + U }];
+      ct.cCaption = half ? nc + ' machines sur un demi-cercle (arrondi en haut), tous les ' + fdeg(step) + (hMid ? ', demi-écart de ' + fdeg(startA) + ' (arc ' + f2(arc / 2) + U + ') à chaque bout' : ', une machine à chaque bout') + '. Angles depuis le bout gauche (0°) jusqu’au bout droit (180°), 90° au sommet. Diamètre mesuré à l’axe des machines.'
+        : nc + ' machines tous les ' + fdeg(step) + ', machine 1 ' + (c0.start === 'half' ? 'à ' + fdeg(startA) + ' (un écart centré en haut)' : 'en haut à 0°') + ', sens des aiguilles d’une montre. Diamètre mesuré à l’axe des machines.';
     })();
 
     /* ---------- RÉSEAU ---------- */
