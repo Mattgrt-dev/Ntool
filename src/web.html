@@ -3145,7 +3145,7 @@ var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog +
 var NTOOL_LOG = [
   { date: '22/12/2026', items: [
     { t: 'Étiquettes disjoncteurs', d: 'AR125 Auto 2 (Moyennes Magnum, 3 disjoncteurs par étiquette + diff de service Q19 / Q20) et AR63 Auto 2 (bandes de 1,8 cm à découper).' },
-    { t: 'Base d’armoires', d: 'Ajout de la PowerBox (32 A tétra, 6 PC16 solo, repiquage 32 A) ; PC solo possibles sur les 16 disjoncteurs de l’AR125 Auto 2.' },
+    { t: 'Base d’armoires', d: 'Ajout de la PowerBox (32 A tétra, 6 PC16 solo, repiquage 32 A, numérotée PBX1.1 > PBX1.2 > … quand on les ponte) ; PC solo possibles sur les 16 disjoncteurs de l’AR125 Auto 2.' },
     { t: 'Armoire repiquée', d: 'Étiquettes armoire et disjoncteurs : n° de disjoncteur - armoire mère - lieu, alim générale en petit.' }
   ] },
   { date: '21/12/2026', items: [
@@ -3209,7 +3209,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '22/12/2026 à 08h18';
+var NTOOL_BUILD = '22/12/2026 à 08h22';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3501,7 +3501,7 @@ function elFix(o) {
     (o.multis || []).forEach(function (m) { if (m.cab === c.id && m.kind === 'pc16' && m.svc != null && m.pcm == null) { if (m.svc < 10) m.pcm = m.svc; m.svc = null; } });
     (o.cabs || []).forEach(function (k) { if (k.rep && k.rep.cab === c.id && k.rep.si === 10) k.rep.si = 0; }); });
   o.groups = o.groups || [];
-  o.cabs = (o.cabs || []).map(function (c) { var a = c.arr === 'pl250' ? '250' : (c.arr === 'pl400' ? '400' : (c.arr || '')); return elCabSync({ id: c.id, acc: !!c.acc, accName: c.accName || '', sfx: !!c.sfx, pyro: !!c.pyro, rep: c.rep || null, der: c.der || '', db: c.db || '', cfg: c.cfg || '', conn: c.conn || '', name: c.name || '', pos: c.pos || c.lieu || '', src: c.src || '', alim: c.alim || '', arr: a, outKind: c.outKind || 'h8', nOut: c.nOut || 0, svc: c.svc || [], svcOpts: c.svcOpts || [] }); });
+  o.cabs = (o.cabs || []).map(function (c) { var a = c.arr === 'pl250' ? '250' : (c.arr === 'pl400' ? '400' : (c.arr || '')); return elCabSync({ id: c.id, acc: !!c.acc, accName: c.accName || '', sfx: !!c.sfx, pyro: !!c.pyro, rep: c.rep || null, der: c.der || '', db: c.db || '', cfg: c.cfg || '', conn: c.conn || '', name: c.name || '', pbxN: c.pbxN || '', pos: c.pos || c.lieu || '', src: c.src || '', alim: c.alim || '', arr: a, outKind: c.outKind || 'h8', nOut: c.nOut || 0, svc: c.svc || [], svcOpts: c.svcOpts || [] }); });
   o.multis = (o.multis || []).map(function (m) { m.out = m.out || 0; if (m.base == null) m.base = m.name || ''; m.kind = elKind(m); m.np = m.kind === 'pc16' ? 1 : (m.kind === 'hyb' ? Math.max(1, (m.prises || []).length) : (m.kind === 'h8' ? 8 : 6)); m.prises = (m.prises || []).map(function (p) { p.cal = p.cal || 16; p.items = p.items || []; return p; }); return m; });
   return o;
 }
@@ -3580,6 +3580,14 @@ function elFx(t, fid) { if (fid && FX[fid] && FX[fid].p) return FX[fid]; var n =
 function elCabPer(c) { return c && (c.outKind === 'soca' || c.outKind === 'h6') ? 6 : 8; }
 function elOutLabel(k) { var x = CAB_OUT.filter(function (y) { return y[0] === k; })[0]; return x ? x[1] : 'Harting 8'; }
 function elCabName(c) { return c ? [c.name || 'Armoire', c.pos, c.alim].filter(function (x) { return x && String(x).trim(); }).join(' - ') : ''; }
+/* PowerBox : n° PBXn.k — n = n° de ligne (saisi sur la PowerBox de tête, sinon dans l'ordre des PowerBox de tête), k = rang dans la chaîne de repiquages (PBX1.1 > PBX1.2 > …) */
+function elIsPbx(c) { return !!(c && c.db === 'powerbox'); }
+function elPbxNum(c, cabs) { if (!elIsPbx(c)) return ''; var by = {}; (cabs || []).forEach(function (y) { by[y.id] = y; }); var k = 1, x = c, seen = {};
+  var up = function (y) { return y.rep && by[y.rep.cab] && elIsPbx(by[y.rep.cab]) ? by[y.rep.cab] : null; };
+  while (up(x) && !seen[x.id]) { seen[x.id] = 1; x = up(x); k++; }
+  var n = parseInt(x.pbxN, 10); if (!(n > 0)) { var roots = (cabs || []).filter(function (y) { return elIsPbx(y) && !up(y); }), used = {}, a = 0; roots.forEach(function (y) { var v = parseInt(y.pbxN, 10); if (v > 0) used[v] = 1; });
+    for (var i = 0; i < roots.length; i++) { if (parseInt(roots[i].pbxN, 10) > 0) continue; do { a++; } while (used[a]); if (roots[i].id === x.id) { n = a; break; } } }
+  return 'PBX' + (n || 1) + '.' + k; }
 function elArrLabel(a) { var x = CAB_ARR.filter(function (y) { return y[0] === a; })[0]; return x ? x[1] : (a ? a + ' A' : ''); }
 /* prises d'une armoire sur lesquelles on peut repiquer une autre armoire (pas les PC16 ni le mono) */
 function elRepOuts(c) { var l = c.svcOpts && c.svcOpts.length ? c.svcOpts : (c.svc || []).map(function (v) { return v.label || ''; }), u = elSvcOpts(l);
@@ -5507,10 +5515,10 @@ class Component extends DCLogic {
         dbInfo: dbt ? ['Arrivée ' + elArrTxt(c), (function (n) { return n + ' sortie' + (n > 1 ? 's' : '') + ' ' + elOutLabel(c.outKind) + (n < c.nOut ? ' (sur ' + c.nOut + ', les autres non câblées)' : ''); })(elOuts(c).filter(Boolean).length), dbt.note ? '⚠ ' + dbt.note : '', dbt.svcAuto ? 'N° des prises de service provisoires (à la suite des multis), à confirmer' : ''].filter(Boolean).join('\n') : '',
         hasCfg: !!(dbt && dbt.cfgs), cfg: c.cfg || '', cfgs: dbt && dbt.cfgs ? dbt.cfgs.map(function (g) { return { v: g.k, label: g.label }; }) : [],
         setCfg: function (e) { var v = e.target.value; elUpd(function (n2) { var x = n2.cabs[ci]; x.cfg = v; elCabSync(x); n2.multis.forEach(function (m) { if (m.cab !== x.id) return; m.kind = x.outKind; m.np = x.outKind === 'h8' ? 8 : 6; while (m.prises.length < m.np) m.prises.push(elPrise()); if (!elOutOk(x, m.out)) m.out = 0; }); }); },
-        info: [elSrcOf(c) ? 'Source : ' + elSrcOf(c) : '', elRepParent(c) ? 'Repiquage depuis ' + elCabName(elRepParent(c)) + ' · prise ' + c.rep.label : '', c.arr ? 'Arrivée ' + elArrTxt(c) + (c.der ? ' → ' + elArrLabel(c.der) : '') : '', (function (n) { return n ? n + ' sortie' + (n > 1 ? 's' : '') + ' ' + elOutLabel(c.outKind) : ''; })(elOuts(c).filter(Boolean).length), c.svc.length ? c.svc.length + ' prise' + (c.svc.length > 1 ? 's' : '') + ' de service' : ''].filter(Boolean).join(' · ') || 'Arrivée et sorties à renseigner',
+        info: [elIsPbx(c) ? elPbxNum(c, EL.cabs) : '', elSrcOf(c) ? 'Source : ' + elSrcOf(c) : '', elRepParent(c) ? 'Repiquage depuis ' + elCabName(elRepParent(c)) + ' · prise ' + c.rep.label : '', c.arr ? 'Arrivée ' + elArrTxt(c) + (c.der ? ' → ' + elArrLabel(c.der) : '') : '', (function (n) { return n ? n + ' sortie' + (n > 1 ? 's' : '') + ' ' + elOutLabel(c.outKind) : ''; })(elOuts(c).filter(Boolean).length), c.svc.length ? c.svc.length + ' prise' + (c.svc.length > 1 ? 's' : '') + ' de service' : ''].filter(Boolean).join(' · ') || 'Arrivée et sorties à renseigner',
         count: nm + ' multi' + (nm > 1 ? 's' : '') + ' branché' + (nm > 1 ? 's' : ''), open: open, arrow: open ? 'transform: rotate(180deg)' : '', frame: open ? 'border-color: #7CC4FF' : '',
         toggle: function () { self.setState({ elCabOpen: open ? null : c.id, elConfirm: null }); },
-        fields: [cf('name', 'NOM DE L’ARMOIRE', 'ex. Armoire A, TGBT')], fields2: [cf('alim', 'ALIMENTATION (CE QU’ELLE ALIMENTE)', 'ex. Ponts lumière, Face, Contres')],
+        fields: [cf('name', 'NOM DE L’ARMOIRE', 'ex. Armoire A, TGBT')], fields2: [cf('alim', 'ALIMENTATION (CE QU’ELLE ALIMENTE)', 'ex. Ponts lumière, Face, Contres')].concat(elIsPbx(c) && !(elRepParent(c) && elIsPbx(elRepParent(c))) ? [cf('pbxN', 'N° DE LIGNE POWERBOX (PBX' + (c.pbxN || 'n') + '.1 > .2 > …)', 'Auto : ' + elPbxNum(c, EL.cabs).replace(/\.1$/, '').replace('PBX', ''))] : []),
         pos: c.pos || '', setPos: cm(function (x, v) { x.pos = v; }), hasPosChips: elPosList.length > 0,
         posChips: elPosList.map(function (t) { var on = c.pos === t; return { label: t, on: on, style: chipStyle(on), pick: cm(function (x) { x.pos = on ? '' : t; }) }; }),
         src: elRepParent(c) ? elSrcOf(c) : (c.src || ''), setSrc: cm(function (x, v) { x.src = v; if (x.rep) x.rep = null; }),
@@ -5558,11 +5566,12 @@ class Component extends DCLogic {
     if (s.elPick) { var pq0 = elNorm(s.elPickQ || ''); elPickF = FX_ORDER.filter(function (k) { var f = FX[k]; return f && f.p && (!pq0 || elNorm(f.brand + ' ' + f.name).indexOf(pq0) >= 0); }).slice(0, 60); }
     /* étiquettes « Identification armoire » (Magnum - Grande Étiquette 21 × 6 cm) */
     var elEtqLabel = function (c) { var t = elDb(c), g = elDbCfg(t, c.cfg), pa = elRepParent(c), ev = (EL.event && EL.event.name) || '';
-      var arr = c.der ? elArrLabel(c.der) + ' (déclassée)' : elArrTxt(c), model = t ? t.name + (g ? ' · ' + g.label : '') : '';
+      var arr = c.der ? elArrLabel(c.der) + ' (déclassée)' : elArrTxt(c), model = t ? t.name + (g ? ' · ' + g.label : '') + (elIsPbx(c) ? ' ' + elPbxNum(c, EL.cabs) : '') : '';
       return { ev: ev, head: 'IDENTIFICATION ARMOIRE' + (ev ? ' · ' + ev.toUpperCase() : ''), name: (c.name || (t && t.name) || 'Armoire') + (c.pos ? ' - ' + c.pos : ''), model: model, arr: arr, modelLine: (model ? 'Modèle : ' + model : 'Armoire hors base') + (arr ? '   ·   Arrivée ' + arr : ''),
         der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxOn(c, 'pyro') ? 'SFX - PYRO' : (elFxOn(c, 'sfx') ? 'SFX' : ''), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
         /* armoire repiquée : SOURCE = n° de disjoncteur - armoire mère - lieu, puis l'alim générale en petit */
-        src: pa ? [(function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label), pa.name || 'Armoire', pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
+        /* repiquage sur une PowerBox : 32A - PBXn.k - lieu */
+        src: pa && elIsPbx(pa) ? [((/(\d+)\s*A\b/.exec((c.rep && c.rep.label) || '') || [0, '32'])[1]) + 'A', elPbxNum(pa, EL.cabs), pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : pa ? [(function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label), pa.name || 'Armoire', pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
         rep: pa ? 'Alim générale : ' + (elSrcOf(c) || '—') : '', hasRep: !!pa, alim: c.alim || '—' }; };
     /* étiquettes « Identification disjoncteurs » : XR48 (bandes multi 31,4 × 2 cm, service mono 8 × 2 cm, service tri 8 × 2 cm)
        et AR41 Auto / AR32 Auto 1 / AR Auto 1 MK2 (grande étiquette Magnum 21 × 6 cm, 8 disjoncteurs)
@@ -5585,7 +5594,7 @@ class Component extends DCLogic {
           if (!elOutOk(c, m.out)) return;
           m.prises.slice(0, m.np).forEach(function (p, pi) { var b = elBrkOf(c, m.out, pi); if (b) byQ[b.q] = elDisjCell(m, mi, p, pi); }); });
         (c.svc || []).forEach(function (v) { if (v.si != null && !bySi[v.si]) bySi[v.si] = { name: v.what || '', ids: '', tag: '', used: !!v.what }; });
-        EL.cabs.forEach(function (k) { if (k.rep && k.rep.cab === c.id) bySi[k.rep.si] = { name: [k.name || 'Armoire', k.pos].filter(function (x) { return x && String(x).trim(); }).join(' - '), ids: 'Repiquage', model: k.alim ? 'Alimente : ' + k.alim : '', tag: elFxOn(k, 'pyro') ? 'PYRO' : (elFxOn(k, 'sfx') ? 'SFX' : ''), used: true }; });
+        EL.cabs.forEach(function (k) { if (k.rep && k.rep.cab === c.id) bySi[k.rep.si] = { name: (elIsPbx(k) ? [elPbxNum(k, EL.cabs), k.pos] : [k.name || 'Armoire', k.pos]).filter(function (x) { return x && String(x).trim(); }).join(' - '), ids: 'Repiquage', model: k.alim ? 'Alimente : ' + k.alim : '', tag: elFxOn(k, 'pyro') ? 'PYRO' : (elFxOn(k, 'sfx') ? 'SFX' : ''), used: true }; });
         var cell = function (q, d) { d = d || {}; return { q: q, name: d.name || '', ids: d.ids || '', model: d.model || '', free: !!d.free, tag: d.tag || '', used: !!d.used }; };
         var push = function (kind, title, w, h, cells, geo) { if (!withEmpty && !cells.some(function (x) { return x.used; })) return; out.push(Object.assign({ cab: cn, kind: kind, title: title, w: w, h: h, cells: cells }, geo || {})); };
         if (t.id === 'xr48') {
