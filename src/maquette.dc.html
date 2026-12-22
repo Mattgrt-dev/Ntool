@@ -2210,7 +2210,7 @@ var NTOOL_LOG = [
   { date: '22/12/2026', items: [
     { t: 'Étiquettes disjoncteurs', d: 'AR125 Auto 2 (Moyennes Magnum, 3 disjoncteurs par étiquette + diff de service Q19 / Q20) et AR63 Auto 2 (bandes de 1,8 cm à découper).' },
     { t: 'Base d’armoires', d: 'Ajout de la PowerBox (32 A tétra, 6 PC16 solo, repiquage 32 A) ; PC solo possibles sur les 16 disjoncteurs de l’AR125 Auto 2.' },
-    { t: 'Armoire repiquée', d: 'Étiquettes armoire et disjoncteurs : armoire mère - lieu - n° de prise, alim générale en petit.' }
+    { t: 'Armoire repiquée', d: 'Étiquettes armoire et disjoncteurs : n° de disjoncteur - armoire mère - lieu, alim générale en petit.' }
   ] },
   { date: '21/12/2026', items: [
     { t: 'Gestionnaire d’événements', d: 'Autre › Données : tous les événements par outil (récap élec, réseau, étiquettes, POWER), création commune, renommage, export et suppression ; suppression aussi dans Étiquettes projecteurs.' },
@@ -2273,7 +2273,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '22/12/2026 à 08h13';
+var NTOOL_BUILD = '22/12/2026 à 08h18';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4625,8 +4625,8 @@ class Component extends DCLogic {
       var arr = c.der ? elArrLabel(c.der) + ' (déclassée)' : elArrTxt(c), model = t ? t.name + (g ? ' · ' + g.label : '') : '';
       return { ev: ev, head: 'IDENTIFICATION ARMOIRE' + (ev ? ' · ' + ev.toUpperCase() : ''), name: (c.name || (t && t.name) || 'Armoire') + (c.pos ? ' - ' + c.pos : ''), model: model, arr: arr, modelLine: (model ? 'Modèle : ' + model : 'Armoire hors base') + (arr ? '   ·   Arrivée ' + arr : ''),
         der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxOn(c, 'pyro') ? 'SFX - PYRO' : (elFxOn(c, 'sfx') ? 'SFX' : ''), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
-        /* armoire repiquée : SOURCE = armoire mère - lieu - n° de prise, puis l'alim générale en petit */
-        src: pa ? [pa.name || 'Armoire', pa.pos, (function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label)].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
+        /* armoire repiquée : SOURCE = n° de disjoncteur - armoire mère - lieu, puis l'alim générale en petit */
+        src: pa ? [(function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label), pa.name || 'Armoire', pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
         rep: pa ? 'Alim générale : ' + (elSrcOf(c) || '—') : '', hasRep: !!pa, alim: c.alim || '—' }; };
     /* étiquettes « Identification disjoncteurs » : XR48 (bandes multi 31,4 × 2 cm, service mono 8 × 2 cm, service tri 8 × 2 cm)
        et AR41 Auto / AR32 Auto 1 / AR Auto 1 MK2 (grande étiquette Magnum 21 × 6 cm, 8 disjoncteurs)
