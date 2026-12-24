@@ -2033,8 +2033,8 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden"><span style="transform: rotate(-90deg); font-weight: 700; font-size: 2cqw; letter-spacing: 0.2cqw; white-space: nowrap">ARMOIRE</span></div>
           <div style="padding: 1.3cqw 1.6cqw; display: flex; flex-direction: column; gap: 0.5cqw; min-width: 0">
             <span style="font-size: 1.5cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.head}}</span>
-            <span style="font-size: 5cqw; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.name}}</span>
-            <span style="font-size: 4.8cqw; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.modelLine}}</span>
+            <span style="font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lb.bNS}}">{{lb.name}}</span>
+            <div style="display: flex; flex-direction: column; min-width: 0"><sc-for list="{{lb.bL}}" as="lbm" hint-placeholder-count="1"><span style="font-weight: 800; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lb.bMS}}">{{lbm.t}}</span></sc-for></div>
             <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for></div><sc-if value="{{lb.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 4.6cqw; display: flex; align-items: center; justify-content: center; {{lb.fxStyle}}"><span style="font-weight: 800; font-size: 2.4cqw; letter-spacing: 0.2cqw; padding: 0 1cqw; {{lb.fxTxt}}">{{lb.fx}}</span></span></sc-if>
             <div style="margin-top: auto; border: 0.25cqw solid #000000; padding: 0.5cqw 0.9cqw; min-width: 0"><div style="font-size: 1cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SOURCE<sc-if value="{{lb.hasRep}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400">   ·   {{lb.rep}}</span></sc-if></div><div style="font-size: 2.6cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.src}}</div></div>
           </div>
@@ -2053,8 +2053,8 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="background: #000000; color: #FFFFFF; display: flex; align-items: center; justify-content: center; overflow: hidden"><span style="transform: rotate(-90deg); font-weight: 700; font-size: 2.6cqw; white-space: nowrap">ARMOIRE</span></div>
           <div style="padding: 1.6cqw 2.4cqw 1.2cqw; display: flex; flex-direction: column; gap: 0.6cqw; min-width: 0">
             <span style="font-size: 1.9cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.head}}</span>
-            <span style="font-size: 6.6cqw; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.name}}</span>
-            <span style="font-size: 4.4cqw; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.modelLine}}</span>
+            <span style="font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lm.dNS}}">{{lm.name}}</span>
+            <div style="display: flex; flex-direction: column; min-width: 0"><sc-for list="{{lm.dL}}" as="lmm" hint-placeholder-count="1"><span style="font-weight: 800; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lm.dMS}}">{{lmm.t}}</span></sc-for></div>
             <div style="display: flex; gap: 1cqw; flex-wrap: wrap"><sc-if value="{{lm.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 2.6cqw; padding: 0.2cqw 1cqw">{{lm.der}}</span></sc-if><sc-for list="{{lm.tags}}" as="lmt" hint-placeholder-count="0"><span style="border: 0.4cqw solid #000000; font-weight: 700; font-size: 2.6cqw; padding: 0 1cqw">{{lmt.t}}</span></sc-for></div>
             <sc-if value="{{lm.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 6cqw; display: flex; align-items: center; justify-content: center; {{lm.fxStyle}}"><span style="font-weight: 800; letter-spacing: 0.2cqw; padding: 0 1.4cqw; {{lm.fxTxt}}">{{lm.fx}}</span></span></sc-if>
             <div style="margin-top: auto; border-top: 0.4cqw solid #000000; padding-top: 0.6cqw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2cqw">
@@ -2919,9 +2919,10 @@ function planConvert(pages, pageNums) {
     var x0 = 9, x1 = 102, fw = x1 - x0;
     pg.drawRectangle({ x: 1 * MM, y: 1 * MM, width: W - 2 * MM, height: H - 2 * MM, borderColor: bk, borderWidth: 1.3 });
     tx(l.head, x0, 2.6, 5.5, B0, '#000000', fw);
-    tx(l.name, x0, 5.2, 17, B0, '#000000', fw, 9);
-    tx(l.modelLine, x0, 11.6, 13, B0, '#000000', fw, 6);
-    var yy = 16.2, hasB = !!(l.der || (l.tags || []).length), bx = x0;
+    var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], 13, 17, fw, 28 - (hasB ? 6 : 0) - (l.fx ? 7.5 : 0) - 5.2);
+    tx(l.name, x0, 5.2, mf.ns, B0, '#000000', fw, 9);
+    mf.lines.forEach(function (t, k) { tx(t, x0, mf.y0 + 5.2 + k * mf.lh, mf.s, B0, '#000000', fw, 6); });
+    var yy = Math.max(16.2, 5.2 + mf.y0 + mf.lines.length * mf.lh + 0.4), bx = x0;
     if (hasB) {
       if (l.der) { var dw = B0.widthOfTextAtSize(clean(l.der), 7) / MM + 3; pg.drawRectangle({ x: bx * MM, y: H - (yy + 4) * MM, width: dw * MM, height: 4 * MM, color: bk }); tx(l.der, bx + 1.5, yy + 0.95, 7, B0, '#FFFFFF', dw); bx += dw + 1.5; }
       (l.tags || []).forEach(function (g) { var tw = Math.min(B0.widthOfTextAtSize(clean(g.t), 7) / MM + 3, x1 - bx); pg.drawRectangle({ x: bx * MM, y: H - (yy + 4) * MM, width: tw * MM, height: 4 * MM, borderColor: bk, borderWidth: 0.9 }); tx(g.t, bx + 1.5, yy + 0.95, 7, B0, '#000000', tw - 2); bx += tw + 1.5; });
@@ -2946,8 +2947,15 @@ function planConvert(pages, pageNums) {
     pg.drawRectangle({ x: 1 * MM, y: 1 * MM, width: 5.6 * MM, height: H - 2 * MM, color: bk });
     pg.drawText('ARMOIRE', { x: 4.9 * MM, y: (20 - B0.widthOfTextAtSize('ARMOIRE', 8) / MM / 2) * MM, size: 8, font: B0, color: wh, rotate: PDFLib.degrees(90) });
   }
+  /* multis sur plusieurs lignes : plus grande taille s (pt) qui tient dans la hauteur hMax (mm) sous le titre, le titre rétrécit un peu avec */
+  function fitM(toks, sMax, nMax, wMax, hMax) { var F = fitM.font, r = null;
+    for (var s = sMax; s >= Math.max(7, sMax * 0.42); s -= 0.5) { var ns = Math.max(nMax * 0.7, Math.min(nMax, s * nMax / sMax + (sMax - s) * 0.4)), lines = [], cur = '';
+      toks.forEach(function (t) { var nx = cur ? cur + '  ·  ' + t : t; if (cur && F.widthOfTextAtSize(nx.replace(/[^\x20-\x7E\u00A0-\u00FF]/g, '?'), s) / MM > wMax) { lines.push(cur); cur = t; } else cur = nx; }); if (cur) lines.push(cur);
+      var lh = s * 0.3528 * 1.12, y0 = ns * 0.3528 * 1.02; r = { s: s, ns: ns, lines: lines, lh: lh, y0: y0 }; if (y0 + lines.length * lh <= hMax) break; }
+    return r || { s: sMax, ns: nMax, lines: [], lh: 0, y0: nMax * 0.36 }; }
   async function etqPdf(p) {
     var doc = await PDFLib.PDFDocument.create(), R0 = await doc.embedFont(PDFLib.StandardFonts.Helvetica), B0 = await doc.embedFont(PDFLib.StandardFonts.HelveticaBold);
+    fitM.font = B0;
     if (p.fmt === 'mid') { p.labels.forEach(function (l) { etqMid(doc, R0, B0, l); }); return await doc.save(); }
     var W = 210 * MM, H = 60 * MM;
     p.labels.forEach(function (l) {
@@ -2960,9 +2968,9 @@ function planConvert(pages, pageNums) {
       pg.drawText('ARMOIRE', { x: 7.6 * MM, y: (30 - B0.widthOfTextAtSize('ARMOIRE', 11) / MM / 2) * MM, size: 11, font: B0, color: hex('#FFFFFF'), rotate: PDFLib.degrees(90) });
       // zone gauche
       tx(l.head, 14, 4.5, 8, B0, '#000000', 112);
-      tx(l.name, 14, 10, 30, B0, '#000000', 113, 14);
-      var hasB = !!(l.der || (l.tags || []).length), y3 = 21;
-      tx(l.modelLine, 14, y3, l.fx && hasB ? 17 : 24, B0, '#000000', 113, 9);
+      var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], l.fx && hasB ? 17 : 24, 30, 113, (hasB ? (l.fx ? 26.2 : 30.5) : (l.fx ? 29.5 : 41)) - 10);
+      tx(l.name, 14, 10, mf.ns, B0, '#000000', 113, 14);
+      mf.lines.forEach(function (t, k) { tx(t, 14, 10 + mf.y0 + k * mf.lh, mf.s, B0, '#000000', 113, 8); });
       // badges DÉCLASSÉE / ACCUEIL (au-dessus du bandeau SFX / PYRO s'il y en a un)
       var bTop = l.fx ? 26.6 : 31, bH = l.fx ? 5 : 6, bS = l.fx ? 9 : 10, bx = 14;
       if (l.der) { var dw = B0.widthOfTextAtSize(clean(l.der), bS) / MM + 4; pg.drawRectangle({ x: 14 * MM, y: H - (bTop + bH) * MM, width: dw * MM, height: bH * MM, color: hex('#000000') }); tx(l.der, 16, bTop + (bH - bS * 0.2536) / 2 - 0.2, bS, B0, '#FFFFFF', 100); bx += dw + 2; }
@@ -3003,8 +3011,8 @@ function planConvert(pages, pageNums) {
     var cell = function (w, inner, o) { o = o || {}; return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (o.borders || '') + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + (o.dir ? '<w:textDirection w:val="' + o.dir + '"/>' : '') + '<w:vAlign w:val="' + (o.v || 'top') + '"/></w:tcPr>' + inner + '</w:tc>'; };
     var mid = p.fmt === 'mid';
     var body = mid ? p.labels.map(function (l, i) {
-      var c2 = par(run(l.head, 5.5, { b: true })) + par(run(l.name, 14, { b: true })) +
-        par(run(l.modelLine, 13, { b: true })) +
+      var nL = l.nLines || 1, c2 = par(run(l.head, 5.5, { b: true })) + par(run(l.name, nL > 1 ? 11 : 14, { b: true })) +
+        par(run(l.modelLine, nL > 2 ? 8 : (nL > 1 ? 10 : 13), { b: true })) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 7, { b: true, c: 'FFFFFF', hl: '000000' }) + run(' ', 7) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 7, { b: true }) + run(' ', 7); }).join(''), { before: 20 }) : '') +
         (l.fx ? (l.pyro ? par(run('//////  ' + l.fx + '  //////', 10, { b: true }), { before: 20, jc: 'center', box: true }) : par(run(l.fx, 12, { b: true, c: 'FFFFFF' }), { before: 20, jc: 'center', pat: 'solid' })) : '') +
         par(run('SOURCE : ', 6, { b: true }) + run(l.src || '—', 8, { b: true }) + run('   ·   MÉTIER : ', 6, { b: true }) + run(l.metier || '—', 8, { b: true }), { before: 40 }) + (l.rep ? par(run(l.rep, 5)) : '');
@@ -3012,8 +3020,8 @@ function planConvert(pages, pageNums) {
         '<w:tblGrid><w:gridCol w:w="340"/><w:gridCol w:w="5443"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="2020" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
         cell(340, par(run('ARMOIRE', 7, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(5443, c2) + '</w:tr></w:tbl>';
     }).join('') + tiny(false) : p.labels.map(function (l, i) {
-      var left = par(run(l.head, 8, { b: true, c: '000000' })) + par(run(l.name, 26, { b: true }), { before: 40 }) +
-        par(run(l.modelLine, 24, { b: true }), { before: 40 }) +
+      var nL = l.nLines || 1, left = par(run(l.head, 8, { b: true, c: '000000' })) + par(run(l.name, nL > 1 ? 21 : 26, { b: true }), { before: 40 }) +
+        par(run(l.modelLine, nL > 2 ? 14 : (nL > 1 ? 18 : 24), { b: true }), { before: 40 }) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 10, { b: true, c: 'FFFFFF', hl: '000000' }) + run('  ', 10) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 10, { b: true }) + run('  ', 10); }).join(''), { before: 40 }) : '') +
         (l.fx ? (l.pyro ? par(run('////////  ' + l.fx + '  ////////', 16, { b: true }), { before: 60, jc: 'center', box: true }) : par(run(l.fx, 18, { b: true, c: 'FFFFFF' }), { before: 60, jc: 'center', pat: 'solid' })) : '') +
         par(run('SOURCE' + (l.rep ? '   ·   ' + l.rep : ''), 6, { b: true, c: '000000' }), { before: 100, box: true }) + par(run(l.src || '—', 13, { b: true }), { box: true });
@@ -3271,7 +3279,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '24/12/2026 à 06h26';
+var NTOOL_BUILD = '24/12/2026 à 06h34';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -5653,7 +5661,7 @@ class Component extends DCLogic {
       /* titre = ce qu'elle alimente ; dessous, en gros : les multis branchés (sans les PC16 seules) */
       var mlt = EL.multis.map(function (m, mi) { return { m: m, mi: mi }; }).filter(function (x) { return x.m.cab === c.id && x.m.kind !== 'pc16'; }).sort(function (a, b) { return (a.m.out || 99) - (b.m.out || 99); })
         .map(function (x) { var lx = String(x.m.lxn || '').trim(); return lx ? (String(x.m.lxp || '').trim() || 'LX') + '_' + lx : elMName(x.m, x.mi); });
-      return { ev: ev, head: (model || 'Armoire') + (ev ? ' - ' + ev : ''), name: (c.alim && String(c.alim).trim()) || nm || model || 'Armoire', multis: mlt.join('  ·  '), place: nm, model: model, arr: arr, metier: mt.length ? mt.join(' · ') : '—', hasMetier: mt.length > 0,
+      return { ev: ev, head: (model || 'Armoire') + (ev ? ' - ' + ev : ''), name: (c.alim && String(c.alim).trim()) || nm || model || 'Armoire', multis: mlt.join('  ·  '), multisL: mlt, place: nm, model: model, arr: arr, metier: mt.length ? mt.join(' · ') : '—', hasMetier: mt.length > 0,
         /* métier en grand dans toute la case de droite : une ligne par métier, taille selon le nombre de lignes et la longueur du mot */
         metierL: (mt.length ? mt : ['—']).map(function (w) { var sz = mt.length ? Math.min([8, 6, 4.8, 3.8][Math.min(mt.length, 4) - 1], 30 / (Math.max(w.length, 2) * 0.68)) : 4; return { t: w, style: 'font-size: ' + (Math.round(sz * 10) / 10) + 'cqw' }; }),
         der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxOn(c, 'pyro') ? 'SFX - PYRO' : (elFxOn(c, 'sfx') ? 'SFX' : ''), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
@@ -5661,7 +5669,13 @@ class Component extends DCLogic {
         /* repiquage sur une PowerBox : 32A - PBXn.k - lieu */
         src: pa && elIsPbx(pa) ? [((/(\d+)\s*A\b/.exec((c.rep && c.rep.label) || '') || [0, '32'])[1]) + 'A', elPbxNum(pa, EL.cabs), pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : pa ? [(function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label), pa.name || 'Armoire', pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
         rep: pa ? 'Alim générale : ' + (elSrcOf(c) || '—') : '', hasRep: !!pa, alim: c.alim || '—' }; };
-    var elEtqLabelFull = function (c) { var l = elEtqLabel(c); l.modelLine = l.multis; return l; };
+    /* multis sur plusieurs lignes : on prend la plus grande taille qui tient dans le cadre (le titre « alimente » rétrécit un peu s'il le faut) */
+    var elWrapToks = function (toks, cpl) { var out = [], cur = ''; toks.forEach(function (t) { var nx = cur ? cur + ' · ' + t : t; if (cur && nx.length > cpl) { out.push(cur); cur = t; } else cur = nx; }); if (cur) out.push(cur); return out; };
+    var elFitMultis = function (toks, W, avail, sMax, nMax) { var best = null; for (var s = sMax; s >= sMax * 0.42; s -= 0.1) { var ns = Math.max(nMax * 0.7, Math.min(nMax, s * (nMax / sMax) + (sMax - s) * 0.15)), lines = elWrapToks(toks, Math.max(4, Math.floor(W / (0.6 * s)))), h = ns * 1.05 + lines.length * s * 1.08; best = { s: s, ns: ns, lines: lines }; if (h <= avail) break; }
+      return { lines: (best ? best.lines : []).map(function (t) { return { t: t }; }), mS: 'font-size: ' + (best ? Math.round(best.s * 10) / 10 : sMax) + 'cqw', nS: 'font-size: ' + (best ? Math.round(best.ns * 10) / 10 : nMax) + 'cqw', n: best ? best.lines.length : 0 }; };
+    var elEtqLabelFull = function (c) { var l = elEtqLabel(c), hb = !!(l.hasDer || (l.tags || []).length), m = l.multisL || [];
+      var b = elFitMultis(m, 56, 17.2 - (hb ? 2.6 : 0) - (l.hasFx ? 5.1 : 0), 4.8, 5), d = elFitMultis(m, 88, 21 - (hb ? 3.6 : 0) - (l.hasFx ? 6.6 : 0), 4.4, 6.6);
+      l.modelLine = l.multis; l.bL = b.lines; l.bMS = b.mS; l.bNS = b.nS; l.dL = d.lines; l.dMS = d.mS; l.dNS = d.nS; l.nLines = b.n; return l; };
     /* étiquettes « Identification disjoncteurs » : XR48 (bandes multi 31,4 × 2 cm, service mono 8 × 2 cm, service tri 8 × 2 cm)
        et AR41 Auto / AR32 Auto 1 / AR Auto 1 MK2 (grande étiquette Magnum 21 × 6 cm, 8 disjoncteurs)
        AR125 Auto 2 : Moyennes Magnum 10,5 × 4 cm, 3 disjoncteurs de 3,5 cm par étiquette (zones Q1–Q11 de 45 cm et Q12–Q18 de 28 cm) + 1 Moyenne pour les diff de service Q19 (63 A) · Q20 (32 A)
