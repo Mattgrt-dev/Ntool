@@ -2337,7 +2337,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '24/12/2026 à 06h44';
+var NTOOL_BUILD = '24/12/2026 à 06h45';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4936,7 +4936,7 @@ class Component extends DCLogic {
       menuSub: FX_ORDER.length + ' projecteurs · ' + CAB_DB.length + ' armoires · ' + TRUSS_ORDER.length + ' abaques',
       tabs: [['fx', 'Projecteurs', FX_ORDER.length], ['cab', 'Armoires', CAB_DB.length], ['abq', 'Abaques', TRUSS_ORDER.length]].map(function (x) { var on = bdTab === x[0]; return { label: x[1], sub: x[2] + ' fiches', on: on, style: chipStyle(on), pick: function () { setBd({ tab: x[0], sel: null, cab: null, abq: null }); } }; }),
       tFx: bdTab === 'fx', tCab: bdTab === 'cab', tAbq: bdTab === 'abq',
-      cabs: elKindSort(CAB_DB.slice(), function (t) { return t; }).filter(function (t) { return !BD.cabF || elCabKind(t) === BD.cabF; }).map(function (t) { var i = bdCabInfo(t); return { name: t.name, hdr: t.hdr, line: 'Arrivée ' + (elArrTxt(i.c) || '—'), sum: i.sum, open: function () { setBd({ cab: t.id }); } }; }),
+      cabs: elKindSort(CAB_DB.filter(function (t) { return !BD.cabF || elCabKind(t) === BD.cabF; }).map(function (t) { return { t: t }; }), function (w) { return w.t; }).map(function (w) { var t = w.t, i = bdCabInfo(t); return { name: t.name, hdr: w.hdr, line: 'Arrivée ' + (elArrTxt(i.c) || '—'), sum: i.sum, open: function () { setBd({ cab: t.id }); } }; }),
       cabFs: CAB_KINDS.map(function (k) { var on = (BD.cabF || '') === k[0], n = k[0] ? CAB_DB.filter(function (t) { return elCabKind(t) === k[0]; }).length : CAB_DB.length; return { label: k[1] + ' (' + n + ')', on: on, style: chipStyle(on), pick: function () { setBd({ cabF: k[0] }); } }; }),
       abqs: TRUSS_ORDER.map(function (k) { var T = TRUSS[k]; return { name: T.name, sum: T.desc, check: !!T.check, open: function () { setBd({ abq: k, crit: null }); } }; }),
       cabOpen: !!bdCab && s.screen === 'bdd', c: bdCabD, abqOpen: !!bdAbq && s.screen === 'bdd', a: bdAbqD, closeSub: function () { setBd({ cab: null, abq: null }); },
