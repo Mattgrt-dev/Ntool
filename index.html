@@ -2055,11 +2055,11 @@ input{font-family:'JetBrains Mono',monospace}
             <span style="font-size: 1.5cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.head}}</span>
             <span style="font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lb.bNS}}">{{lb.name}}</span>
             <div style="display: flex; flex-direction: column; min-width: 0"><sc-for list="{{lb.bL}}" as="lbm" hint-placeholder-count="1"><span style="font-weight: 800; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lb.bMS}}">{{lbm.t}}</span></sc-for></div>
-            <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for></div><sc-if value="{{lb.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 4.6cqw; display: flex; align-items: center; justify-content: center; {{lb.fxStyle}}"><span style="font-weight: 800; font-size: 2.4cqw; letter-spacing: 0.2cqw; padding: 0 1cqw; {{lb.fxTxt}}">{{lb.fx}}</span></span></sc-if>
+            <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for></div>
             <div style="margin-top: auto; border: 0.25cqw solid #000000; padding: 0.5cqw 0.9cqw; min-width: 0"><div style="font-size: 1cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SOURCE<sc-if value="{{lb.hasRep}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400">   ·   {{lb.rep}}</span></sc-if></div><div style="font-size: 2.6cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.src}}</div></div>
           </div>
-          <div style="border-left: 0.35cqw solid #000000; padding: 1.1cqw 1.5cqw; display: flex; flex-direction: column; min-width: 0">
-            <div style="font-size: 1.1cqw; font-weight: 700; color: #000000">MÉTIER</div>
+          <div style="border-left: 0.35cqw solid #000000; padding: 1.1cqw 1.5cqw; display: flex; flex-direction: column; min-width: 0; {{lb.mBox}}">
+            <div style="font-size: 1.1cqw; font-weight: 700; color: #000000; {{lb.mHd}}">MÉTIER</div>
             <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; gap: 0.4cqw"><sc-for list="{{lb.metierL}}" as="lml" hint-placeholder-count="1"><span style="font-weight: 900; line-height: 1; letter-spacing: 0.1cqw; white-space: nowrap; {{lml.style}}">{{lml.t}}</span></sc-for></div>
           </div>
         </div>
@@ -2076,10 +2076,9 @@ input{font-family:'JetBrains Mono',monospace}
             <span style="font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lm.dNS}}">{{lm.name}}</span>
             <div style="display: flex; flex-direction: column; min-width: 0"><sc-for list="{{lm.dL}}" as="lmm" hint-placeholder-count="1"><span style="font-weight: 800; line-height: 1.08; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lm.dMS}}">{{lmm.t}}</span></sc-for></div>
             <div style="display: flex; gap: 1cqw; flex-wrap: wrap"><sc-if value="{{lm.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 2.6cqw; padding: 0.2cqw 1cqw">{{lm.der}}</span></sc-if><sc-for list="{{lm.tags}}" as="lmt" hint-placeholder-count="0"><span style="border: 0.4cqw solid #000000; font-weight: 700; font-size: 2.6cqw; padding: 0 1cqw">{{lmt.t}}</span></sc-for></div>
-            <sc-if value="{{lm.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 6cqw; display: flex; align-items: center; justify-content: center; {{lm.fxStyle}}"><span style="font-weight: 800; letter-spacing: 0.2cqw; padding: 0 1.4cqw; {{lm.fxTxt}}">{{lm.fx}}</span></span></sc-if>
             <div style="margin-top: auto; border-top: 0.4cqw solid #000000; padding-top: 0.6cqw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2cqw">
               <div style="min-width: 0"><div style="font-size: 1.9cqw; font-weight: 700">SOURCE</div><div style="font-size: 3.4cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.src}}</div><sc-if value="{{lm.hasRep}}" hint-placeholder-val="{{ false }}"><div style="font-size: 1.9cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.rep}}</div></sc-if></div>
-              <div style="min-width: 0; border-left: 0.3cqw solid #000000; padding-left: 1.6cqw"><div style="font-size: 1.9cqw; font-weight: 700">MÉTIER</div><div style="font-size: 4.2cqw; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.metier}}</div></div>
+              <div style="min-width: 0; border-left: 0.3cqw solid #000000; padding-left: 1.6cqw; {{lm.mBox}}"><div style="font-size: 1.9cqw; font-weight: 700; display: inline-block; {{lm.mHd}}">MÉTIER</div><div style="display: flex; gap: 1cqw; align-items: center; min-width: 0; overflow: hidden"><sc-if value="{{lm.hasMetierM}}" hint-placeholder-val="{{ true }}"><span style="font-size: 4.2cqw; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; {{lm.mPlate}}">{{lm.metierM}}</span></sc-if><sc-for list="{{lm.fxL}}" as="lfx" hint-placeholder-count="0"><span style="font-size: 3.8cqw; font-weight: 900; padding: 0 1cqw; white-space: nowrap; {{lfx.style}}">{{lfx.t}}</span></sc-for></div></div>
             </div>
           </div>
         </div>
@@ -2939,7 +2938,7 @@ function planConvert(pages, pageNums) {
     var x0 = 9, x1 = 102, fw = x1 - x0;
     pg.drawRectangle({ x: 1 * MM, y: 1 * MM, width: W - 2 * MM, height: H - 2 * MM, borderColor: bk, borderWidth: 1.3 });
     tx(l.head, x0, 2.6, 5.5, B0, '#000000', fw);
-    var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], 13, 17, fw, 28 - (hasB ? 6 : 0) - (l.fx ? 7.5 : 0) - 5.2);
+    var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], 13, 17, fw, 28 - (hasB ? 6 : 0) - 5.2);
     tx(l.name, x0, 5.2, mf.ns, B0, '#000000', fw, 9);
     mf.lines.forEach(function (t, k) { tx(t, x0, mf.y0 + 5.2 + k * mf.lh, mf.s, B0, '#000000', fw, 6); });
     var yy = Math.max(16.2, 5.2 + mf.y0 + mf.lines.length * mf.lh + 0.4), bx = x0;
@@ -2948,25 +2947,26 @@ function planConvert(pages, pageNums) {
       (l.tags || []).forEach(function (g) { var tw = Math.min(B0.widthOfTextAtSize(clean(g.t), 7) / MM + 3, x1 - bx); pg.drawRectangle({ x: bx * MM, y: H - (yy + 4) * MM, width: tw * MM, height: 4 * MM, borderColor: bk, borderWidth: 0.9 }); tx(g.t, bx + 1.5, yy + 0.95, 7, B0, '#000000', tw - 2); bx += tw + 1.5; });
       yy += 5;
     }
-    if (l.fx) { var hh = hasB ? 5.6 : 6.8, top = yy;
-      if (l.pyro) { var per = 3.6, hpt = hh * MM;
-        for (var sx = -hh; sx < fw; sx += per) pg.drawSvgPath('M ' + (sx * MM) + ' ' + hpt + ' L ' + ((sx + per / 2) * MM) + ' ' + hpt + ' L ' + ((sx + per / 2 + hh) * MM) + ' 0 L ' + ((sx + hh) * MM) + ' 0 Z', { x: x0 * MM, y: H - top * MM, color: bk });
-        pg.drawRectangle({ x: 6.6 * MM, y: H - (top + hh) * MM, width: (x0 - 6.6) * MM, height: hpt, color: wh });
-        pg.drawRectangle({ x: x1 * MM, y: H - (top + hh) * MM, width: (hh + per + 3) * MM, height: hpt, color: wh });
-        pg.drawRectangle({ x: x0 * MM, y: H - (top + hh) * MM, width: fw * MM, height: hpt, borderColor: bk, borderWidth: 1 });
-        var t2 = clean(l.fx), ts = hasB ? 9 : 10, tw2 = B0.widthOfTextAtSize(t2, ts) / MM + 4, bh2 = hh - 1.8, cx = x0 + (fw - tw2) / 2, cy = top + (hh - bh2) / 2;
-        pg.drawRectangle({ x: cx * MM, y: H - (cy + bh2) * MM, width: tw2 * MM, height: bh2 * MM, color: wh, borderColor: bk, borderWidth: 1.1 }); tx(t2, cx + 2, cy + (bh2 - ts * 0.2536) / 2 - 0.2, ts, B0, '#000000', tw2);
-      } else { pg.drawRectangle({ x: x0 * MM, y: H - (top + hh) * MM, width: fw * MM, height: hh * MM, color: bk }); var fs3 = hasB ? 11 : 13, tw3 = B0.widthOfTextAtSize(clean(l.fx), fs3) / MM; tx(l.fx, x0 + (fw - tw3) / 2, top + (hh - fs3 * 0.2536) / 2 - 0.3, fs3, B0, '#FFFFFF', fw); }
-    }
     // bas : source / alimente
     pg.drawLine({ start: { x: x0 * MM, y: H - 28.8 * MM }, end: { x: x1 * MM, y: H - 28.8 * MM }, thickness: 0.8, color: bk });
     pg.drawLine({ start: { x: 56 * MM, y: H - 29.6 * MM }, end: { x: 56 * MM, y: H - 38 * MM }, thickness: 0.6, color: bk });
     tx('SOURCE', x0, 29.8, 5, B0, '#000000', 45); tx(l.src || '—', x0, 32.2, 9, B0, '#000000', 45.5, 6); if (l.rep) tx(l.rep, x0, 36.2, 4.8, R0, '#000000', 45.5);
-    tx('MÉTIER', 58, 29.8, 5, B0, '#000000', 44); tx(l.metier || '—', 58, 32.2, 9, B0, '#000000', 44, 6);
+    // métier + SFX / PYRO (case zébrée si PYRO)
+    if (l.pyro) { zebra(pg, H, 56.4, 29.2, x1 + 1.6 - 56.4, 38.6 - 29.2, 3); var hw = B0.widthOfTextAtSize('MÉTIER', 5) / MM + 1.6; pg.drawRectangle({ x: 57.4 * MM, y: H - 31.9 * MM, width: hw * MM, height: 2.5 * MM, color: wh }); }
+    tx('MÉTIER', 58.2, 29.8, 5, B0, '#000000', 44);
+    var mx = 58, mtxt = l.metierM || '';
+    if (mtxt) { var f9 = fit(mtxt, (l.fxL || []).length ? 26 * MM : 43 * MM, 9, 6, B0), mw = B0.widthOfTextAtSize(f9.t, f9.s) / MM; if (l.pyro) pg.drawRectangle({ x: (mx - 0.8) * MM, y: H - 36 * MM, width: (mw + 1.6) * MM, height: 4.2 * MM, color: wh, borderColor: bk, borderWidth: 0.7 }); pg.drawText(f9.t, { x: mx * MM, y: H - 32.2 * MM - f9.s * 0.72, size: f9.s, font: B0, color: bk }); mx += mw + 2.4; }
+    (l.fxL || []).forEach(function (g) { var gw = B0.widthOfTextAtSize(g.t, 8.5) / MM + 2.4; pg.drawRectangle({ x: (mx - 0.8) * MM, y: H - 36 * MM, width: gw * MM, height: 4.2 * MM, color: l.pyro ? wh : bk, borderColor: bk, borderWidth: 0.7 }); pg.drawText(g.t, { x: (mx + 0.4) * MM, y: H - 32.5 * MM - 8.5 * 0.72, size: 8.5, font: B0, color: l.pyro ? bk : wh }); mx += gw + 1.6; });
     // bande latérale (dessinée en dernier)
     pg.drawRectangle({ x: 1 * MM, y: 1 * MM, width: 5.6 * MM, height: H - 2 * MM, color: bk });
     pg.drawText('ARMOIRE', { x: 4.9 * MM, y: (20 - B0.widthOfTextAtSize('ARMOIRE', 8) / MM / 2) * MM, size: 8, font: B0, color: wh, rotate: PDFLib.degrees(90) });
   }
+  /* zébra noir / blanc à 45° limité au rectangle (x, top, w, h en mm) : bandes découpées (Sutherland-Hodgman) */
+  function zebra(pg, H, x, top, w, h, per) { var bk = hex('#000000'), y0 = H / MM - top - h;
+    var clip = function (P, f) { var o = []; for (var i = 0; i < P.length; i++) { var a = P[i], b = P[(i + 1) % P.length], fa = f(a), fb = f(b); if (fa >= 0) o.push(a); if ((fa >= 0) !== (fb >= 0)) { var t = fa / (fa - fb); o.push([a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]); } } return o; };
+    for (var k = -h; k < w; k += per) { var P = [[x, y0], [x + w, y0], [x + w, y0 + h], [x, y0 + h]], a = x + k - y0, b = a + per / 2;
+      P = clip(P, function (p) { return (p[0] - p[1]) - a; }); P = clip(P, function (p) { return b - (p[0] - p[1]); }); if (P.length < 3) continue;
+      pg.drawSvgPath('M ' + P.map(function (p) { return (p[0] * MM).toFixed(2) + ' ' + (-(p[1] * MM)).toFixed(2); }).join(' L ') + ' Z', { x: 0, y: 0, color: bk }); } }
   /* multis sur plusieurs lignes : plus grande taille s (pt) qui tient dans la hauteur hMax (mm) sous le titre, le titre rétrécit un peu avec */
   function fitM(toks, sMax, nMax, wMax, hMax) { var F = fitM.font, r = null;
     for (var s = sMax; s >= Math.max(7, sMax * 0.42); s -= 0.5) { var ns = Math.max(nMax * 0.7, Math.min(nMax, s * nMax / sMax + (sMax - s) * 0.4)), lines = [], cur = '';
@@ -2988,25 +2988,13 @@ function planConvert(pages, pageNums) {
       pg.drawText('ARMOIRE', { x: 7.6 * MM, y: (30 - B0.widthOfTextAtSize('ARMOIRE', 11) / MM / 2) * MM, size: 11, font: B0, color: hex('#FFFFFF'), rotate: PDFLib.degrees(90) });
       // zone gauche
       tx(l.head, 14, 4.5, 8, B0, '#000000', 112);
-      var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], l.fx && hasB ? 17 : 24, 30, 113, (hasB ? (l.fx ? 26.2 : 30.5) : (l.fx ? 29.5 : 41)) - 10);
+      var hasB = !!(l.der || (l.tags || []).length), mf = fitM(l.multisL || [], 24, 30, 113, (hasB ? 30.5 : 41) - 10);
       tx(l.name, 14, 10, mf.ns, B0, '#000000', 113, 14);
       mf.lines.forEach(function (t, k) { tx(t, 14, 10 + mf.y0 + k * mf.lh, mf.s, B0, '#000000', 113, 8); });
-      // badges DÉCLASSÉE / ACCUEIL (au-dessus du bandeau SFX / PYRO s'il y en a un)
-      var bTop = l.fx ? 26.6 : 31, bH = l.fx ? 5 : 6, bS = l.fx ? 9 : 10, bx = 14;
+      // badges DÉCLASSÉE / ACCUEIL
+      var bTop = 31, bH = 6, bS = 10, bx = 14;
       if (l.der) { var dw = B0.widthOfTextAtSize(clean(l.der), bS) / MM + 4; pg.drawRectangle({ x: 14 * MM, y: H - (bTop + bH) * MM, width: dw * MM, height: bH * MM, color: hex('#000000') }); tx(l.der, 16, bTop + (bH - bS * 0.2536) / 2 - 0.2, bS, B0, '#FFFFFF', 100); bx += dw + 2; }
       (l.tags || []).forEach(function (g) { var tw = Math.min(B0.widthOfTextAtSize(clean(g.t), bS) / MM + 4, 112 - bx); pg.drawRectangle({ x: bx * MM, y: H - (bTop + bH) * MM, width: tw * MM, height: bH * MM, borderColor: hex('#000000'), borderWidth: 1.2 }); tx(g.t, bx + 2, bTop + (bH - bS * 0.2536) / 2 - 0.2, bS, B0, '#000000', tw - 3); bx += tw + 2; });
-      // bandeau SFX (noir plein) ou SFX - PYRO (zébré), toute la largeur
-      if (l.fx) { var fx0 = 14, fx1 = 128, top = hasB ? 32.6 : 30, hh = hasB ? 8.6 : 10, fw = fx1 - fx0, bk = hex('#000000'), wh = hex('#FFFFFF');
-        if (l.pyro) { var per = 6, hpt = hh * MM;
-          for (var sx = -hh; sx < fw; sx += per) pg.drawSvgPath('M ' + (sx * MM) + ' ' + hpt + ' L ' + ((sx + per / 2) * MM) + ' ' + hpt + ' L ' + ((sx + per / 2 + hh) * MM) + ' 0 L ' + ((sx + hh) * MM) + ' 0 Z', { x: fx0 * MM, y: H - top * MM, color: bk });
-          pg.drawRectangle({ x: 10.6 * MM, y: H - (top + hh) * MM, width: (fx0 - 10.6) * MM, height: hpt, color: wh });
-          pg.drawRectangle({ x: fx1 * MM, y: H - (top + hh) * MM, width: (hh + per + 3) * MM, height: hpt, color: wh });
-          pg.drawRectangle({ x: fx0 * MM, y: H - (top + hh) * MM, width: fw * MM, height: hpt, borderColor: bk, borderWidth: 1.5 });
-          var t2 = clean(l.fx), ts = 15, tw2 = B0.widthOfTextAtSize(t2, ts) / MM + 6, bh2 = 6.2, cx = fx0 + (fw - tw2) / 2, cy = top + (hh - bh2) / 2;
-          pg.drawRectangle({ x: cx * MM, y: H - (cy + bh2) * MM, width: tw2 * MM, height: bh2 * MM, color: wh, borderColor: bk, borderWidth: 1.6 }); tx(t2, cx + 3, cy + (bh2 - ts * 0.2536) / 2 - 0.3, ts, B0, '#000000', tw2);
-          pg.drawRectangle({ x: 1.5 * MM, y: 1.5 * MM, width: 9 * MM, height: H - 3 * MM, color: bk }); pg.drawText('ARMOIRE', { x: 7.6 * MM, y: (30 - B0.widthOfTextAtSize('ARMOIRE', 11) / MM / 2) * MM, size: 11, font: B0, color: wh, rotate: PDFLib.degrees(90) });
-        } else { pg.drawRectangle({ x: fx0 * MM, y: H - (top + hh) * MM, width: fw * MM, height: hh * MM, color: bk }); var t3 = clean(l.fx), fs3 = hasB ? 17 : 20, tw3 = B0.widthOfTextAtSize(t3, fs3) / MM; tx(t3, fx0 + (fw - tw3) / 2, top + (hh - fs3 * 0.2536) / 2 - 0.4, fs3, B0, '#FFFFFF', fw); }
-      }
       // séparateur + zone droite
       pg.drawLine({ start: { x: 131 * MM, y: 5 * MM }, end: { x: 131 * MM, y: H - 5 * MM }, thickness: 1, color: hex('#000000') });
       // source : toute la largeur de la case de gauche, en bas (comme l'ancienne identification)
@@ -3014,9 +3002,15 @@ function planConvert(pages, pageNums) {
       tx('SOURCE' + (l.rep ? '   ·   ' + l.rep : ''), 16, 43.4, 6, B0, '#000000', 110);
       tx(l.src || '—', 16, 47, 14, B0, '#000000', 110, 7);
       // métier : toute la case de droite, une ligne par métier, aussi grand que possible
+      // SFX / PYRO : lignes en plus dans la case métier (SFX sur fond noir) ; PYRO : toute la case zébrée, textes sur plaque blanche
+      var bk = hex('#000000'), wh = hex('#FFFFFF');
+      if (l.pyro) { zebra(pg, H, 131.5, 2.3, 207.7 - 131.5, 57.7 - 2.3, 6); pg.drawRectangle({ x: 133.6 * MM, y: H - 9 * MM, width: (B0.widthOfTextAtSize('MÉTIER', 6.5) / MM + 2.8) * MM, height: 4 * MM, color: wh, borderColor: bk, borderWidth: 0.8 }); }
       tx('MÉTIER', 135, 6, 6.5, B0, '#000000', 70);
-      var ml = (l.metierL || []).map(function (x) { return x.t; }); if (!ml.length) ml = ['—']; var lh = 43 / ml.length;
-      ml.forEach(function (t, k) { var s = t === '—' ? 20 : Math.min(64, lh / 0.3528 * 0.8); while (s > 8 && B0.widthOfTextAtSize(clean(t), s) / MM > 66) s -= 1; var w = B0.widthOfTextAtSize(clean(t), s) / MM; tx(t, 135 + (66 - w) / 2, 10.5 + k * lh + (lh - s * 0.3528 * 0.72) / 2 - s * 0.03, s, B0, '#000000', 68); });
+      var ml = (l.metierL || []).map(function (x) { return x; }); if (!ml.length) ml = [{ t: '—' }]; var lh = 43 / ml.length, pl = l.pyro || ml.some(function (x) { return x.fx; });
+      ml.forEach(function (x, k) { var t = x.t, s = t === '—' ? 20 : Math.min(64, lh / 0.3528 * (pl ? 0.66 : 0.8)); while (s > 8 && B0.widthOfTextAtSize(clean(t), s) / MM > (pl ? 60 : 66)) s -= 1; var w = B0.widthOfTextAtSize(clean(t), s) / MM, ty = 10.5 + k * lh + (lh - s * 0.3528 * 0.72) / 2 - s * 0.03, cxm = 135 + (66 - w) / 2;
+        var plate = l.pyro || x.fx, pad = Math.max(1.6, s * 0.08), hgt = s * 0.3528 * 0.72 + pad * 1.6, py0 = ty + s * 0.3528 * 0.72 / 2 + s * 0.03 - hgt / 2 + s * 0.012;
+        if (plate) pg.drawRectangle({ x: (cxm - pad * 1.4) * MM, y: H - (py0 + hgt) * MM, width: (w + pad * 2.8) * MM, height: hgt * MM, color: l.pyro ? wh : bk, borderColor: bk, borderWidth: l.pyro ? 1.3 : 0 });
+        tx(t, cxm, ty, s, B0, plate && !l.pyro ? '#FFFFFF' : '#000000', 68); });
     });
     return await doc.save();
   }
@@ -3028,14 +3022,13 @@ function planConvert(pages, pageNums) {
     var tiny = function (brk) { return '<w:p><w:pPr><w:spacing w:before="0" w:after="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/></w:rPr></w:pPr>' + (brk ? '<w:r><w:rPr><w:sz w:val="2"/></w:rPr><w:br w:type="page"/></w:r>' : '') + '</w:p>'; };
     var bd = function (sides) { return '<w:tcBorders>' + sides + '</w:tcBorders>'; };
     var B = function (s, w) { return '<w:' + s + ' w:val="single" w:sz="' + (w || 12) + '" w:space="0" w:color="000000"/>'; };
-    var cell = function (w, inner, o) { o = o || {}; return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (o.borders || '') + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + (o.dir ? '<w:textDirection w:val="' + o.dir + '"/>' : '') + '<w:vAlign w:val="' + (o.v || 'top') + '"/></w:tcPr>' + inner + '</w:tc>'; };
+    var cell = function (w, inner, o) { o = o || {}; return '<w:tc><w:tcPr><w:tcW w:w="' + w + '" w:type="dxa"/>' + (o.borders || '') + (o.fill ? '<w:shd w:val="clear" w:color="auto" w:fill="' + o.fill + '"/>' : '') + (o.zeb ? '<w:shd w:val="wdiagStripe" w:color="000000" w:fill="FFFFFF"/>' : '') + (o.dir ? '<w:textDirection w:val="' + o.dir + '"/>' : '') + '<w:vAlign w:val="' + (o.v || 'top') + '"/></w:tcPr>' + inner + '</w:tc>'; };
     var mid = p.fmt === 'mid';
     var body = mid ? p.labels.map(function (l, i) {
       var nL = l.nLines || 1, c2 = par(run(l.head, 5.5, { b: true })) + par(run(l.name, nL > 1 ? 11 : 14, { b: true })) +
         par(run(l.modelLine, nL > 2 ? 8 : (nL > 1 ? 10 : 13), { b: true })) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 7, { b: true, c: 'FFFFFF', hl: '000000' }) + run(' ', 7) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 7, { b: true }) + run(' ', 7); }).join(''), { before: 20 }) : '') +
-        (l.fx ? (l.pyro ? par(run('//////  ' + l.fx + '  //////', 10, { b: true }), { before: 20, jc: 'center', box: true }) : par(run(l.fx, 12, { b: true, c: 'FFFFFF' }), { before: 20, jc: 'center', pat: 'solid' })) : '') +
-        par(run('SOURCE : ', 6, { b: true }) + run(l.src || '—', 8, { b: true }) + run('   ·   MÉTIER : ', 6, { b: true }) + run(l.metier || '—', 8, { b: true }), { before: 40 }) + (l.rep ? par(run(l.rep, 5)) : '');
+        par(run('SOURCE : ', 6, { b: true }) + run(l.src || '—', 8, { b: true }) + run('   ·   MÉTIER : ', 6, { b: true }) + (l.metierM ? run(l.metierM, 8, { b: true }) + run(' ', 8) : '') + (l.fxL || []).map(function (g) { return l.pyro ? run('/// ' + g.t + ' ///', 8, { b: true }) : run(' ' + g.t + ' ', 8, { b: true, c: 'FFFFFF', hl: '000000' }); }).join(run(' ', 8)), { before: 40 }) + (l.rep ? par(run(l.rep, 5)) : '');
       return (i ? tiny(true) : '') + '<w:tbl><w:tblPr><w:tblW w:w="5783" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + B('top', 12) + B('left', 12) + B('bottom', 12) + B('right', 12) + '</w:tblBorders><w:tblCellMar><w:top w:w="30" w:type="dxa"/><w:left w:w="70" w:type="dxa"/><w:bottom w:w="20" w:type="dxa"/><w:right w:w="70" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
         '<w:tblGrid><w:gridCol w:w="340"/><w:gridCol w:w="5443"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="2020" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
         cell(340, par(run('ARMOIRE', 7, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(5443, c2) + '</w:tr></w:tbl>';
@@ -3043,13 +3036,13 @@ function planConvert(pages, pageNums) {
       var nL = l.nLines || 1, left = par(run(l.head, 8, { b: true, c: '000000' })) + par(run(l.name, nL > 1 ? 21 : 26, { b: true }), { before: 40 }) +
         par(run(l.modelLine, nL > 2 ? 14 : (nL > 1 ? 18 : 24), { b: true }), { before: 40 }) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 10, { b: true, c: 'FFFFFF', hl: '000000' }) + run('  ', 10) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 10, { b: true }) + run('  ', 10); }).join(''), { before: 40 }) : '') +
-        (l.fx ? (l.pyro ? par(run('////////  ' + l.fx + '  ////////', 16, { b: true }), { before: 60, jc: 'center', box: true }) : par(run(l.fx, 18, { b: true, c: 'FFFFFF' }), { before: 60, jc: 'center', pat: 'solid' })) : '') +
         par(run('SOURCE' + (l.rep ? '   ·   ' + l.rep : ''), 6, { b: true, c: '000000' }), { before: 100, box: true }) + par(run(l.src || '—', 13, { b: true }), { box: true });
-      var mlw = (l.metierL || []).map(function (x) { return x.t; }); if (!mlw.length) mlw = ['—'];
-      var right = par(run('MÉTIER', 6.5, { b: true, c: '000000' })) + mlw.map(function (t, k) { var s = Math.min([40, 28, 20, 16][Math.min(mlw.length, 4) - 1], 66 / (Math.max(t.length, 2) * 0.24)); return par(run(t, Math.round(s), { b: true }), { jc: 'center', before: k ? 0 : (mlw.length > 2 ? 80 : 260) }); }).join('');
+      var mlw = (l.metierL || []).slice(); if (!mlw.length) mlw = [{ t: '—' }];
+      var right = par(run('MÉTIER', 6.5, l.pyro ? { b: true, hl: 'FFFFFF' } : { b: true, c: '000000' })) + mlw.map(function (x, k) { var t = x.t, s = Math.min([40, 28, 20, 16][Math.min(mlw.length, 4) - 1], 66 / (Math.max(t.length, 2) * 0.24)) * (l.pyro || x.fx ? 0.85 : 1);
+        return par(run(' ' + t + ' ', Math.round(s), l.pyro ? { b: true, hl: 'FFFFFF' } : (x.fx ? { b: true, c: 'FFFFFF', hl: '000000' } : { b: true })), { jc: 'center', before: k ? 40 : (mlw.length > 2 ? 80 : 260) }); }).join('');
       return (i ? tiny(true) : '') + '<w:tbl><w:tblPr><w:tblW w:w="11736" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + B('top', 16) + B('left', 16) + B('bottom', 16) + B('right', 16) + '</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
         '<w:tblGrid><w:gridCol w:w="510"/><w:gridCol w:w="6720"/><w:gridCol w:w="4506"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="3120" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
-        cell(510, par(run('ARMOIRE', 11, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(6720, left) + cell(4506, right, { borders: bd(B('left', 8)) }) + '</w:tr></w:tbl>';
+        cell(510, par(run('ARMOIRE', 11, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(6720, left) + cell(4506, right, { borders: bd(B('left', 8)), zeb: !!l.pyro }) + '</w:tr></w:tbl>';
     }).join('') + tiny(false);
     var docXml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>' + body + '<w:sectPr><w:pgSz w:w="' + (mid ? 5953 : 11906) + '" w:h="' + (mid ? 2268 : 3402) + '" w:orient="landscape"/><w:pgMar w:top="85" w:right="85" w:bottom="85" w:left="85" w:header="0" w:footer="0" w:gutter="0"/></w:sectPr></w:body></w:document>';
     var files = [['[Content_Types].xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>'],
@@ -3226,6 +3219,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '24/12/2026', items: [
+    { t: 'Étiquette SFX / PYRO', d: 'SFX et PYRO passent dans la case métier (case zébrée noir / blanc pour la pyro) ; la partie gauche garde le même format que les autres armoires.' },
     { t: 'Armoires AUTO / DISTRI', d: 'Base d’armoires classée en AR AUTO (multis) et AR DISTRI (distribution), par arrivée ; filtres AUTO / DISTRI dans les armoires de l’événement et dans Bases de données.' },
     { t: 'Étiquette armoire', d: 'Nouvelle mise en page (type - événement, ce qu’elle alimente en titre, multis branchés en gros, source en bas) et métiers à cocher sur chaque armoire (LIGHT / SOUND / VIDEO / RIGGING en grand sur l’étiquette).' }
   ] },
@@ -3300,7 +3294,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '24/12/2026 à 06h45';
+var NTOOL_BUILD = '24/12/2026 à 06h48';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3562,6 +3556,7 @@ function elTagLabel(c, t) { return t[0] === 'acc' && c && c.accName ? 'ACCUEIL -
 var ELAUTO = {};
 /* SFX / PYRO d'une prise : cochés à la main, ou automatiques selon les machines (flamme → PYRO ; étincelles, CO2, confettis → SFX ; fumée et brouillard : rien) */
 function elPrFx(p, k) { return !!(p && (p[k] || (p.items || []).some(function (it) { var f = elFx(it.t, it.fid); return f && f.fx === k; }))); }
+function elFxW(c) { return [elFxOn(c, 'sfx') ? 'SFX' : '', elFxOn(c, 'pyro') ? 'PYRO' : ''].filter(Boolean); }
 function elFxOn(c, k) { return !!(c && (c[k] || (ELAUTO[c.id] || {})[k])); }
 function elCabTags(c) { return CAB_TAGS.filter(function (t) { return c && (c[t[0]] || (t[0] !== 'acc' && elFxOn(c, t[0]))); }); }
 var CAB_OUT = [['soca', 'Socapex'], ['h6', 'Harting 6'], ['h8', 'Harting 8']];
@@ -5694,8 +5689,14 @@ class Component extends DCLogic {
         .map(function (x) { var lx = String(x.m.lxn || '').trim(); return lx ? (String(x.m.lxp || '').trim() || 'LX') + '_' + lx : elMName(x.m, x.mi); });
       return { ev: ev, head: (model || 'Armoire') + (ev ? ' - ' + ev : ''), name: (c.alim && String(c.alim).trim()) || nm || model || 'Armoire', multis: mlt.join('  ·  '), multisL: mlt, place: nm, model: model, arr: arr, metier: mt.length ? mt.join(' · ') : '—', hasMetier: mt.length > 0,
         /* métier en grand dans toute la case de droite : une ligne par métier, taille selon le nombre de lignes et la longueur du mot */
-        metierL: (mt.length ? mt : ['—']).map(function (w) { var sz = mt.length ? Math.min([8, 6, 4.8, 3.8][Math.min(mt.length, 4) - 1], 30 / (Math.max(w.length, 2) * 0.68)) : 4; return { t: w, style: 'font-size: ' + (Math.round(sz * 10) / 10) + 'cqw' }; }),
-        der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxOn(c, 'pyro') ? 'SFX - PYRO' : (elFxOn(c, 'sfx') ? 'SFX' : ''), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
+        /* SFX / PYRO : dans la case MÉTIER (la partie gauche garde le même format que les autres armoires) ; PYRO = case zébrée noir / blanc */
+        metierL: (function () { var fw = elFxW(c), py = elFxOn(c, 'pyro'), L = (mt.length || fw.length ? mt : ['—']).map(function (w) { return { t: w, fx: false }; }).concat(fw.map(function (w) { return { t: w, fx: true }; })), n = L.length;
+          return L.map(function (x) { var sz = x.t === '—' ? 4 : Math.min([8, 6, 4.8, 3.8][Math.min(n, 4) - 1], 30 / (Math.max(x.t.length, 2) * 0.68)) * (py || x.fx ? 0.86 : 1);
+            return { t: x.t, fx: x.fx, style: 'font-size: ' + (Math.round(sz * 10) / 10) + 'cqw' + (py ? '; background: #FFFFFF; color: #000000; border: 0.35cqw solid #000000; padding: 0.3cqw 1.1cqw' : (x.fx ? '; background: #000000; color: #FFFFFF; padding: 0.3cqw 1.4cqw' : '')) }; }); })(),
+        mBox: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw)' : '', mHd: elFxOn(c, 'pyro') ? 'background: #FFFFFF; align-self: flex-start; padding: 0 0.6cqw; border: 0.2cqw solid #000000' : '',
+        metierM: mt.length ? mt.join(' · ') : (elFxW(c).length ? '' : '—'), hasMetierM: mt.length > 0 || !elFxW(c).length, mPlate: elFxOn(c, 'pyro') ? 'background: #FFFFFF; padding: 0 1cqw; border: 0.3cqw solid #000000' : '',
+        fxL: elFxW(c).map(function (w) { return { t: w, style: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.3cqw solid #000000' : 'background: #000000; color: #FFFFFF' }; }),
+        der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxW(c).join(' - '), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
         /* armoire repiquée : SOURCE = n° de disjoncteur - armoire mère - lieu, puis l'alim générale en petit */
         /* repiquage sur une PowerBox : 32A - PBXn.k - lieu */
         src: pa && elIsPbx(pa) ? [((/(\d+)\s*A\b/.exec((c.rep && c.rep.label) || '') || [0, '32'])[1]) + 'A', elPbxNum(pa, EL.cabs), pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : pa ? [(function (lb) { var m = /\b([QIX]\d+(?:\.\d+)?)\b/.exec(lb || ''); return m ? m[1] : String(lb || '').replace(/\s*·\s*repiquage\s*$/i, ''); })(c.rep && c.rep.label), pa.name || 'Armoire', pa.pos].filter(function (x) { return x && String(x).trim(); }).join(' - ') : (elSrcOf(c) || '—'),
@@ -5705,7 +5706,7 @@ class Component extends DCLogic {
     var elFitMultis = function (toks, W, avail, sMax, nMax) { var best = null; for (var s = sMax; s >= sMax * 0.42; s -= 0.1) { var ns = Math.max(nMax * 0.7, Math.min(nMax, s * (nMax / sMax) + (sMax - s) * 0.15)), lines = elWrapToks(toks, Math.max(4, Math.floor(W / (0.6 * s)))), h = ns * 1.05 + lines.length * s * 1.08; best = { s: s, ns: ns, lines: lines }; if (h <= avail) break; }
       return { lines: (best ? best.lines : []).map(function (t) { return { t: t }; }), mS: 'font-size: ' + (best ? Math.round(best.s * 10) / 10 : sMax) + 'cqw', nS: 'font-size: ' + (best ? Math.round(best.ns * 10) / 10 : nMax) + 'cqw', n: best ? best.lines.length : 0 }; };
     var elEtqLabelFull = function (c) { var l = elEtqLabel(c), hb = !!(l.hasDer || (l.tags || []).length), m = l.multisL || [];
-      var b = elFitMultis(m, 56, 17.2 - (hb ? 2.6 : 0) - (l.hasFx ? 5.1 : 0), 4.8, 5), d = elFitMultis(m, 88, 21 - (hb ? 3.6 : 0) - (l.hasFx ? 6.6 : 0), 4.4, 6.6);
+      var b = elFitMultis(m, 56, 17.2 - (hb ? 2.6 : 0), 4.8, 5), d = elFitMultis(m, 88, 21 - (hb ? 3.6 : 0), 4.4, 6.6);
       l.modelLine = l.multis; l.bL = b.lines; l.bMS = b.mS; l.bNS = b.nS; l.dL = d.lines; l.dMS = d.mS; l.dNS = d.nS; l.nLines = b.n; return l; };
     /* étiquettes « Identification disjoncteurs » : XR48 (bandes multi 31,4 × 2 cm, service mono 8 × 2 cm, service tri 8 × 2 cm)
        et AR41 Auto / AR32 Auto 1 / AR Auto 1 MK2 (grande étiquette Magnum 21 × 6 cm, 8 disjoncteurs)
