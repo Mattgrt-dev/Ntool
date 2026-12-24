@@ -2337,7 +2337,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '24/12/2026 à 06h55';
+var NTOOL_BUILD = '24/12/2026 à 06h56';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -4734,8 +4734,8 @@ class Component extends DCLogic {
         /* métier en grand dans toute la case de droite : une ligne par métier, taille selon le nombre de lignes et la longueur du mot */
         /* SFX / PYRO : dans la case MÉTIER (la partie gauche garde le même format que les autres armoires) ; PYRO = case zébrée noir / blanc */
         metierL: (function () { var fw = elFxW(c), py = elFxOn(c, 'pyro'), L = (mt.length || fw.length ? mt : ['—']).map(function (w) { return { t: w, fx: false }; }).concat(fw.map(function (w) { return { t: w, fx: true }; })), n = L.length;
-          var sw = L.reduce(function (a, x) { return a + (x.fx ? 1.5 : 1); }, 0), u = Math.min(8, (20 - n * (py ? 1.8 : 0.4) - (py ? 0 : fw.length * 0.7)) / sw);
-          return L.map(function (x) { var sz = x.t === '—' ? 4 : Math.min(u * (x.fx ? 1.5 : 1), (x.fx ? 33 : 30) / (Math.max(x.t.length, 2) * 0.68));
+          var wf = py ? 1.5 : 2, sw = L.reduce(function (a, x) { return a + (x.fx ? wf : 1); }, 0), u = Math.min(8, (20 - n * (py ? 1.8 : 0.4) - (py ? 0 : fw.length * 0.7)) / sw);
+          return L.map(function (x) { var sz = x.t === '—' ? 4 : Math.min(u * (x.fx ? wf : 1), (x.fx ? 33 : 30) / (Math.max(x.t.length, 2) * 0.68));
             return { t: x.t, fx: x.fx, style: 'font-size: ' + (Math.round(sz * 10) / 10) + 'cqw' + (py ? '; background: #FFFFFF; color: #000000; border: 0.35cqw solid #000000; padding: 0.3cqw 1.1cqw' : (x.fx ? '; background: #000000; color: #FFFFFF; padding: 0.3cqw 1.4cqw' : '')) }; }); })(),
         mBox: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw)' : '', mHd: elFxOn(c, 'pyro') ? 'background: #FFFFFF; align-self: flex-start; padding: 0 0.6cqw; border: 0.2cqw solid #000000' : '',
         metierM: mt.length ? mt.join(' · ') : (elFxW(c).length ? '' : '—'), hasMetierM: mt.length > 0 || !elFxW(c).length, mPlate: elFxOn(c, 'pyro') ? 'background: #FFFFFF; padding: 0 1cqw; border: 0.3cqw solid #000000' : '',
