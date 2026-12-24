@@ -30,6 +30,10 @@ Bloc par date (format `'JJ/MM/AAAA'`, en créer un en tête de liste si besoin) 
 Une petite retouche d'un outil déjà listé ce jour-là → compléter l'entrée existante plutôt qu'en ajouter une.
 Rester très synthétique : 4 à 6 entrées max par jour, titres courts (ajout d'outil, modif d'interface, ajout à la bibliothèque…), description d'une ligne (affichée seulement quand on touche le titre). Pas de détail de retouches.
 
+## Règle permanente (récap à l'utilisateur)
+
+À la fin de chaque mise en ligne, **toujours donner dans le récap l'heure de mise à jour** telle qu'elle apparaît dans l'app (valeur `NTOOL_BUILD` écrite par `tools/build.py`, ex. « Mise à jour : 24/12/2026 à 06h56 »).
+
 ## Fichiers
 
 | Fichier | Rôle |
