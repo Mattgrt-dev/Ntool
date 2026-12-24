@@ -2049,12 +2049,13 @@ input{font-family:'JetBrains Mono',monospace}
           <div style="padding: 1.3cqw 1.6cqw; display: flex; flex-direction: column; gap: 0.5cqw; min-width: 0">
             <span style="font-size: 1.5cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.head}}</span>
             <span style="font-size: 5cqw; font-weight: 700; line-height: 1.05; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.name}}</span>
-            <span style="font-size: 3.6cqw; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.modelLine}}</span>
+            <span style="font-size: 4.8cqw; font-weight: 800; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.modelLine}}</span>
             <div style="display: flex; gap: 0.8cqw; flex-wrap: wrap; align-items: stretch"><sc-if value="{{lb.hasDer}}" hint-placeholder-val="{{ false }}"><span style="background: #000000; color: #FFFFFF; font-weight: 700; font-size: 1.75cqw; padding: 0.2cqw 0.8cqw">{{lb.der}}</span></sc-if><sc-for list="{{lb.tags}}" as="lt" hint-placeholder-count="0"><span style="border: 0.3cqw solid #000000; color: #000000; font-weight: 700; font-size: 1.75cqw; padding: 0 0.8cqw">{{lt.t}}</span></sc-for></div><sc-if value="{{lb.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 4.6cqw; display: flex; align-items: center; justify-content: center; {{lb.fxStyle}}"><span style="font-weight: 800; font-size: 2.4cqw; letter-spacing: 0.2cqw; padding: 0 1cqw; {{lb.fxTxt}}">{{lb.fx}}</span></span></sc-if>
+            <div style="margin-top: auto; border: 0.25cqw solid #000000; padding: 0.5cqw 0.9cqw; min-width: 0"><div style="font-size: 1cqw; font-weight: 700; color: #000000; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">SOURCE<sc-if value="{{lb.hasRep}}" hint-placeholder-val="{{ false }}"><span style="font-weight: 400">   ·   {{lb.rep}}</span></sc-if></div><div style="font-size: 2.6cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.src}}</div></div>
           </div>
-          <div style="border-left: 0.35cqw solid #000000; padding: 1.1cqw 1.5cqw; display: flex; flex-direction: column; justify-content: space-between; min-width: 0">
-            <div style="min-width: 0"><div style="font-size: 1.1cqw; font-weight: 700; color: #000000">MÉTIER</div><div style="font-size: 2.8cqw; font-weight: 800; line-height: 1.15; overflow-wrap: anywhere">{{lb.metier}}</div></div>
-            <div style="min-width: 0; border-top: 0.15cqw solid #000000; padding-top: 0.5cqw"><div style="font-size: 1.1cqw; font-weight: 700; color: #000000">SOURCE</div><div style="font-size: 2.3cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.src}}</div><sc-if value="{{lb.hasRep}}" hint-placeholder-val="{{ false }}"><div style="font-size: 1.2cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lb.rep}}</div></sc-if></div>
+          <div style="border-left: 0.35cqw solid #000000; padding: 1.1cqw 1.5cqw; display: flex; flex-direction: column; min-width: 0">
+            <div style="font-size: 1.1cqw; font-weight: 700; color: #000000">MÉTIER</div>
+            <div style="flex-grow: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; min-width: 0; gap: 0.4cqw"><sc-for list="{{lb.metierL}}" as="lml" hint-placeholder-count="1"><span style="font-weight: 900; line-height: 1; letter-spacing: 0.1cqw; white-space: nowrap; {{lml.style}}">{{lml.t}}</span></sc-for></div>
           </div>
         </div>
       </div>
@@ -2073,7 +2074,7 @@ input{font-family:'JetBrains Mono',monospace}
             <sc-if value="{{lm.hasFx}}" hint-placeholder-val="{{ false }}"><span style="width: 100%; box-sizing: border-box; min-height: 6cqw; display: flex; align-items: center; justify-content: center; {{lm.fxStyle}}"><span style="font-weight: 800; letter-spacing: 0.2cqw; padding: 0 1.4cqw; {{lm.fxTxt}}">{{lm.fx}}</span></span></sc-if>
             <div style="margin-top: auto; border-top: 0.4cqw solid #000000; padding-top: 0.6cqw; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2cqw">
               <div style="min-width: 0"><div style="font-size: 1.9cqw; font-weight: 700">SOURCE</div><div style="font-size: 3.4cqw; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.src}}</div><sc-if value="{{lm.hasRep}}" hint-placeholder-val="{{ false }}"><div style="font-size: 1.9cqw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.rep}}</div></sc-if></div>
-              <div style="min-width: 0; border-left: 0.3cqw solid #000000; padding-left: 1.6cqw"><div style="font-size: 1.9cqw; font-weight: 700">MÉTIER</div><div style="font-size: 3.4cqw; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.metier}}</div></div>
+              <div style="min-width: 0; border-left: 0.3cqw solid #000000; padding-left: 1.6cqw"><div style="font-size: 1.9cqw; font-weight: 700">MÉTIER</div><div style="font-size: 4.2cqw; font-weight: 900; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{lm.metier}}</div></div>
             </div>
           </div>
         </div>
@@ -2934,7 +2935,7 @@ function planConvert(pages, pageNums) {
     pg.drawRectangle({ x: 1 * MM, y: 1 * MM, width: W - 2 * MM, height: H - 2 * MM, borderColor: bk, borderWidth: 1.3 });
     tx(l.head, x0, 2.6, 5.5, B0, '#000000', fw);
     tx(l.name, x0, 5.2, 17, B0, '#000000', fw, 9);
-    tx(l.modelLine, x0, 11.8, 11, B0, '#000000', fw, 6);
+    tx(l.modelLine, x0, 11.6, 13, B0, '#000000', fw, 6);
     var yy = 16.2, hasB = !!(l.der || (l.tags || []).length), bx = x0;
     if (hasB) {
       if (l.der) { var dw = B0.widthOfTextAtSize(clean(l.der), 7) / MM + 3; pg.drawRectangle({ x: bx * MM, y: H - (yy + 4) * MM, width: dw * MM, height: 4 * MM, color: bk }); tx(l.der, bx + 1.5, yy + 0.95, 7, B0, '#FFFFFF', dw); bx += dw + 1.5; }
@@ -2976,7 +2977,7 @@ function planConvert(pages, pageNums) {
       tx(l.head, 14, 4.5, 8, B0, '#000000', 112);
       tx(l.name, 14, 10, 30, B0, '#000000', 113, 14);
       var hasB = !!(l.der || (l.tags || []).length), y3 = 21;
-      tx(l.modelLine, 14, y3, l.fx && hasB ? 15 : 18, B0, '#000000', 113, 9);
+      tx(l.modelLine, 14, y3, l.fx && hasB ? 17 : 24, B0, '#000000', 113, 9);
       // badges DÉCLASSÉE / ACCUEIL (au-dessus du bandeau SFX / PYRO s'il y en a un)
       var bTop = l.fx ? 26.6 : 31, bH = l.fx ? 5 : 6, bS = l.fx ? 9 : 10, bx = 14;
       if (l.der) { var dw = B0.widthOfTextAtSize(clean(l.der), bS) / MM + 4; pg.drawRectangle({ x: 14 * MM, y: H - (bTop + bH) * MM, width: dw * MM, height: bH * MM, color: hex('#000000') }); tx(l.der, 16, bTop + (bH - bS * 0.2536) / 2 - 0.2, bS, B0, '#FFFFFF', 100); bx += dw + 2; }
@@ -2995,8 +2996,14 @@ function planConvert(pages, pageNums) {
       }
       // séparateur + zone droite
       pg.drawLine({ start: { x: 131 * MM, y: 5 * MM }, end: { x: 131 * MM, y: H - 5 * MM }, thickness: 1, color: hex('#000000') });
-      var rows = [['MÉTIER', l.metier, ''], ['SOURCE', l.src, l.rep]];
-      rows.forEach(function (r, i) { var y = 6 + i * 25; tx(r[0], 135, y, 6.5, B0, '#000000', 70); tx(r[1] || '—', 135, y + 3.6, i ? 13 : 15, B0, '#000000', 70, 7); if (r[2]) tx(r[2], 135, y + 10.4, 7, R0, '#000000', 70, 5.5); if (i < 1) pg.drawLine({ start: { x: 134 * MM, y: H - (y + 21.5) * MM }, end: { x: 205 * MM, y: H - (y + 21.5) * MM }, thickness: 0.4, color: hex('#000000') }); });
+      // source : toute la largeur de la case de gauche, en bas (comme l'ancienne identification)
+      pg.drawRectangle({ x: 14 * MM, y: 5 * MM, width: 114 * MM, height: 13 * MM, borderColor: hex('#000000'), borderWidth: 1.2 });
+      tx('SOURCE' + (l.rep ? '   ·   ' + l.rep : ''), 16, 43.4, 6, B0, '#000000', 110);
+      tx(l.src || '—', 16, 47, 14, B0, '#000000', 110, 7);
+      // métier : toute la case de droite, une ligne par métier, aussi grand que possible
+      tx('MÉTIER', 135, 6, 6.5, B0, '#000000', 70);
+      var ml = (l.metierL || []).map(function (x) { return x.t; }); if (!ml.length) ml = ['—']; var lh = 43 / ml.length;
+      ml.forEach(function (t, k) { var s = t === '—' ? 20 : Math.min(64, lh / 0.3528 * 0.8); while (s > 8 && B0.widthOfTextAtSize(clean(t), s) / MM > 66) s -= 1; var w = B0.widthOfTextAtSize(clean(t), s) / MM; tx(t, 135 + (66 - w) / 2, 10.5 + k * lh + (lh - s * 0.3528 * 0.72) / 2 - s * 0.03, s, B0, '#000000', 68); });
     });
     return await doc.save();
   }
@@ -3012,7 +3019,7 @@ function planConvert(pages, pageNums) {
     var mid = p.fmt === 'mid';
     var body = mid ? p.labels.map(function (l, i) {
       var c2 = par(run(l.head, 5.5, { b: true })) + par(run(l.name, 14, { b: true })) +
-        par(run(l.modelLine, 11, { b: true })) +
+        par(run(l.modelLine, 13, { b: true })) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 7, { b: true, c: 'FFFFFF', hl: '000000' }) + run(' ', 7) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 7, { b: true }) + run(' ', 7); }).join(''), { before: 20 }) : '') +
         (l.fx ? (l.pyro ? par(run('//////  ' + l.fx + '  //////', 10, { b: true }), { before: 20, jc: 'center', box: true }) : par(run(l.fx, 12, { b: true, c: 'FFFFFF' }), { before: 20, jc: 'center', pat: 'solid' })) : '') +
         par(run('SOURCE : ', 6, { b: true }) + run(l.src || '—', 8, { b: true }) + run('   ·   MÉTIER : ', 6, { b: true }) + run(l.metier || '—', 8, { b: true }), { before: 40 }) + (l.rep ? par(run(l.rep, 5)) : '');
@@ -3021,11 +3028,12 @@ function planConvert(pages, pageNums) {
         cell(340, par(run('ARMOIRE', 7, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(5443, c2) + '</w:tr></w:tbl>';
     }).join('') + tiny(false) : p.labels.map(function (l, i) {
       var left = par(run(l.head, 8, { b: true, c: '000000' })) + par(run(l.name, 26, { b: true }), { before: 40 }) +
-        par(run(l.modelLine, 18, { b: true }), { before: 40 }) +
+        par(run(l.modelLine, 24, { b: true }), { before: 40 }) +
         (l.der || (l.tags || []).length ? par((l.der ? run(' ' + l.der + ' ', 10, { b: true, c: 'FFFFFF', hl: '000000' }) + run('  ', 10) : '') + (l.tags || []).map(function (g) { return run('[ ' + g.t + ' ]', 10, { b: true }) + run('  ', 10); }).join(''), { before: 40 }) : '') +
         (l.fx ? (l.pyro ? par(run('////////  ' + l.fx + '  ////////', 16, { b: true }), { before: 60, jc: 'center', box: true }) : par(run(l.fx, 18, { b: true, c: 'FFFFFF' }), { before: 60, jc: 'center', pat: 'solid' })) : '') +
-        '';
-      var right = [['MÉTIER', l.metier, ''], ['SOURCE', l.src, l.rep]].map(function (r, k) { return par(run(r[0], 6.5, { b: true, c: '000000' }), { before: k ? 120 : 0 }) + par(run(r[1] || '—', 12, { b: true })) + (r[2] ? par(run(r[2], 7)) : ''); }).join('');
+        par(run('SOURCE' + (l.rep ? '   ·   ' + l.rep : ''), 6, { b: true, c: '000000' }), { before: 100, box: true }) + par(run(l.src || '—', 13, { b: true }), { box: true });
+      var mlw = (l.metierL || []).map(function (x) { return x.t; }); if (!mlw.length) mlw = ['—'];
+      var right = par(run('MÉTIER', 6.5, { b: true, c: '000000' })) + mlw.map(function (t, k) { var s = Math.min([40, 28, 20, 16][Math.min(mlw.length, 4) - 1], 66 / (Math.max(t.length, 2) * 0.24)); return par(run(t, Math.round(s), { b: true }), { jc: 'center', before: k ? 0 : (mlw.length > 2 ? 80 : 260) }); }).join('');
       return (i ? tiny(true) : '') + '<w:tbl><w:tblPr><w:tblW w:w="11736" w:type="dxa"/><w:tblLayout w:type="fixed"/><w:tblBorders>' + B('top', 16) + B('left', 16) + B('bottom', 16) + B('right', 16) + '</w:tblBorders><w:tblCellMar><w:top w:w="60" w:type="dxa"/><w:left w:w="110" w:type="dxa"/><w:bottom w:w="40" w:type="dxa"/><w:right w:w="110" w:type="dxa"/></w:tblCellMar></w:tblPr>' +
         '<w:tblGrid><w:gridCol w:w="510"/><w:gridCol w:w="6720"/><w:gridCol w:w="4506"/></w:tblGrid><w:tr><w:trPr><w:trHeight w:val="3120" w:hRule="exact"/><w:cantSplit/></w:trPr>' +
         cell(510, par(run('ARMOIRE', 11, { b: true, c: 'FFFFFF' }), { jc: 'center' }), { fill: '000000', dir: 'btLr', v: 'center' }) + cell(6720, left) + cell(4506, right, { borders: bd(B('left', 8)) }) + '</w:tr></w:tbl>';
@@ -3205,7 +3213,7 @@ var ASTERA_COLORS = [{"n":"Whites","note":"","r":[["1750 K","",255,131,22,"100,0
 var SMOKE = [{"id": "f7", "brand": "Antari", "name": "F-7 Smaze", "type": "Fog + Faze, ventilateur intégré", "modes": [{"n": "3 canaux", "ch": [{"f": "Mode", "r": [["0–127", "Faze (brume)"], ["128–255", "Fog (fumée)"]]}, {"f": "Débit", "r": [["0–5", "Arrêt"], ["6–255", "Débit 21 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–5", "Ventilo à 20 %"], ["6–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur ne s’arrête jamais : 20 % minimum. Chauffe d’environ 8 min avant la première sortie.", "src": "Manuel Antari F-7 Smaze"}, {"id": "z350", "brand": "Antari", "name": "Z-350 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}], "note": "Le ventilateur reste à 20 % minimum.", "src": "Manuel Antari Z-350 Fazer"}, {"id": "f1", "brand": "Antari", "name": "F-1 Fazer", "type": "Fazer (brume)", "modes": [{"n": "2 canaux", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt"], ["5–255", "Brume 1 → 100 %"]]}, {"f": "Ventilateur", "r": [["0–4", "Ventilo à 20 %"], ["5–255", "Ventilo 21 → 100 %"]]}]}, {"n": "1 canal", "ch": [{"f": "Brume", "r": [["0–4", "Arrêt (ventilo 100 %)"], ["5–255", "Brume 1 → 100 % (ventilo 100 %)"]]}]}], "note": "Le mode Sync du manuel n’est pas repris ici.", "src": "Manuel Antari F-1 Fazer"}, {"id": "zii", "brand": "Antari", "name": "Z-1200 II / Z-1500 II / Z-3000 II", "type": "Machine à fumée, DMX intégré", "modes": [{"n": "1 canal", "ch": [{"f": "Débit", "r": [["0–5", "Arrêt"], ["6–249", "Débit 5 → 95 %"], ["250–255", "Débit max (100 %)"]]}]}], "note": "", "src": "Manuel Antari Z-1200 II / Z-1500 II / Z-3000 II"}, {"id": "me2", "brand": "MDG", "name": "Me2 / Me2 WPE", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "CH 1 ON lance la chauffe. La fumée ne sort que si CH 3 est ON et la machine prête. Menu COMM. en AUTO pour suivre le DMX. Le seuil est à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me2 Operating Guide (Rev. A/a)"}, {"id": "me4", "brand": "MDG", "name": "Me4", "type": "Générateur de fumée (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–127", "Unité OFF"], ["128–255", "Unité ON (chauffe)"]]}, {"f": "Débit", "r": [["0–255", "Débit 0 → 100 %"]]}, {"f": "Fumée", "r": [["0–127", "Fumée OFF"], ["128–255", "Fumée ON"]]}]}], "note": "Mêmes canaux que le Me2. Seuil à 50 % (128) : envoie 255 pour être sûr.", "src": "MDG Me4 Quick Start"}, {"id": "atme", "brand": "MDG", "name": "ATMe", "type": "Générateur de brume (gaz CO₂ / N₂)", "modes": [{"n": "3 canaux", "ch": [{"f": "Unité", "r": [["0–128", "Unité OFF"], ["129–255", "Unité ON"]]}, {"f": "Débit", "r": [["0–255", "Brume 0 → 100 %"]]}, {"f": "Brume", "r": [["0–128", "Brume OFF"], ["129–255", "Brume ON"]]}]}], "note": "La brume démarre 10 à 30 s après la mise en ON. En COMM. AUTO, la machine suit le DMX seulement si le signal est présent. Envoie 255 pour ON.", "src": "MDG ATMe Quick Start (Rev. B/a)"}];
 var NTOOL_LOG = [
   { date: '24/12/2026', items: [
-    { t: 'Étiquette armoire', d: 'Nouvelle mise en page (type - événement, ce qu’elle alimente en titre, multis branchés en gros, source) et métiers LUMIÈRE / SON / VIDÉO / RIGGING à cocher sur chaque armoire.' }
+    { t: 'Étiquette armoire', d: 'Nouvelle mise en page (type - événement, ce qu’elle alimente en titre, multis branchés en gros, source en bas) et métiers à cocher sur chaque armoire (LIGHT / SOUND / VIDEO / RIGGING en grand sur l’étiquette).' }
   ] },
   { date: '23/12/2026', items: [
     { t: 'Bases de données', d: 'Projecteurs, armoires et abaques réunis dans un seul écran, ouvert depuis l’accueil ou Autre.' },
@@ -3278,7 +3286,7 @@ var NTOOL_LOG = [
     { t: 'Événement', d: 'Date unique ou période.' }
   ] }
 ];
-var NTOOL_BUILD = '24/12/2026 à 06h09';
+var NTOOL_BUILD = '24/12/2026 à 06h26';
 var PF_DEFAULT = 0.85;
 /* src : led | dis (décharge HMI/MSD) | trad (halogène) ; ip : étanche IP65 */
 var SRC_LABEL = { led: 'LED', laser: 'Laser', dis: 'Décharge', trad: 'Traditionnel', eff: 'Effet' };
@@ -3523,8 +3531,8 @@ var EL_KEY = 'ntool-elec-v1', ELEV_KEY = 'ntool-elec-events-v1', ELCDB_KEY = 'nt
 var CAB_ARR = [['32', '32 A'], ['63', '63 A'], ['125', '125 A'], ['250', '250 A'], ['400', '400 A']];
 /* usages d'une armoire (cumulables) */
 /* métiers d'une armoire (cumulables) : affichés sur l'étiquette d'identification */
-var CAB_METIERS = [['lum', 'LUMIÈRE'], ['son', 'SON'], ['vid', 'VIDÉO'], ['rig', 'RIGGING']];
-function elMetiers(c) { return CAB_METIERS.filter(function (m) { return c && (c.metier || []).indexOf(m[0]) >= 0; }).map(function (m) { return m[1]; }); }
+var CAB_METIERS = [['lum', 'LUMIÈRE', 'LIGHT'], ['son', 'SON', 'SOUND'], ['vid', 'VIDÉO', 'VIDEO'], ['rig', 'RIGGING', 'RIGGING']]; /* [clé, bouton, texte de l'étiquette] */
+function elMetiers(c) { return CAB_METIERS.filter(function (m) { return c && (c.metier || []).indexOf(m[0]) >= 0; }).map(function (m) { return m[2]; }); }
 var CAB_TAGS = [['acc', 'ACCUEIL', 'background: #E4FF1A; color: #111111; border-color: #E4FF1A'], ['sfx', 'SFX', 'background: #E53935; color: #FFFFFF; border-color: #E53935'], ['pyro', 'PYRO', 'background: repeating-linear-gradient(45deg, #E53935 0 7px, #FFD600 7px 14px); color: #111111; border-color: #FFD600; text-shadow: 0 0 3px #FFFFFF, 0 0 3px #FFFFFF']];
 var PR_TAGS = [['sfx', 'SFX', 'background: #E53935; color: #FFFFFF; border: 1px solid #E53935'], ['pyro', 'PYRO', 'background: repeating-linear-gradient(45deg, #E53935 0 6px, #FFD600 6px 12px); color: #111111; border: 1px solid #FFD600; text-shadow: 0 0 3px #FFFFFF, 0 0 3px #FFFFFF']];
 function elTagLabel(c, t) { return t[0] === 'acc' && c && c.accName ? 'ACCUEIL - ' + c.accName : t[1]; }
@@ -5661,6 +5669,8 @@ class Component extends DCLogic {
       var mlt = EL.multis.map(function (m, mi) { return { m: m, mi: mi }; }).filter(function (x) { return x.m.cab === c.id && x.m.kind !== 'pc16'; }).sort(function (a, b) { return (a.m.out || 99) - (b.m.out || 99); })
         .map(function (x) { var lx = String(x.m.lxn || '').trim(); return lx ? (String(x.m.lxp || '').trim() || 'LX') + '_' + lx : elMName(x.m, x.mi); });
       return { ev: ev, head: (model || 'Armoire') + (ev ? ' - ' + ev : ''), name: (c.alim && String(c.alim).trim()) || nm || model || 'Armoire', multis: mlt.join('  ·  '), place: nm, model: model, arr: arr, metier: mt.length ? mt.join(' · ') : '—', hasMetier: mt.length > 0,
+        /* métier en grand dans toute la case de droite : une ligne par métier, taille selon le nombre de lignes et la longueur du mot */
+        metierL: (mt.length ? mt : ['—']).map(function (w) { var sz = mt.length ? Math.min([8, 6, 4.8, 3.8][Math.min(mt.length, 4) - 1], 30 / (Math.max(w.length, 2) * 0.68)) : 4; return { t: w, style: 'font-size: ' + (Math.round(sz * 10) / 10) + 'cqw' }; }),
         der: c.der ? 'DÉCLASSÉE ' + elArrLabel(c.der) : '', hasDer: !!c.der, tags: elCabTags(c).filter(function (t) { return t[0] === 'acc'; }).map(function (t) { return { t: elTagLabel(c, t) }; }), sfx: elFxOn(c, 'sfx'), pyro: elFxOn(c, 'pyro'), fx: elFxOn(c, 'pyro') ? 'SFX - PYRO' : (elFxOn(c, 'sfx') ? 'SFX' : ''), hasFx: elFxOn(c, 'sfx') || elFxOn(c, 'pyro'), fxStyle: elFxOn(c, 'pyro') ? 'background: repeating-linear-gradient(-45deg, #000000 0 1.7cqw, #FFFFFF 1.7cqw 3.4cqw); border: 0.3cqw solid #000000' : 'background: #000000', fxTxt: elFxOn(c, 'pyro') ? 'background: #FFFFFF; color: #000000; border: 0.45cqw solid #000000; font-size: 2.9cqw' : 'color: #FFFFFF; font-size: 3.1cqw', full: elCabName(c), pos: c.pos || '—',
         /* armoire repiquée : SOURCE = n° de disjoncteur - armoire mère - lieu, puis l'alim générale en petit */
         /* repiquage sur une PowerBox : 32A - PBXn.k - lieu */
